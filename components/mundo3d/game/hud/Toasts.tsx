@@ -73,7 +73,7 @@ function ToastCard({ toast }: { toast: Toast }) {
 
 const VISIBLE = 2;
 
-export function Toasts({ top }: { top: string }) {
+export function Toasts() {
   const toasts = useFeedback((s) => s.toasts);
   const line = useFeedback((s) => s.line);
   const clearLine = useFeedback((s) => s.clearLine);
@@ -85,7 +85,7 @@ export function Toasts({ top }: { top: string }) {
 
   return (
     <>
-      <div className="pointer-events-none absolute right-3 flex w-[min(20rem,78vw)] flex-col gap-2" style={{ top }}>
+      <div className="pointer-events-none absolute right-[calc(var(--hud-r)+3.5rem)] top-[calc(var(--hud-t)+3.5rem)] flex w-[min(20rem,calc(100vw-var(--hud-l)-var(--hud-r)-3.75rem))] flex-col gap-2 acostado:w-[min(18rem,36vw)]">
         <AnimatePresence initial={false}>
           {/* Two at a time: the rest wait their turn, each with its full time once shown. */}
           {toasts.slice(0, VISIBLE).map((t) => <ToastCard key={t.id} toast={t} />)}
@@ -98,7 +98,7 @@ export function Toasts({ top }: { top: string }) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-x-0 bottom-40 mx-auto w-fit max-w-[84%] rounded-2xl bg-brote-ink/80 px-4 py-2 text-center text-[13px] leading-snug text-white backdrop-blur-sm"
+            className="pointer-events-none absolute inset-x-0 bottom-40 mx-auto w-fit max-w-[84%] rounded-2xl bg-brote-ink/80 px-4 py-2 text-center text-[13px] leading-snug text-white backdrop-blur-sm acostado:bottom-[4.5rem] acostado:max-w-[46%]"
             role="status"
           >
             {line.text}

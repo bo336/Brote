@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { ArrowLeft, Check, Plus } from 'lucide-react';
@@ -13,13 +13,28 @@ import {
   type BloqueClave,
   type BooleanODesconocido,
   type Dossier,
+  type Lugar,
   type NumeroODesconocido,
+  type Ofrece,
 } from '@/lib/mejora/tipos';
+import { DOSSIER_VACIO } from '@/lib/mejora/dossier';
+import {
+  RESPUESTA_NO_APLICA,
+  aplicaBloque,
+  bloqueLibre,
+  bloquesDelNegocio,
+  esNoAplica,
+  lugarDe,
+  ofreceDe,
+} from '@/lib/mejora/perfil';
 import { useToastStore } from '@/stores/toast';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * El dossier: ocho bloques, uno por pantalla (fase 2 §4).
+ * El dossier: un bloque por pantalla (fase 2 §4), **solo los que le aplican a
+ * este negocio**. El primer paso pregunta qué ofrecen y dónde trabajan; con eso
+ * y el rubro, `perfil.ts` decide qué se pregunta. Lo que no aplica se guarda
+ * como "no aplica" sin mostrarse, y los ejemplos de cada campo son del rubro.
  *
  * "No sé" es una respuesta válida y explícita en cada campo numérico, no un
  * campo vacío: dispara objetivos de MEDICIÓN en lugar de reducción. Por eso
@@ -31,23 +46,32 @@ import { cn } from '@/lib/utils/cn';
  */
 export function DossierNegocio({
   negocioId,
+  rubro,
   inicial,
   completitudInicial,
   puedeEditar,
   bloqueInicial = 0,
 }: {
   negocioId: string;
+  rubro: string;
   inicial: Dossier;
   completitudInicial: number;
   puedeEditar: boolean;
-  /** Con qué bloque abrir. El dossier se edita siempre, no solo de corrido. */
+  /** Con qué bloque abrir (índice en `BLOQUES`). El dossier se edita siempre, no solo de corrido. */
   bloqueInicial?: number;
 }) {
   const t = useTranslations('negocio.mejora.dossier');
   const te = useTranslations('negocio.mejora.errores');
+  const ej = useTranslations(`negocio.mejora.dossier.ejemplos.${rubro}`);
   const router = useRouter();
-  const [i, setI] = useState(Math.min(Math.max(bloqueInicial, 0), BLOQUES.length - 1));
-  const [d, setD] = useState<Dossier>(inicial);
+  const [d, setD] = useState<Dossier>(() => prepararInicial(inicial, rubro));
+  const bloques = bloquesDelNegocio(d, rubro);
+  const [i, setI] = useState(() => {
+    const clave = BLOQUES[Math.min(Math.max(bloqueInicial, 0), BLOQUES.length - 1)];
+    return Math.max(0, bloquesDelNegocio(prepararInicial(inicial, rubro), rubro).indexOf(clave as BloqueClave));
+  });
+  // Los "no aplica" ya guardados en esta visita: se mandan una sola vez.
+  const noAplicaGuardados = useRef(new Set<BloqueClave>());
   const [completitud, setCompletitud] = useState(completitudInicial);
   const [guardando, setGuardando] = useState(false);
   const [guardado, setGuardado] = useState(false);
@@ -55,7 +79,11 @@ export function DossierNegocio({
   const [ofrecer, setOfrecer] = useState(false);
   const [generando, setGenerando] = useState(false);
 
-  const bloque = BLOQUES[i] as BloqueClave;
+  const bloque = (bloques[i] ?? bloques[bloques.length - 1]) as BloqueClave;
+  const ofrece = ofreceDe(d, rubro);
+  const lugar = lugarDe(d, rubro);
+  const servicios = ofrece === 'servicios';
+  const conLocal = lugar === 'local' || lugar === 'oficina';
   const set = <K extends keyof Dossier>(k: K, v: Dossier[K]) => {
     setD((prev) => ({ ...prev, [k]: v }));
     setCambiado(true);
@@ -66,17 +94,36 @@ export function DossierNegocio({
     // Lo que nadie contestó no se guarda. La completitud del dossier cuenta
     // CLAVES presentes, así que mandar `null` por cada campo en blanco daría un
     // dossier "completo" que no dice nada — y objetivos armados sobre eso.
-    const datos = bloque === 'ya_hecho' ? { texto: d.ya_hecho } : soloContestado(d[bloque]);
+    const datos =
+      bloque === 'ya_hecho'
+        ? { texto: d.ya_hecho }
+        : bloque === 'restricciones' && !conLocal
+          ? soloContestado({ ...d.restricciones, local: 'no_aplica' })
+          : soloContestado(d[bloque]);
     const r = await guardarBloqueDossier(negocioId, bloque, datos);
-    setGuardando(false);
     if (!r.ok) {
+      setGuardando(false);
       useToastStore.getState().push({
         variant: 'error',
         title: te.has(r.error) ? te(r.error) : te('sin_objetivos'),
       });
       return false;
     }
-    setCompletitud(r.completitud);
+    let completitudFinal = r.completitud;
+    // Lo que no le aplica a este negocio no se pregunta: se guarda como "no
+    // aplica" (solo si no hay una respuesta de verdad que pisar).
+    for (const b of BLOQUES) {
+      const respuesta = RESPUESTA_NO_APLICA[b];
+      if (!respuesta || aplicaBloque(b, d, rubro) || noAplicaGuardados.current.has(b)) continue;
+      if (!bloqueLibre(d[b] as object)) continue;
+      const rb = await guardarBloqueDossier(negocioId, b, respuesta);
+      if (rb.ok) {
+        noAplicaGuardados.current.add(b);
+        completitudFinal = rb.completitud;
+      }
+    }
+    setGuardando(false);
+    setCompletitud(completitudFinal);
     setGuardado(true);
     setTimeout(() => setGuardado(false), 2400);
     return true;
@@ -85,7 +132,7 @@ export function DossierNegocio({
   async function avanzar(paso: number) {
     if (puedeEditar && !(await guardar())) return;
     const siguiente = i + paso;
-    if (siguiente >= BLOQUES.length) {
+    if (siguiente >= bloques.length) {
       if (cambiado && puedeEditar) setOfrecer(true);
       else router.push('/negocio/mejora');
       return;
@@ -135,7 +182,7 @@ export function DossierNegocio({
 
       <div className="mb-5">
         <div className="mb-2 flex items-center justify-between">
-          <span className="eyebrow text-muted-foreground tnum">{t('bloque', { n: i + 1 })}</span>
+          <span className="eyebrow text-muted-foreground tnum">{t('bloque', { n: i + 1, total: bloques.length })}</span>
           <span className="flex items-center gap-2">
             <span
               aria-live="polite"
@@ -151,12 +198,14 @@ export function DossierNegocio({
           </span>
         </div>
         {/* 0..1, nunca un porcentaje (07 §2.1, trampa 3). */}
-        <ProgressBar value={(i + 1) / BLOQUES.length} height={4} />
+        <ProgressBar value={(i + 1) / bloques.length} height={4} />
       </div>
 
       <div key={bloque} className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-right-2 motion-safe:duration-300">
         <h2 className="font-display text-h2 font-bold">{t(`${bloque}.titulo`)}</h2>
-        <p className="mb-4 mt-1 text-small leading-relaxed text-muted-foreground">{t(`${bloque}.subtitulo`)}</p>
+        <p className="mb-4 mt-1 text-small leading-relaxed text-muted-foreground">
+          {bloque === 'energia' && lugar === 'casa' ? t('energia.subtituloCasa') : t(`${bloque}.subtitulo`)}
+        </p>
 
         {/* Un `fieldset` deshabilitado apaga de una todos los campos y botones
             del bloque: el rol editor puede leer el dossier pero no tocarlo, y
@@ -164,17 +213,30 @@ export function DossierNegocio({
         <fieldset disabled={!puedeEditar} className="space-y-4">
           {bloque === 'operacion' && (
             <>
+              {/* Estas dos deciden qué se pregunta después. */}
+              <CampoOpciones<Ofrece>
+                etiqueta={t('operacion.ofrece')}
+                valor={ofrece}
+                opciones={(['fabrica', 'revende', 'servicios'] as const).map((v) => ({ v, l: t(`operacion.ofrece_${v}`) }))}
+                onChange={(v) => set('operacion', { ...d.operacion, ofrece: v })}
+              />
+              <CampoOpciones<Lugar>
+                etiqueta={t('operacion.lugar')}
+                valor={lugar}
+                opciones={(['local', 'oficina', 'cowork', 'casa', 'movil'] as const).map((v) => ({ v, l: t(`operacion.lugar_${v}`) }))}
+                onChange={(v) => set('operacion', { ...d.operacion, lugar: v })}
+              />
               <CampoTextarea
                 id="que_produce"
-                etiqueta={t('operacion.que_produce')}
-                ph={t('operacion.que_producePh')}
+                etiqueta={t(`operacion.que_produce_${ofrece}`)}
+                ph={ej('que_produce')}
                 valor={d.operacion.que_produce}
                 onChange={(v) => set('operacion', { ...d.operacion, que_produce: v })}
               />
               <CampoTexto
                 id="volumen"
-                etiqueta={t('operacion.volumen')}
-                ph={t('operacion.volumenPh')}
+                etiqueta={servicios ? t('operacion.volumen_servicios') : t('operacion.volumen')}
+                ph={ej('volumen')}
                 valor={d.operacion.volumen}
                 onChange={(v) => set('operacion', { ...d.operacion, volumen: v })}
               />
@@ -216,7 +278,7 @@ export function DossierNegocio({
               <CampoTexto
                 id="equipos"
                 etiqueta={t('energia.equipos')}
-                ph={t('energia.equiposPh')}
+                ph={ej('equipos')}
                 valor={d.energia.equipos}
                 onChange={(v) => set('energia', { ...d.energia, equipos: v })}
               />
@@ -228,7 +290,7 @@ export function DossierNegocio({
               <CampoTextarea
                 id="que_tiran"
                 etiqueta={t('residuos.que_tiran')}
-                ph={t('residuos.que_tiranPh')}
+                ph={ej('que_tiran')}
                 valor={d.residuos.que_tiran}
                 onChange={(v) => set('residuos', { ...d.residuos, que_tiran: v })}
               />
@@ -282,17 +344,21 @@ export function DossierNegocio({
             <>
               <CampoTextarea
                 id="principales"
-                etiqueta={t('insumos.principales')}
-                ph={t('insumos.principalesPh')}
+                etiqueta={servicios ? t('insumos.principales_servicios') : t('insumos.principales')}
+                ph={ej('principales')}
                 valor={d.insumos.principales}
                 onChange={(v) => set('insumos', { ...d.insumos, principales: v })}
               />
-              <CampoNumero
-                id="proveedores_clave"
-                etiqueta={t('insumos.proveedores_clave')}
-                valor={d.insumos.proveedores_clave}
-                onChange={(v) => set('insumos', { ...d.insumos, proveedores_clave: v })}
-              />
+              {/* Contar proveedores clave tiene sentido con mercadería, no con
+                  la resma y el café de una oficina. */}
+              {!servicios && (
+                <CampoNumero
+                  id="proveedores_clave"
+                  etiqueta={t('insumos.proveedores_clave')}
+                  valor={d.insumos.proveedores_clave}
+                  onChange={(v) => set('insumos', { ...d.insumos, proveedores_clave: v })}
+                />
+              )}
               <CampoSiNo
                 etiqueta={t('insumos.puede_cambiar_proveedores')}
                 valor={d.insumos.puede_cambiar_proveedores}
@@ -306,7 +372,7 @@ export function DossierNegocio({
               <CampoTextarea
                 id="como_llega"
                 etiqueta={t('logistica.como_llega')}
-                ph={t('logistica.como_llegaPh')}
+                ph={ej('como_llega')}
                 valor={d.logistica.como_llega}
                 onChange={(v) => set('logistica', { ...d.logistica, como_llega: v })}
               />
@@ -333,7 +399,7 @@ export function DossierNegocio({
           )}
 
           {bloque === 'ya_hecho' && (
-            <BloqueYaHecho valor={d.ya_hecho} onChange={(v) => set('ya_hecho', v)} />
+            <BloqueYaHecho valor={d.ya_hecho} servicios={servicios} onChange={(v) => set('ya_hecho', v)} />
           )}
 
           {bloque === 'restricciones' && (
@@ -372,18 +438,19 @@ export function DossierNegocio({
                   })
                 }
               />
-              <CampoSelect
-                id="local"
-                etiqueta={t('restricciones.local')}
-                ayuda={t('restricciones.localAyuda')}
-                valor={d.restricciones.local ?? ''}
-                opciones={[
-                  { v: 'alquilado', l: t('restricciones.alquilado') },
-                  { v: 'propio', l: t('restricciones.propio') },
-                  { v: 'no_aplica', l: t('logistica.no_aplica') },
-                ]}
-                onChange={(v) => set('restricciones', { ...d.restricciones, local: v as Dossier['restricciones']['local'] })}
-              />
+              {conLocal && (
+                <CampoSelect
+                  id="local"
+                  etiqueta={lugar === 'oficina' ? t('restricciones.oficina') : t('restricciones.local')}
+                  ayuda={t('restricciones.localAyuda')}
+                  valor={d.restricciones.local ?? ''}
+                  opciones={[
+                    { v: 'alquilado', l: t('restricciones.alquilado') },
+                    { v: 'propio', l: t('restricciones.propio') },
+                  ]}
+                  onChange={(v) => set('restricciones', { ...d.restricciones, local: v as Dossier['restricciones']['local'] })}
+                />
+              )}
             </>
           )}
         </fieldset>
@@ -399,11 +466,28 @@ export function DossierNegocio({
           <span />
         )}
         <Button className="rounded-pill" loading={guardando} onClick={() => void avanzar(1)}>
-          {i === BLOQUES.length - 1 ? t('terminar') : t('siguiente')}
+          {i === bloques.length - 1 ? t('terminar') : t('siguiente')}
         </Button>
       </div>
     </div>
   );
+}
+
+/**
+ * El dossier guardado, listo para el formulario: con qué ofrecen y dónde
+ * trabajan ya marcados según el rubro (se cambian con un toque), y sin los
+ * "no aplica" automáticos de los bloques que ahora sí aplican — si alguien pasó
+ * del cowork a un local, la energía se pregunta en blanco, no con un "no".
+ */
+function prepararInicial(inicial: Dossier, rubro: string): Dossier {
+  const d: Dossier = {
+    ...inicial,
+    operacion: { ...inicial.operacion, ofrece: ofreceDe(inicial, rubro), lugar: lugarDe(inicial, rubro) },
+  };
+  if (esNoAplica(d.energia) && aplicaBloque('energia', d, rubro)) d.energia = { ...DOSSIER_VACIO.energia };
+  if (esNoAplica(d.agua) && aplicaBloque('agua', d, rubro)) d.agua = { ...DOSSIER_VACIO.agua };
+  if (esNoAplica(d.logistica) && aplicaBloque('logistica', d, rubro)) d.logistica = { ...DOSSIER_VACIO.logistica };
+  return d;
 }
 
 /** Un bloque sin los campos en blanco: `null` y `''` no son respuestas. */
@@ -560,6 +644,46 @@ function CampoSiNo({
   );
 }
 
+/** Una opción entre pocas, a la vista: un toque en lugar de abrir un menú. */
+function CampoOpciones<T extends string>({
+  etiqueta,
+  valor,
+  opciones,
+  onChange,
+}: {
+  etiqueta: string;
+  valor: T;
+  opciones: { v: T; l: string }[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <fieldset>
+      <legend className="mb-1.5 text-small font-medium text-foreground">{etiqueta}</legend>
+      <div className="flex flex-wrap gap-1.5">
+        {opciones.map((o) => {
+          const activo = valor === o.v;
+          return (
+            <button
+              key={o.v}
+              type="button"
+              aria-pressed={activo}
+              onClick={() => onChange(o.v)}
+              className={cn(
+                'press min-h-[40px] rounded-pill border px-3.5 py-1.5 text-small font-medium transition-colors duration-150',
+                activo
+                  ? 'border-primary bg-primary/12 text-primary'
+                  : 'border-border bg-surface-2 text-muted-foreground hover:text-foreground',
+              )}
+            >
+              {o.l}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
 /** Un número, o "No sé" — que es información y dispara objetivos de medición. */
 function CampoNumero({
   id,
@@ -614,9 +738,23 @@ function CampoNumero({
  * El bloque más importante del dossier: proponerle a alguien algo que ya hizo
  * es la forma más rápida de perder credibilidad (fase 2 §4.2).
  */
-function BloqueYaHecho({ valor, onChange }: { valor: string; onChange: (v: string) => void }) {
+function BloqueYaHecho({
+  valor,
+  servicios,
+  onChange,
+}: {
+  valor: string;
+  servicios: boolean;
+  onChange: (v: string) => void;
+}) {
   const t = useTranslations('negocio.mejora.dossier.ya_hecho');
-  const chips = useMemo(() => ['energia', 'residuos', 'envases', 'proveedores'] as const, []);
+  const chips = useMemo(
+    () =>
+      servicios
+        ? (['energia', 'residuos', 'papel', 'traslados'] as const)
+        : (['energia', 'residuos', 'envases', 'proveedores'] as const),
+    [servicios],
+  );
 
   return (
     <div>

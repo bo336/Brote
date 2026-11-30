@@ -11,6 +11,7 @@ import { haptic } from '@/lib/utils/haptics';
 import { ActionButton } from '../interaction/ActionButton';
 import { Joystick } from '../control/Joystick';
 import { requestJump } from '../control/useInput';
+import { BotonPantallaCompleta } from './BotonPantallaCompleta';
 import { usePlayerStore } from '../state/usePlayerStore';
 import { record } from '@/lib/world/telemetry';
 import { useSessionStore } from '../state/useSessionStore';
@@ -39,8 +40,8 @@ const CLEAR_SLOP_MS = 250;
 /** A visitor's line is the longest thing the world says, so it stays longest. */
 const CAST_MS = 9000;
 /** The jump button: a thumb-sized circle, stacked above the action button's slot. */
-const JUMP_BUTTON_PX = 60;
-const JUMP_BUTTON_LIFT_PX = 76;
+const JUMP_BUTTON_PX = 64;
+const JUMP_BUTTON_LIFT_PX = 80;
 /** The zoom pair, under the counter row. */
 const ZOOM_BUTTON_PX = 44;
 const ZOOM_BELOW_TOP_PX = 52;
@@ -137,7 +138,9 @@ export function HUD({ onOpenBitacora }: {
     return () => window.removeEventListener('keydown', onKey);
   }, [playing, onOpenBitacora]);
 
-  const safeTop = { top: `max(env(safe-area-inset-top), ${JOYSTICK.safeAreaMinPx}px)` };
+  // Every edge comes from `--hud-*` (`globals.css`), which keeps controls out
+  // from under the notch — on a side, when the phone is held sideways.
+  const safeTop = { top: 'var(--hud-t)' };
 
   return (
     <div className="pointer-events-none absolute inset-0">
@@ -150,24 +153,31 @@ export function HUD({ onOpenBitacora }: {
         type="button"
         onClick={() => router.back()}
         aria-label={t('exit')}
-        className="pointer-events-auto absolute left-4 flex items-center justify-center rounded-full bg-brote-ink/50 text-white backdrop-blur-sm transition-transform active:scale-95"
+        className="pointer-events-auto absolute left-[var(--hud-l)] flex items-center justify-center rounded-full bg-brote-ink/50 text-white backdrop-blur-sm transition-transform active:scale-95"
         style={{ ...safeTop, width: INTERACT.buttonMinPx, height: INTERACT.buttonMinPx }}
       >
         <ArrowLeft className="h-5 w-5" aria-hidden />
       </button>
 
+      {/* Hidden during a ceremony: it sat exactly over the ceremony's "Saltear"
+          and, being later in the tree, took its taps (2026-11-29). */}
+      {hud !== 'cutscene' && (
       <div
-        className="absolute right-4 flex items-center gap-3"
+        className="absolute right-[var(--hud-r)] flex h-12 items-center gap-3"
         style={safeTop}
       >
+        <BotonPantallaCompleta />
         {/* How to play, again — the help strip hides once every control is used. */}
         <button
           type="button"
           onClick={() => setHelpOpen(!helpOpen)}
           aria-label={t('guide.open')}
-          className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full bg-brote-ink/40 text-white backdrop-blur-sm transition-transform active:scale-95"
+          // 44 px to the thumb (it was 32), the same 32 px circle to the eye.
+          className="pointer-events-auto -m-1.5 flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-95"
         >
-          <HelpCircle className="h-4 w-4" aria-hidden />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brote-ink/45 text-white backdrop-blur-sm">
+            <HelpCircle className="h-4 w-4" aria-hidden />
+          </span>
         </button>
 {/* Semillas: small, and it fades back after a gain.
 
@@ -181,7 +191,7 @@ export function HUD({ onOpenBitacora }: {
           type="button"
           onClick={openIsla}
           aria-label={tJuego('isla.abrir')}
-          className="tnum pointer-events-auto flex items-center gap-2.5 rounded-pill bg-brote-ink/45 px-3 py-1.5 text-caption font-bold text-white backdrop-blur-sm transition-transform active:scale-95"
+          className="tnum pointer-events-auto flex min-h-[44px] items-center gap-2.5 rounded-pill bg-brote-ink/45 px-3.5 py-2 text-caption font-bold text-white backdrop-blur-sm transition-transform active:scale-95"
         >
           <span className="flex items-center gap-1 text-brote-sun">
             <Sprout className="h-3.5 w-3.5" aria-hidden />
@@ -193,14 +203,15 @@ export function HUD({ onOpenBitacora }: {
           </span>
         </button>
       </div>
+      )}
 
       {/* Zoom, where anyone can find it. The 2026-09-16 playtest asked for zoom
           and never found the wheel, and on a phone a pinch fights the joystick.
           The owner's call over the four-element rule. */}
       {playing && (
         <div
-          className="pointer-events-auto absolute right-4 flex flex-col items-center rounded-full bg-brote-ink/40 text-white backdrop-blur-sm"
-          style={{ top: `calc(max(env(safe-area-inset-top), ${JOYSTICK.safeAreaMinPx}px) + ${ZOOM_BELOW_TOP_PX}px)` }}
+          className="pointer-events-auto absolute right-[var(--hud-r)] flex flex-col items-center rounded-full bg-brote-ink/40 text-white backdrop-blur-sm"
+          style={{ top: `calc(var(--hud-t) + ${ZOOM_BELOW_TOP_PX}px)` }}
           onPointerDown={(e) => e.stopPropagation()}
         >
           <button
@@ -230,7 +241,7 @@ export function HUD({ onOpenBitacora }: {
           they did. */}
       {castBeat && !lockedHint && !note && (
         <p
-          className="absolute inset-x-0 bottom-44 mx-auto w-fit max-w-[80%] rounded-2xl bg-brote-ink/60 px-4 py-2 text-center text-small text-brote-cream backdrop-blur-sm"
+          className="absolute inset-x-0 bottom-44 mx-auto w-fit max-w-[80%] rounded-2xl bg-brote-ink/60 px-4 py-2 text-center text-small text-brote-cream backdrop-blur-sm acostado:bottom-[5.5rem] acostado:max-w-[46%]"
           role="status"
         >
           <span className="font-semibold">{t(castBeat.nameKey)}: </span>
@@ -243,7 +254,7 @@ export function HUD({ onOpenBitacora }: {
           to do, which is more urgent than something you chose to read. */}
       {(lockedHint || note) && (
         <p
-          className="absolute inset-x-0 bottom-32 mx-auto w-fit max-w-[80%] rounded-pill bg-brote-ink/70 px-4 py-2 text-center text-small text-white backdrop-blur-sm"
+          className="absolute inset-x-0 bottom-32 mx-auto w-fit max-w-[80%] rounded-pill bg-brote-ink/70 px-4 py-2 text-center text-small text-white backdrop-blur-sm acostado:bottom-[var(--hud-b)] acostado:max-w-[44%] acostado:rounded-2xl"
           role="status"
         >
           {lockedHint ? t(`locked.${lockedHint === 'swim' ? 'swim' : 'climb'}`) : t(note!, noteValues)}
@@ -262,9 +273,9 @@ export function HUD({ onOpenBitacora }: {
               haptic('light');
               requestJump();
             }}
-            className="absolute right-6 flex items-center justify-center rounded-full bg-brote-ink/45 text-white backdrop-blur-sm transition-transform active:scale-90 [@media(pointer:fine)]:hidden"
+            className="absolute right-[calc(var(--hud-r)+0.5rem)] flex touch-none items-center justify-center rounded-full border border-white/25 bg-brote-ink/45 text-white backdrop-blur-sm transition-transform active:scale-90 [@media(pointer:fine)]:hidden"
             style={{
-              bottom: `calc(max(env(safe-area-inset-bottom), ${JOYSTICK.safeAreaMinPx}px) + ${JUMP_BUTTON_LIFT_PX}px)`,
+              bottom: `calc(var(--hud-b) + ${JUMP_BUTTON_LIFT_PX}px)`,
               width: JUMP_BUTTON_PX,
               height: JUMP_BUTTON_PX,
             }}

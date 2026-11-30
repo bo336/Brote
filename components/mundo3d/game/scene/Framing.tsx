@@ -3,11 +3,14 @@
 import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 
+import { CAMERA } from '@/lib/world/config';
 import { GAME } from '@/lib/world/game/config';
+import { esAcostado } from '@/lib/world/orientacion';
 import type { GameSpots } from '@/lib/world/game/spots';
 import { sampleHeight, type Heightfield } from '@/lib/world/terrain';
 import type { CameraShot, FollowCamera } from '../../control/FollowCamera';
-import { hasHeldInput } from '../../control/useInput';
+import { isPushing } from '../../control/useInput';
+import { useAcostado } from '../../hud/useMedia';
 import { playerTransform } from '../../state/usePlayerStore';
 import { useGameUi } from '../useGameUi';
 import { castPositions } from './MissionGuide';
@@ -38,6 +41,8 @@ export function Framing({
 }) {
   const screen = useGameUi((s) => s.screen);
   const openedAt = useRef(0);
+  // Turning the phone with a panel open frames it again for the new shape.
+  const sideways = useAcostado();
 
   useEffect(() => {
     openedAt.current = performance.now();
@@ -52,7 +57,20 @@ export function Framing({
       const y = sampleHeight(heightfield, spot.x, spot.z);
       // From where Pip stands, looking at the station.
       const yaw = Math.atan2(spot.x - p.x, spot.z - p.z) || spot.rotY + Math.PI;
-      follow.takeOver({ x: spot.x, y: y - f.stationDropM, z: spot.z, distance: f.stationDistanceM, yaw, pitchDeg: f.stationPitchDeg, orbit: 0 }, reducedMotion);
+      // Sideways the panel covers the right: look that far to the right of the
+      // station, so it sits in the middle of what is left.
+      const { innerWidth: w, innerHeight: h } = window;
+      let side = 0;
+      let drop: number = f.stationDropM;
+      if (esAcostado(w, h)) {
+        const panel = Math.min(f.acostado.panelMaxPx, w * f.acostado.panelPct) / w;
+        side = panel * f.stationDistanceM * Math.tan((CAMERA.fov * Math.PI) / 360) * (w / h);
+        drop = f.acostado.dropM;
+      }
+      follow.takeOver({
+        x: spot.x - Math.cos(yaw) * side, y: y - drop, z: spot.z + Math.sin(yaw) * side,
+        distance: f.stationDistanceM, yaw, pitchDeg: f.stationPitchDeg, orbit: 0,
+      }, reducedMotion);
     } else if (screen.kind === 'dialogo') {
       const who = castPositions.get(screen.dialog.who);
       if (!who) return;
@@ -65,7 +83,7 @@ export function Framing({
       return;
     }
     return () => follow.release();
-  }, [screen, cameraRef, spots, heightfield, reducedMotion]);
+  }, [screen, cameraRef, spots, heightfield, reducedMotion, sideways]);
 
   // The account-less preview can aim the lens anywhere, for close-up reviews.
   useEffect(() => {
@@ -82,7 +100,7 @@ export function Framing({
     if (kind !== 'estacion' && kind !== 'dialogo') return;
     // A key still held from walking up to it must not close it on the first frame.
     if (performance.now() - openedAt.current < GAME.framing.walkAwayGraceMs) return;
-    if (hasHeldInput()) useGameUi.getState().close();
+    if (isPushing()) useGameUi.getState().close();
   });
 
   return null;

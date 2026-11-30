@@ -156,6 +156,9 @@ export const JOYSTICK = {
   runThreshold: 0.85, // fraction of max radius that switches walk to run
   zoneWidthPct: 0.45, // activation zone: the bottom-left 45% of viewport width…
   zoneHeightPct: 0.55, // …and the bottom 55% of its height
+  // Held sideways the thumb rests halfway up, not at the bottom: taller, and a
+  // touch narrower so the right half stays the camera's (`lib/world/orientacion.ts`).
+  acostado: { zoneWidthPct: 0.42, zoneHeightPct: 0.76 },
   releaseDampMs: 150, // damp input to zero on release; no return animation
   safeAreaMinPx: 16, // floor for the `env(safe-area-inset-bottom)` padding
   // Two fingers that land this close together in time are a pinch, even when

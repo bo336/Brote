@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 
 import { GUIDE } from '@/lib/world/config';
+import { esAcostado } from '@/lib/world/orientacion';
 import type { PinPlace } from '../hud/labelSlots';
 
 const v = new THREE.Vector3();
@@ -49,11 +50,14 @@ export function pinToScreen(
     return visible;
   }
 
-  // Where the label's anchor (its bottom centre) may sit with all of it on screen.
-  const xMin = GUIDE.pinEdgeSidePx + extent.w / 2;
-  const xMax = Math.max(xMin, w - GUIDE.pinEdgeSidePx - extent.w / 2);
-  const yMin = GUIDE.pinEdgeTopPx + extent.h;
-  const yMax = Math.max(yMin, h - GUIDE.pinEdgeBottomPx);
+  // Where the label's anchor (its bottom centre) may sit with all of it on
+  // screen. Held sideways there is half the height: the portrait margins left a
+  // band two pixels tall, so every target read as off screen (2026-11-30).
+  const edge = esAcostado(w, h) ? GUIDE.acostado : GUIDE;
+  const xMin = edge.pinEdgeSidePx + extent.w / 2;
+  const xMax = Math.max(xMin, w - edge.pinEdgeSidePx - extent.w / 2);
+  const yMin = edge.pinEdgeTopPx + extent.h;
+  const yMax = Math.max(yMin, h - edge.pinEdgeBottomPx);
   const onScreen = !behind && sx >= xMin && sx <= xMax && sy >= yMin && sy <= yMax;
   if (!onScreen) {
     const cx = (xMin + xMax) / 2;

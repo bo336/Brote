@@ -48,12 +48,26 @@ export type BooleanODesconocido = boolean | 'no_se' | null;
 
 export type Presupuesto = 'ninguno' | 'hasta_x' | 'caso_por_caso';
 
+/**
+ * Qué ofrecen: decide qué bloques del dossier se preguntan (`perfil.ts`).
+ * `fabrica` = hacen lo que venden; `revende` = compran y venden; `servicios` =
+ * venden un trabajo, no un objeto.
+ */
+export type Ofrece = 'fabrica' | 'revende' | 'servicios';
+/** Dónde trabajan. `cowork` y `movil` no tienen factura de luz propia. */
+export type Lugar = 'local' | 'oficina' | 'cowork' | 'casa' | 'movil';
+
 export interface BloqueOperacion {
   que_produce: string;
   volumen: string;
   estacionalidad: string;
+  /** Opcionales: los dossiers anteriores a 2026-11-30 no los tienen. */
+  ofrece?: Ofrece | null;
+  lugar?: Lugar | null;
 }
 export interface BloqueEnergia {
+  /** Guardado solo porque al negocio no le aplica (`perfil.ts`). */
+  no_aplica?: boolean;
   suministro: 'electrico' | 'electrico_gas' | 'otro' | 'no_se' | null;
   tiene_factura: BooleanODesconocido;
   consumo_mensual: NumeroODesconocido;
@@ -66,6 +80,8 @@ export interface BloqueResiduos {
   retiro_reciclables: BooleanODesconocido;
 }
 export interface BloqueAgua {
+  /** Guardado solo porque al negocio no le aplica (`perfil.ts`). */
+  no_aplica?: boolean;
   es_relevante: BooleanODesconocido;
   medicion: 'medidor' | 'canilla_libre' | 'no_se' | null;
   consumo_mensual: NumeroODesconocido;
@@ -76,6 +92,8 @@ export interface BloqueInsumos {
   puede_cambiar_proveedores: BooleanODesconocido;
 }
 export interface BloqueLogistica {
+  /** Guardado solo porque al negocio no le aplica (`perfil.ts`). */
+  no_aplica?: boolean;
   como_llega: string;
   flota: 'propia' | 'tercerizada' | 'retiran' | 'no_aplica' | 'no_se' | null;
   viajes_mes: NumeroODesconocido;

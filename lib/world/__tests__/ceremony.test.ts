@@ -161,11 +161,12 @@ test('scriptFor dispatches on the request kind', () => {
   assert.equal(scriptFor({ kind: 'world', n: 3 }).kind, 'world');
 });
 
-test('the queue is rank tiers oldest first, then the world', () => {
-  assert.deepEqual(queueFor(1, 3, 2, 2), [
-    { kind: 'tier', n: 2 },
-    { kind: 'tier', n: 3 },
-  ]);
+test('the queue is the newest rank owed, then the world', () => {
+  // Climbing two ranks while away plays the newest one, not both: the island
+  // only looks like the rank it is at now (bug report 2026-11-29).
+  assert.deepEqual(queueFor(1, 3, 2, 2), [{ kind: 'tier', n: 3 }]);
+  // A brand-new player at rank 4 sees one ceremony, not four.
+  assert.deepEqual(queueFor(0, 4, 0, 1), [{ kind: 'tier', n: 4 }]);
   assert.deepEqual(queueFor(3, 3, 1, 2), [{ kind: 'world', n: 2 }]);
   assert.deepEqual(queueFor(1, 2, 1, 3), [
     { kind: 'tier', n: 2 },

@@ -157,6 +157,18 @@ Los tonos claros pasan 4,5:1 sobre la crema (texto chico) y llevan texto blanco 
   atajos, tu isla, tu impacto). Base viva en `0150`; QA con usuario temporal deshecho: +15, sin
   tocar el impacto, repetida y basura rechazadas, borrar devuelve los puntos, negocio ajeno
   rechazado, panel cerrado. PR #43 mergeado. Falta sólo un recorrido real con sesión.
+- 2026-11-30 — Dossier por tipo de negocio. El dueño: "muchas preguntas del dossier no aplican a
+  la mayoría de los negocios" y los objetivos no eran buenos. Ahora el primer paso pregunta qué
+  ofrecen (hacen / revenden / servicio) y dónde trabajan (local, oficina, cowork, casa, sin lugar
+  fijo); con eso y el rubro, `lib/mejora/perfil.ts` decide qué bloques se preguntan. Agua solo para
+  rubros con agua; energía solo con lugar propio; logística solo si mueven mercadería (o son de
+  logística). Lo que no aplica se guarda como "no aplica" (cuenta para la completitud y excluye esas
+  palancas), sin migración: va dentro de los JSON de cada bloque. Los ejemplos de cada campo son del
+  rubro (antes eran de una panadería para todos). Generador: medir el agua y el residuo orgánico solo
+  para los rubros que los tienen, luz del local solo con lugar propio, proveedores de mercadería
+  solo si venden objetos, lo propio del rubro primero (+20) y como mucho un "medí primero" por tanda
+  si hay otra cosa. Las propuestas de la IA pasan por el mismo filtro. Verificado con el mock (§9):
+  un estudio en un cowork ve 5 pasos, una panadería 8, una peluquería 7, limpieza a domicilio 6.
 
 ## 9. Cómo se verificó (para repetirlo)
 

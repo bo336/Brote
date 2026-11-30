@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Canvas, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
-import { CAMERA, JOYSTICK, LOOK } from '@/lib/world/config';
+import { CAMERA, LOOK } from '@/lib/world/config';
 import { isNight } from '@/lib/utils/dates';
 import { detailModeToTier, prefersReducedMotion, useSettings } from '@/stores/settings';
 import type { CeremonyScript } from '@/lib/world/ceremony';
@@ -38,6 +38,7 @@ import { useSessionStore } from './state/useSessionStore';
 import { useHydrateWorld } from './state/useHydrateWorld';
 import { useFrameloop } from './state/useFrameloop';
 import { useWorldTeardown } from './state/useWorldTeardown';
+import { soltarPantalla } from './state/pantallaCompleta';
 import { usePlayerStore } from './state/usePlayerStore';
 import { World } from './scene/World';
 import { PostFx } from './scene/PostFx';
@@ -395,6 +396,8 @@ export default function MundoGame({
   const drag = useCameraDrag({ cameraRef, sensitivity, onInput: wake });
 
   useWorldTeardown(useCallback(() => rendererRef.current, []));
+  // Full screen and the sideways lock are the world's: leaving gives them back.
+  useEffect(() => soltarPantalla, []);
 
   const params = TIERS[tier];
   const pitch = (CAMERA.pitchDeg * Math.PI) / 180;
@@ -403,9 +406,11 @@ export default function MundoGame({
     // Fixed, not `height: 100vh`: `vh` includes the collapsing mobile bottom bar
     // and causes layout jumps (`16-UI-AUDIO-A11Y.md` §6).
     <div
-      className="fixed inset-0 z-[70] touch-none select-none overscroll-none bg-brote-ink"
+      // `mundo-root` sets the `--hud-*` edges (`globals.css`). The canvas fills
+      // the whole screen — the padding this used to carry left a dark strip
+      // under the island on a notched phone; each control keeps clear itself.
+      className="mundo-root fixed inset-0 z-[70] touch-none select-none overscroll-none bg-brote-ink"
       style={{
-        paddingBottom: `env(safe-area-inset-bottom, ${JOYSTICK.safeAreaMinPx}px)`,
         /**
          * The text-size setting (`16-UI-AUDIO-A11Y.md` §3), applied once at the
          * root so every in-world caption and sheet scales together. A per-
@@ -513,6 +518,7 @@ export default function MundoGame({
         userId={world.userId}
         journal={payload?.journal ?? EMPTY_JOURNAL}
         perf={perf}
+        onCelebrated={celebrate}
       />
     </div>
   );
@@ -534,7 +540,7 @@ function AvisoLiviano() {
   return (
     <div
       className="pointer-events-auto absolute inset-x-0 z-10 mx-auto flex w-fit max-w-[92%] items-center gap-3 rounded-pill bg-brote-ink/85 py-2 pl-4 pr-2 text-caption text-brote-cream shadow-soft-lg backdrop-blur-sm"
-      style={{ top: 'calc(env(safe-area-inset-top) + 4.5rem)' }}
+      style={{ top: 'calc(var(--hud-t) + 3.5rem)' }}
       role="status"
     >
       <span>{t('aviso')}</span>

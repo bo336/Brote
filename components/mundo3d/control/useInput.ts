@@ -44,6 +44,15 @@ export function hasHeldInput(): boolean {
   return keys.up || keys.down || keys.left || keys.right || input.active || input.magnitude > 0;
 }
 
+/**
+ * Is somebody pushing a direction right now? The raw stick and keys, not the
+ * damped vector: that one trails the release by a few frames, and on a slow
+ * phone it outlived the grace period and closed the panel that had just opened.
+ */
+export function isPushing(): boolean {
+  return keys.up || keys.down || keys.left || keys.right || stick.magnitude > 0;
+}
+
 /** A jump asked for and not yet taken. The solver buffers it; this only carries it there. */
 let jumpQueued = false;
 

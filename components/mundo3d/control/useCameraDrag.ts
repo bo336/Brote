@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import type React from 'react';
 
 import { CAMERA, JOYSTICK } from '@/lib/world/config';
+import { esAcostado } from '@/lib/world/orientacion';
 import type { FollowCamera } from './FollowCamera';
 import { yieldStick } from './Joystick';
 import { useSessionStore } from '../state/useSessionStore';
@@ -55,11 +56,16 @@ export function useCameraDrag({ cameraRef, sensitivity, onInput }: DragOptions) 
     if (e.pointerType === 'mouse') return false;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    return e.clientX < w * JOYSTICK.zoneWidthPct && e.clientY > h * (1 - JOYSTICK.zoneHeightPct);
+    const zone = esAcostado(w, h) ? JOYSTICK.acostado : JOYSTICK;
+    return e.clientX < w * zone.zoneWidthPct && e.clientY > h * (1 - zone.zoneHeightPct);
   }, []);
 
   const onPointerDown = useCallback(
     (e: React.PointerEvent) => {
+      // Only the world and the stick's corner move the camera. A finger reading
+      // a panel's list bubbles up here too, and used to turn the view behind it.
+      const on = e.target as Element;
+      if (!(on instanceof HTMLCanvasElement) && !on.closest('.joystick-zone')) return;
       const now = performance.now();
       const finger: Finger = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: now };
       const fresh = (f: Finger) => now - f.t < JOYSTICK.pinchWindowMs && Math.hypot(f.x - f.x0, f.y - f.y0) < JOYSTICK.pinchSlopPx;
@@ -123,6 +129,19 @@ export function useCameraDrag({ cameraRef, sensitivity, onInput }: DragOptions) 
     pointers.current.delete(e.pointerId);
     stick.current.delete(e.pointerId);
     if (pointers.current.size < 2) lastPinch.current = null;
+  }, []);
+
+  // Turning the phone drops every finger: their coordinates belong to the old
+  // screen, and a pinch half-remembered would zoom on the next touch.
+  useEffect(() => {
+    const forget = () => {
+      pointers.current.clear();
+      stick.current.clear();
+      lastPinch.current = null;
+      yieldStick();
+    };
+    window.addEventListener('orientationchange', forget);
+    return () => window.removeEventListener('orientationchange', forget);
   }, []);
 
   useEffect(() => {

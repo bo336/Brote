@@ -18,7 +18,9 @@ const TONE: Record<TagTone, string> = {
 export function TagLayer() {
   const tags = useTags((s) => s.tags);
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    // `isolate`: each tag carries a z-index by distance (up to 1000), which
+    // painted the world's tags over the HUD. It sorts them among themselves.
+    <div className="pointer-events-none absolute inset-0 isolate overflow-hidden" aria-hidden>
       {[...tags.values()].map((tag) => (
         <div
           key={tag.id}

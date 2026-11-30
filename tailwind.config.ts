@@ -1,4 +1,7 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
+
+import { ACOSTADO_MEDIA } from './lib/world/orientacion';
 
 /**
  * Brote design tokens (BUILD_SPEC §2).
@@ -195,7 +198,14 @@ const config: Config = {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    // `acostado:` — a phone held sideways (`lib/world/orientacion.ts`). A plugin
+    // variant and not a screen: a raw screen would switch off `max-*:` and
+    // `min-[…]:`. Note it is emitted BEFORE `sm:` and friends, so on the same
+    // property a breakpoint wins; don't mix the two on one property.
+    plugin(({ addVariant }) => addVariant('acostado', `@media ${ACOSTADO_MEDIA}`)),
+  ],
 };
 
 export default config;

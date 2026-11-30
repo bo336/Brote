@@ -483,6 +483,62 @@ En el centro de El Claro, junto a donde aparecés, crece **tu Ceibo**: un árbol
 
 ## 8. Registro de sesiones
 
+### 2026-11-30 — jugar con el teléfono acostado
+- Pedido del dueño: que se pueda jugar en horizontal, "100 % amigable" en el
+  teléfono, porque es la forma más cómoda.
+- **Estado antes** (844×390 con notch): la app instalada estaba trabada en
+  vertical; franja oscura abajo; botones bajo el notch; el pulgar a media altura
+  no caminaba; la misión, los carteles y los paneles tapaban el juego o se
+  salían de la pantalla.
+- **"Acostado"** = apaisado y ≤ 540 px de alto (`lib/world/orientacion.ts`,
+  variante `acostado:` de Tailwind; va ANTES que `sm:` en el CSS: no mezclar las
+  dos sobre la misma propiedad). Los bordes salen de `--hud-t/b/l/r`
+  (`.mundo-root`, `globals.css`).
+- Controles: zona del joystick 42 % × 76 % con un joystick fantasma en reposo;
+  saltar y acción bajo el pulgar derecho; misión compacta junto a "volver";
+  rótulos del mundo DEBAJO de los botones.
+- Paneles acostado: isla con solapas al costado; estación, ajustes y Mojón como
+  panel derecho (la estación se encuadra a la izquierda); separar residuos en dos
+  columnas; acomodar en dos filas; carteles a la derecha. Todos con X y botones
+  de 44 px.
+- "Girá el teléfono" (una vez, nunca obliga) y botón de pantalla completa.
+  **El mundo nunca gira la pantalla solo** (pedido del dueño): ni la sugerencia
+  ni la pantalla completa llaman a `screen.orientation.lock`; acostado es
+  cuando el jugador gira el teléfono. iPhone no tiene pantalla completa en la
+  web: ahí no hay botón. `manifest.orientation` pasó a `any` para que la app
+  instalada pueda acompañar el giro del teléfono.
+- Arreglos de paso: los interruptores de Ajustes se veían al revés; Ajustes y
+  Mojón no tenían cómo cerrarse; separar residuos no tenía fondo; deslizar la
+  bandeja de objetos elegía uno; deslizar un panel giraba la cámara; en
+  teléfonos lentos el panel de una estación podía cerrarse solo al abrirlo
+  (miraba el joystick amortiguado, ahora el real: `isPushing`).
+
+### 2026-11-29 — el cartel de "subiste de nivel" trababa el juego en el teléfono
+- Pedido del dueño: el cartel de "guardar" no se entiende, "guardar y seguir"
+  abre un menú de compartir, "cancelar" no cierra y en el teléfono no se puede
+  caminar. Reproducido con toques reales (CDP, 390 px, `pointer: coarse`) en
+  `/offline/mundo-preview?tier=4&perf=1` con `__tierup(4)`.
+- **Causa**: la zona del joystick (45 % × 55 % abajo a la izquierda) se
+  dibujaba ENCIMA del cartel y, aunque estaba deshabilitada, se quedaba con los
+  toques: "Volver a la isla" y los dos "Guardar" no recibían nada; lo que sí
+  llegaba al botón verde abría la hoja de compartir del sistema. Mientras el
+  cartel estaba arriba el HUD seguía en `cutscene`: joystick apagado. Sin forma
+  de cerrar y sin poder caminar. El "Saltear" de arriba lo tapaba el contador
+  de semillas.
+- **Arreglos**: zona del joystick `pointer-events-none` cuando está apagada;
+  el cartel va último en `HudLayer` con `z-40`; el contador se oculta en la
+  ceremonia; cartel nuevo ("Tu isla creció" + **Seguir jugando** + "Compartir el
+  antes y después", que dice Descargar donde no se puede compartir) y una X;
+  "Seguir jugando" (`endCeremonies`) cierra todo lo que quedaba en la cola y lo
+  marca celebrado; `queueFor` juega sólo el rango más nuevo (antes, uno por
+  rango, 40 s cada uno); el reloj de la ceremonia avanza en tiempo real en
+  teléfonos lentos (`CEREMONY.clockClampS` 0,25 s, antes el tope de física
+  0,05 s la estiraba al doble o más).
+- **Verificado con toques**: guía "Saltar" cierra; joystick camina 5,2 m antes
+  y 5,4 m después de la ceremonia; "Saltear" salta al cartel; todos los botones
+  del cartel reciben el toque; "Seguir jugando" devuelve `hud: play`; ningún
+  botón del HUD tapado en juego. 712 tests.
+
 ### 2026-09-27 — sesión 4 — la cámara de #29 vuelve, fauna en las parcelas, teléfono, base
 - Commits `bbe926f` … `a8575ad` (y este registro).
 - **Partidas finales sobre `a8575ad`**, con input real: táctil a nivel 1 (las

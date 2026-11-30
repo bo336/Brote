@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Droplet, Sprout } from 'lucide-react';
 
-import { INTERACT, JOYSTICK } from '@/lib/world/config';
+import { INTERACT } from '@/lib/world/config';
 import type { VerbId } from '@/lib/world/types';
 import { useSessionStore } from '../state/useSessionStore';
 
@@ -40,10 +40,10 @@ export function ActionButton() {
         useSessionStore.getState().interact?.();
       }}
       aria-label={label}
-      className="absolute right-5 flex flex-col items-center gap-1 rounded-pill bg-brote-cream/95 px-5 py-3 text-brote-ink shadow-soft-lg transition-transform active:scale-95"
+      className="absolute right-[var(--hud-r)] flex max-w-[13rem] flex-col items-center gap-1 rounded-[2rem] bg-brote-cream/95 px-5 py-3 text-center text-brote-ink shadow-soft-lg transition-transform active:scale-95"
       style={{
-        bottom: `max(env(safe-area-inset-bottom), ${JOYSTICK.safeAreaMinPx}px)`,
-        minWidth: INTERACT.buttonMinPx,
+        bottom: 'var(--hud-b)',
+        minWidth: INTERACT.buttonMinPx + 32,
         minHeight: INTERACT.buttonMinPx,
       }}
     >

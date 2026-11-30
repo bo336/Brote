@@ -115,7 +115,7 @@ export function useHydrateWorld({
   /**
    * A tier reached but not yet celebrated plays **the next time the player
    * enters `/mundo`** (`08-WORLD-AND-PROGRESSION.md` §5), which is here. The
-   * queue is drained one at a time, oldest first, and `world_mark_celebrated`
+   * queue holds the newest rank owed and the world (`queueFor`), and `world_mark_celebrated`
    * is what stops it playing twice.
    */
   useEffect(() => {

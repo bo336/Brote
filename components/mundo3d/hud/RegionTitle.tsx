@@ -32,11 +32,11 @@ export function RegionTitle() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.4 }}
-          className="pointer-events-none absolute inset-x-0 top-[11%] text-center text-white [text-shadow:0_2px_14px_rgba(12,26,19,0.45)]"
+          className="pointer-events-none absolute inset-x-0 top-[11%] text-center text-white [text-shadow:0_2px_14px_rgba(12,26,19,0.45)] acostado:top-[27%]"
           role="status"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">{t('guide.arrive')}</p>
-          <p className="font-display text-display-l font-bold">{t(`region.${region}`)}</p>
+          <p className="font-display text-display-l font-bold acostado:text-h1">{t(`region.${region}`)}</p>
         </motion.div>
       )}
     </AnimatePresence>

@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { Check, RotateCw, Undo2, X } from 'lucide-react';
 
-import { JOYSTICK } from '@/lib/world/config';
 import { cn } from '@/lib/utils/cn';
 import type { PropId } from '@/lib/world/types';
 import type { SaveState } from '../placement/usePlacementSave';
@@ -83,17 +82,18 @@ export function PlacementBar({
 
   return (
     <div
-      className="pointer-events-auto absolute inset-x-0 bottom-0 flex flex-col gap-3 p-4"
-      style={{ paddingBottom: `max(env(safe-area-inset-bottom), ${JOYSTICK.safeAreaMinPx}px)` }}
+      // Sideways it is two thin rows — leave, the tray, the tools — so the
+      // island being arranged stays in view.
+      className="pointer-events-auto absolute inset-x-0 bottom-0 flex flex-col gap-3 pb-[var(--hud-b)] pl-[var(--hud-l)] pr-[var(--hud-r)] pt-4 acostado:grid acostado:grid-cols-[auto_minmax(0,1fr)_auto] acostado:items-center acostado:gap-x-3 acostado:gap-y-2 acostado:pt-2"
       onPointerDown={(e) => e.stopPropagation()}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between acostado:contents">
         {/* How much room is left, as a number rather than a warning. The cap is
             what stops an island becoming a junkyard; it is not a telling-off. */}
-        <span className="rounded-pill bg-brote-ink/70 px-3 py-1 text-caption font-semibold text-brote-cream">
+        <span className="rounded-pill bg-brote-ink/70 px-3 py-1 text-caption font-semibold text-brote-cream acostado:col-start-1 acostado:row-start-1 acostado:justify-self-start">
           {t('placement.remaining', { n: remaining })}
         </span>
-        <span className="rounded-pill bg-brote-ink/70 px-3 py-1 text-caption text-brote-cream">
+        <span className="rounded-pill bg-brote-ink/70 px-3 py-1 text-caption text-brote-cream acostado:col-start-3 acostado:row-start-1 acostado:justify-self-end">
           {saveState === 'queued'
             ? t('placement.queued')
             : saveState === 'saving'
@@ -106,7 +106,7 @@ export function PlacementBar({
           HUD is a keyboard over the world to solve a problem nobody has. A
           full row is also the whole explanation of the cap. */}
       {!hasGhost && slots.length > 0 && (
-        <div className="flex gap-2">
+        <div className="flex gap-2 acostado:col-start-2 acostado:row-start-1 acostado:justify-center">
           {slots.map((full, i) => (
             <button
               key={i}
@@ -117,7 +117,7 @@ export function PlacementBar({
               }}
               aria-label={full ? t('placement.cargar', { n: i + 1 }) : t('placement.guardar', { n: i + 1 })}
               className={cn(
-                'flex h-9 w-9 items-center justify-center rounded-pill text-caption font-semibold',
+                'flex h-11 w-11 items-center justify-center rounded-pill text-caption font-semibold',
                 full ? 'bg-brote-green text-white' : 'bg-brote-ink/60 text-brote-cream/70',
               )}
             >
@@ -130,7 +130,7 @@ export function PlacementBar({
       {/* The tray of things they own. Empty is not an error state: at tier 1
           nobody has bought anything yet. */}
       {!hasGhost && (
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="flex touch-pan-x gap-2 overflow-x-auto pb-1 acostado:col-start-2 acostado:row-start-2 acostado:min-w-0 acostado:pb-0">
           {props.length === 0 ? (
             <span className="text-caption text-brote-cream">{t('placement.nada')}</span>
           ) : (
@@ -138,13 +138,12 @@ export function PlacementBar({
               <button
                 key={slug}
                 type="button"
-                onPointerDown={(e) => {
-                  e.stopPropagation();
-                  onPick(slug);
-                }}
+                // On click, not on touch-down: touching the tray to swipe it
+                // used to pick up whatever the finger landed on.
+                onClick={() => onPick(slug)}
                 disabled={remaining <= 0}
                 className={cn(
-                  'shrink-0 rounded-pill bg-brote-cream/95 px-4 py-2 text-caption font-semibold text-brote-ink',
+                  'min-h-[44px] shrink-0 rounded-pill bg-brote-cream/95 px-4 py-2 text-caption font-semibold text-brote-ink',
                   remaining <= 0 && 'opacity-40',
                 )}
               >
@@ -156,12 +155,18 @@ export function PlacementBar({
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-3">
-        <Round label={t('placement.salir')} onClick={onExit}>
-          <X className="h-5 w-5" aria-hidden />
-        </Round>
+      <div className="flex items-center justify-between gap-3 acostado:contents">
+        {/* A word, not a second cross: with a piece in hand there were two
+            identical ✕ — one left the screen, the other dropped the piece. */}
+        <button
+          type="button"
+          onClick={onExit}
+          className="flex h-12 items-center justify-center rounded-pill bg-brote-cream/95 px-5 text-caption font-semibold text-brote-ink shadow-soft transition-transform active:scale-95 acostado:col-start-1 acostado:row-start-2"
+        >
+          {t('placement.salir')}
+        </button>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 acostado:col-start-3 acostado:row-start-2">
           <Round label={t('placement.deshacer')} onClick={onUndo} disabled={!canUndo}>
             <Undo2 className="h-5 w-5" aria-hidden />
           </Round>

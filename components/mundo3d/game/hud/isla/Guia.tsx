@@ -45,7 +45,7 @@ export function Guia() {
               key={c}
               type="button"
               onClick={() => setCat(c)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-[12.5px] font-semibold ${cat === c ? 'bg-brote-cream text-brote-ink' : 'bg-white/10 text-brote-cream/80'}`}
+              className={`min-h-[44px] shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${cat === c ? 'bg-brote-cream text-brote-ink' : 'bg-white/10 text-brote-cream/80'}`}
             >
               {t(`cats.${c}`)} <span className="tnum opacity-60">{n}</span>
             </button>

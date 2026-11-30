@@ -8,6 +8,7 @@ import type {
   MetodoTipo,
   MetricaTipo,
 } from './tipos';
+import { RUBROS_CON_AGUA, RUBROS_CON_ORGANICOS, tieneEspacioPropio } from './perfil';
 
 /**
  * El catálogo de palancas (`referencia/CATALOGO_PALANCAS.md`).
@@ -35,7 +36,11 @@ export type Requisito =
   | 'flota'
   | 'equipo_5'
   | 'local_propio'
-  | 'espacio_fisico';
+  | 'espacio_fisico'
+  /** Un lugar con factura de luz propia: no un cowork ni el trabajo a domicilio. */
+  | 'espacio_propio'
+  /** Venden objetos (hechos o comprados), no solo un servicio. */
+  | 'vende_productos';
 
 export interface Palanca {
   slug: string;
@@ -88,7 +93,7 @@ const TRANSVERSALES: Palanca[] = [
     ambicion: 'basico',
     esfuerzo_horas_mes: 1,
     inversion: 'ninguna',
-    requiere: [],
+    requiere: ['espacio_propio'],
     claves: ['medir el consumo', 'linea de base de energia', 'registro de facturas de luz'],
     porque:
       'No se puede mejorar lo que no se mide. Tres meses de facturas alcanzan para saber cuánto gastás de verdad y en qué momentos, y a partir de ahí cualquier cambio se puede evaluar.',
@@ -120,7 +125,7 @@ const TRANSVERSALES: Palanca[] = [
     ambicion: 'basico',
     esfuerzo_horas_mes: 2,
     inversion: 'baja',
-    requiere: ['linea_base_energia', 'presupuesto'],
+    requiere: ['linea_base_energia', 'presupuesto', 'espacio_propio'],
     claves: ['led', 'cambiamos las luces', 'iluminacion led'],
     porque:
       'La iluminación suele ser una porción grande del consumo en locales comerciales, y es de los pocos cambios que se pagan solos en meses. Además dura mucho más, así que dejás de reponer.',
@@ -154,7 +159,7 @@ const TRANSVERSALES: Palanca[] = [
     ambicion: 'intermedio',
     esfuerzo_horas_mes: 2,
     inversion: 'ninguna',
-    requiere: ['linea_base_energia'],
+    requiere: ['linea_base_energia', 'espacio_propio'],
     claves: ['rutina de cierre', 'apagamos todo al cerrar', 'apagado programado'],
     porque:
       'Los equipos en espera consumen todo el tiempo que el local está cerrado, que suele ser más de la mitad del mes. Una rutina de cierre es gratis y el efecto se sostiene solo.',
@@ -207,7 +212,7 @@ const TRANSVERSALES: Palanca[] = [
     slug: 'residuo-organico',
     titulo_plantilla: 'Desviar el residuo orgánico del contenedor',
     dominio: 'residuos',
-    rubros: ['*'],
+    rubros: [...RUBROS_CON_ORGANICOS],
     metrica: 'residuo orgánico',
     unidad: 'kg/semana',
     metrica_tipo: 'reduccion',
@@ -252,7 +257,7 @@ const TRANSVERSALES: Palanca[] = [
     ambicion: 'intermedio',
     esfuerzo_horas_mes: 4,
     inversion: 'ninguna',
-    requiere: ['puede_cambiar_proveedores'],
+    requiere: ['puede_cambiar_proveedores', 'vende_productos'],
     claves: ['proveedores locales', 'compramos cerca', 'proveedores de la zona'],
     porque:
       'Comprar cerca baja el transporte, acorta los plazos de reposición y te da un proveedor con el que podés hablar. Además es lo que te habilita a afirmar origen local en tus productos del Mercado.',
@@ -273,7 +278,7 @@ const TRANSVERSALES: Palanca[] = [
     slug: 'medir-agua',
     titulo_plantilla: 'Establecer la línea de base de consumo de agua',
     dominio: 'agua',
-    rubros: ['*'],
+    rubros: [...RUBROS_CON_AGUA],
     metrica: 'consumo de agua',
     unidad: 'litros/mes',
     metrica_tipo: 'medicion',
@@ -285,7 +290,7 @@ const TRANSVERSALES: Palanca[] = [
     ambicion: 'basico',
     esfuerzo_horas_mes: 1,
     inversion: 'ninguna',
-    requiere: [],
+    requiere: ['agua_relevante'],
     claves: ['medimos el agua', 'linea de base de agua', 'lectura del medidor'],
     porque:
       'En muchos servicios el agua no se mide y se paga por canilla libre, así que no hay factura de la que aprender. Un registro propio de 3 meses te dice si hay una pérdida o un uso desproporcionado.',
@@ -637,7 +642,7 @@ const PRODUCCION_ALIMENTOS: Palanca[] = [
   },
   {
     slug: 'subproductos',
-    titulo_plantilla: 'Encontrarle destino a {{producto}} en lugar de descartarlo',
+    titulo_plantilla: 'Encontrarle destino a los subproductos en lugar de descartarlos',
     dominio: 'residuos',
     rubros: ['produccion-alimentos'],
     metrica: 'subproducto desviado',
@@ -1933,6 +1938,10 @@ export function cumpleRequisitos(p: Palanca, d: Dossier): boolean {
     if (r === 'agua_relevante' && d.agua.es_relevante === false) return false;
     if (r === 'flota' && (d.logistica.flota === 'no_aplica' || d.logistica.flota === 'retiran')) return false;
     if (r === 'local_propio' && d.restricciones.local === 'alquilado') return false;
+    // Sin respuesta (dossiers viejos) no excluye: se pregunta desde 2026-11-30.
+    if (r === 'espacio_propio' && !tieneEspacioPropio(d.operacion.lugar)) return false;
+    if (r === 'espacio_fisico' && d.operacion.lugar != null && d.operacion.lugar !== 'local') return false;
+    if (r === 'vende_productos' && d.operacion.ofrece === 'servicios') return false;
   }
   if (p.esfuerzo_horas_mes > d.restricciones.horas_mes_disponibles) return false;
   return true;

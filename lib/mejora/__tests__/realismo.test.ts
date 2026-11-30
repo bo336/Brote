@@ -236,7 +236,9 @@ test('el catálogo cumple sus propias reglas', () => {
   }
 });
 
-test('cada rubro tiene al menos 4 palancas propias y 6 transversales', () => {
+// Eran 6 transversales; desde 2026-11-30 medir el agua y el residuo orgánico van
+// solo a los rubros que los tienen (`perfil.ts`), así que quedan 5.
+test('cada rubro tiene al menos 4 palancas propias y 5 transversales', () => {
   const rubros = [
     'gastronomia',
     'comercio-minorista',
@@ -251,11 +253,11 @@ test('cada rubro tiene al menos 4 palancas propias y 6 transversales', () => {
     'hogar-construccion',
     'reparacion-reuso',
   ];
-  assert.ok(PALANCAS.filter((p) => p.rubros.includes('*')).length >= 6);
+  assert.ok(PALANCAS.filter((p) => p.rubros.includes('*')).length >= 5);
   for (const r of rubros) {
     const propias = PALANCAS.filter((p) => p.rubros.includes(r)).length;
     assert.ok(propias >= 4, `${r} tiene solo ${propias} palancas propias`);
-    assert.ok(palancasPara(r).length >= 10, `${r} ve pocas palancas en total`);
+    assert.ok(palancasPara(r).length >= 9, `${r} ve pocas palancas en total`);
   }
 });
 

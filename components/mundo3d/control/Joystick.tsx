@@ -1,8 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { cn } from '@/lib/utils/cn';
 
 import { HAPTIC_MS, JOYSTICK } from '@/lib/world/config';
+import { useAcostado, useTactil } from '../hud/useMedia';
 import { clearStickInput, setStickInput } from './useInput';
 import { useSessionStore } from '../state/useSessionStore';
 
@@ -46,6 +48,8 @@ export function Joystick({ enabled = true, onRun }: JoystickProps) {
   const wasRunningRef = useRef(false);
   // Only the visible knob is React state, and only while a thumb is down.
   const [visual, setVisual] = useState<{ x: number; y: number; dx: number; dy: number } | null>(null);
+  const zone = useAcostado() ? JOYSTICK.acostado : JOYSTICK;
+  const touch = useTactil();
 
   useEffect(() => {
     dropStick = () => {
@@ -136,10 +140,16 @@ export function Joystick({ enabled = true, onRun }: JoystickProps) {
   return (
     <div
       ref={zoneRef}
-      className="joystick-zone absolute bottom-0 left-0 touch-none"
+      // **Disabled means invisible to touch, not just inert.** The zone is the
+      // bottom-left 45% × 55% of the screen; while a ceremony card or a sheet
+      // sat there it still swallowed every tap, so on a phone the card's
+      // buttons could not be pressed and the island could not be left — the
+      // bug report of 2026-11-29. The early return in `onPointerDown` made it
+      // ignore the touch; it did not let the touch through.
+      className={cn('joystick-zone absolute bottom-0 left-0 touch-none', enabled ? 'pointer-events-auto' : 'pointer-events-none')}
       style={{
-        width: `${JOYSTICK.zoneWidthPct * 100}%`,
-        height: `${JOYSTICK.zoneHeightPct * 100}%`,
+        width: `${zone.zoneWidthPct * 100}%`,
+        height: `${zone.zoneHeightPct * 100}%`,
         // The iOS home indicator sits exactly where a left thumb rests.
         paddingBottom: `max(env(safe-area-inset-bottom), ${JOYSTICK.safeAreaMinPx}px)`,
       }}
@@ -149,6 +159,25 @@ export function Joystick({ enabled = true, onRun }: JoystickProps) {
       onPointerCancel={release}
       aria-hidden
     >
+      {/* Where the left thumb goes, drawn faintly while nobody is touching: a
+          stick that only exists once touched is one a new player never finds.
+          The real one still appears wherever the thumb lands. */}
+      {!visual && enabled && touch && (
+        <span
+          className="pointer-events-none absolute flex items-center justify-center rounded-full border-2 border-white/30 bg-brote-ink/15"
+          style={{
+            width: JOYSTICK.maxRadiusPx * 2,
+            height: JOYSTICK.maxRadiusPx * 2,
+            left: 'calc(var(--hud-l, 16px) + 16px)',
+            bottom: 'calc(var(--hud-b, 16px) + 8px)',
+          }}
+        >
+          <span
+            className="rounded-full bg-white/35"
+            style={{ width: JOYSTICK.maxRadiusPx * 0.75, height: JOYSTICK.maxRadiusPx * 0.75 }}
+          />
+        </span>
+      )}
       {visual && (
         <>
           <span

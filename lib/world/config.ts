@@ -141,6 +141,9 @@ export const GUIDE = {
   pinEdgeSidePx: 12,
   pinEdgeTopPx: 190,
   pinEdgeBottomPx: 170,
+  // Sideways the screen is short and wide: one row of HUD on top, thumbs in the
+  // corners, and the notch on a side.
+  acostado: { pinEdgeSidePx: 140, pinEdgeTopPx: 88, pinEdgeBottomPx: 56 },
   labelGapPx: 8, // the least space between the pin and the prompt
   promptHeightM: 0.95, // the "E · Regar" label, just over the ring and Pip's head
   saplingGrowMs: 1600,

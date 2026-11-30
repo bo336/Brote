@@ -376,3 +376,24 @@ main:has(> [data-shell='wide']) {
 .brote-ad:has(ins.adsbygoogle[data-ad-status='unfilled']) {
   display: none !important;
 }
+
+/*
+ * El mundo 3D: los márgenes del HUD. Nada tocable queda bajo el notch ni sobre
+ * la barra de inicio, parado o acostado (`lib/world/orientacion.ts`).
+ */
+.mundo-root {
+  --hud-t: max(env(safe-area-inset-top, 0px), 16px);
+  --hud-b: max(env(safe-area-inset-bottom, 0px), 16px);
+  --hud-l: max(env(safe-area-inset-left, 0px), 16px);
+  --hud-r: max(env(safe-area-inset-right, 0px), 16px);
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Acostado falta alto, no ancho: los bordes de arriba y abajo se afinan. */
+  .mundo-root {
+    --hud-t: max(env(safe-area-inset-top, 0px), 10px);
+    --hud-b: max(env(safe-area-inset-bottom, 0px), 12px);
+  }
+}

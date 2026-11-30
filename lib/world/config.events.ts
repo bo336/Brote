@@ -51,6 +51,14 @@ export const CEREMONY = {
   worldCameraS: 0.8,
   /** Its title card, inside the 8 s. OURS. */
   worldTitleS: 2.4,
+  /**
+   * The longest step the ceremony clock takes in one frame. NOT the physics
+   * clamp (0.05 s): with that, a phone drawing 10 fps advanced the clock half
+   * as fast as real time and a 40-second ceremony took 80 with the controls
+   * locked (2026-11-29). A quarter second still stops a tab that comes back
+   * from the background from jumping beats.
+   */
+  clockClampS: 0.25,
 } as const;
 
 /**

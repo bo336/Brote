@@ -29,21 +29,23 @@ export function EventCard({ run }: { run: EventRun }) {
   const { script, done, mistakes } = run;
 
   return (
-    <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-6">
+    <div className="pointer-events-none absolute inset-0 flex flex-col justify-end pb-[var(--hud-b)] pl-[var(--hud-l)] pr-[var(--hud-r)] pt-[var(--hud-t)]">
       {/* Leaving. Always there, never in the way, and it costs nothing. */}
       {!done && (
         <button
           type="button"
           onClick={run.skip}
           aria-label={tHud('tierup.skip')}
-          className="pointer-events-auto absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-pill bg-brote-ink/60 text-brote-cream"
+          // Under the counters and zoom upright; beside the zoom sideways. It used
+          // to sit exactly on the semillas counter.
+          className="pointer-events-auto absolute right-[var(--hud-r)] top-[calc(var(--hud-t)+10.25rem)] flex h-11 w-11 items-center justify-center rounded-pill bg-brote-ink/60 text-brote-cream acostado:right-[calc(var(--hud-r)+3.5rem)] acostado:top-[calc(var(--hud-t)+3.5rem)]"
         >
           <X className="h-5 w-5" aria-hidden />
         </button>
       )}
 
       {done && (
-        <div className="pointer-events-auto mx-auto w-full max-w-md rounded-2xl bg-brote-ink/85 p-5 backdrop-blur-sm">
+        <div className="pointer-events-auto mx-auto max-h-full w-full max-w-md touch-pan-y overflow-y-auto rounded-2xl bg-brote-ink/85 p-5 backdrop-blur-sm acostado:mr-0 acostado:max-w-sm acostado:p-4">
           <h2 className="text-h3 font-semibold text-brote-cream">{t(`${script.id}.title`)}</h2>
           <p className="mt-1.5 text-body text-brote-cream/90">{t(`${script.id}.end`)}</p>
           {/* The one line it taught, for the events that teach. */}
