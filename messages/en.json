@@ -992,9 +992,6 @@
       "worldtitle": "World {n}",
       "worldline": "Your island changed its air. Welcome to world {n}.",
       "newverb": "Ahora podés {verbo}.",
-      "share": "Guardar el antes y después",
-      "square": "Save square",
-      "volver": "Back to the island",
       "antes": "Before",
       "ahora": "Now",
       "skip": "Saltear",
@@ -1010,7 +1007,19 @@
       "t10": "Se despejó el horizonte. Hay otra orilla.",
       "t11": "Gaia. Tu isla ya puede sembrar otras.",
       "descubriste": "You discovered",
-      "descubristeLine": "They are on your island now, waiting for you to restore them by playing."
+      "descubristeLine": "They are on your island now, waiting for you to restore them by playing.",
+      "listo": {
+        "eyebrow": "Your island grew",
+        "cerrar": "Close and keep playing",
+        "seguir": "Keep playing",
+        "compartir": "Share the before and after",
+        "descargar": "Download the before and after",
+        "armando": "Making the picture…",
+        "cuerpoCompartir": "Your island is yours again. If you like, we make a before-and-after picture to share.",
+        "cuerpoDescargar": "Your island is yours again. If you like, download a before-and-after picture.",
+        "compartido": "Done! You can keep playing."
+      },
+      "volver": "Back to the island"
     },
     "world": {
       "complete": "Completaste un mundo. Tu isla cambió de color."
@@ -1053,7 +1062,8 @@
       "sound": "Sonido",
       "music": "Música",
       "text": "Tamaño de texto",
-      "vibrate": "Vibración"
+      "vibrate": "Vibración",
+      "title": "Settings"
     },
     "chore": {
       "regar_canteros": "Regar los canteros",
@@ -1789,6 +1799,14 @@
     "liviano": {
       "aviso": "Light mode: last time your phone couldn't handle the full island.",
       "probar": "Try full"
+    },
+    "giro": {
+      "titulo": "Turn your phone",
+      "cuerpo": "It plays better sideways: one thumb walks, the other looks and jumps.",
+      "traba": "Turn it whenever you like and the game adjusts. If the screen doesn't turn, switch off rotation lock.",
+      "quedarme": "Stay upright",
+      "completa": "Full screen",
+      "salirCompleta": "Leave full screen"
     }
   },
   "negocio": {
@@ -2349,9 +2367,9 @@
       "dossier": {
         "eyebrow": "Mejora · dossier",
         "titulo": "Cómo funciona tu negocio",
-        "intro": "Ocho bloques cortos. Cuanto más completo, mejores los objetivos. Se guarda bloque por bloque y lo podés editar cuando quieras.",
+        "intro": "A few short steps, only what applies to your business. The more complete, the better the goals. It saves step by step and you can edit it any time.",
         "completitud": "Dossier al {n}%",
-        "bloque": "Bloque {n} de 8",
+        "bloque": "Step {n} of {total}",
         "guardado": "Guardado",
         "siguiente": "Siguiente",
         "atras": "Atrás",
@@ -2369,13 +2387,24 @@
         },
         "operacion": {
           "titulo": "Operación",
-          "subtitulo": "Qué hacen y en qué volumen.",
-          "que_produce": "Qué producen o venden",
-          "que_producePh": "Pan de masa madre, facturas y sándwiches para llevar",
+          "subtitulo": "What you do and where. This leaves out the questions that don’t apply to you.",
           "volumen": "Volumen aproximado",
-          "volumenPh": "200 kg de harina por semana",
           "estacionalidad": "Estacionalidad",
-          "estacionalidadPh": "Baja en enero, sube en invierno"
+          "estacionalidadPh": "Baja en enero, sube en invierno",
+          "ofrece": "What you offer",
+          "ofrece_fabrica": "We make what we sell",
+          "ofrece_revende": "We buy and resell",
+          "ofrece_servicios": "We provide a service",
+          "lugar": "Where you work",
+          "lugar_local": "Shop, workshop or warehouse",
+          "lugar_oficina": "Office",
+          "lugar_cowork": "Shared office or coworking",
+          "lugar_casa": "From home",
+          "lugar_movil": "No fixed place (on site, on the road)",
+          "que_produce_fabrica": "What you make",
+          "que_produce_revende": "What you sell",
+          "que_produce_servicios": "What service you provide",
+          "volumen_servicios": "How many clients or jobs a month"
         },
         "energia": {
           "titulo": "Energía",
@@ -2387,13 +2416,12 @@
           "tiene_factura": "¿Tenés las facturas a mano?",
           "consumo_mensual": "Consumo mensual (kWh)",
           "equipos": "Equipos grandes",
-          "equiposPh": "Horno, dos heladeras, aire acondicionado"
+          "subtituloCasa": "If you work from home, your home bill works."
         },
         "residuos": {
           "titulo": "Residuos",
           "subtitulo": "Qué sale por la puerta cada semana.",
           "que_tiran": "Qué tiran",
-          "que_tiranPh": "Bolsas de harina, cartón, restos de cocina",
           "bolsas_semana": "Bolsas de residuo mixto por semana",
           "separa": "¿Separan alguna corriente?",
           "retiro_reciclables": "¿Tienen quién retire los reciclables?"
@@ -2411,15 +2439,14 @@
           "titulo": "Insumos y proveedores",
           "subtitulo": "De dónde viene lo que usás.",
           "principales": "Insumos principales",
-          "principalesPh": "Harina, levadura, manteca",
           "proveedores_clave": "Cuántos proveedores clave",
-          "puede_cambiar_proveedores": "¿Podés cambiar de proveedor si aparece uno mejor?"
+          "puede_cambiar_proveedores": "¿Podés cambiar de proveedor si aparece uno mejor?",
+          "principales_servicios": "What you buy regularly to work"
         },
         "logistica": {
           "titulo": "Logística",
           "subtitulo": "Cómo llega lo que vendés a quien lo compra.",
           "como_llega": "Cómo llega el producto al cliente",
-          "como_llegaPh": "Retiran en el local; dos repartos por semana",
           "flota": "Flota",
           "propia": "Propia",
           "tercerizada": "Tercerizada",
@@ -2437,7 +2464,9 @@
             "energia": "Algo de energía o iluminación",
             "residuos": "Algo de residuos o reciclaje",
             "envases": "Algo de envases o packaging",
-            "proveedores": "Algún cambio de proveedor"
+            "proveedores": "Algún cambio de proveedor",
+            "papel": "Something about paper or printing",
+            "traslados": "Something about commuting or travel"
           }
         },
         "restricciones": {
@@ -2453,7 +2482,106 @@
           "local": "El local es",
           "alquilado": "Alquilado",
           "propio": "Propio",
-          "localAyuda": "Define si tiene sentido proponerte cambios en la instalación."
+          "localAyuda": "Define si tiene sentido proponerte cambios en la instalación.",
+          "oficina": "The office is"
+        },
+        "ejemplos": {
+          "gastronomia": {
+            "que_produce": "Sourdough bread, pastries and sandwiches to go",
+            "volumen": "200 kg of flour a week",
+            "equipos": "Oven, two fridges, air conditioning",
+            "que_tiran": "Flour sacks, cardboard, kitchen scraps",
+            "principales": "Flour, yeast, butter",
+            "como_llega": "Pick-up at the shop; two deliveries a week"
+          },
+          "comercio-minorista": {
+            "que_produce": "Corner shop with dry goods, drinks and cleaning products",
+            "volumen": "300 receipts a week",
+            "equipos": "Display fridge, freezer, lights",
+            "que_tiran": "Cardboard boxes, film, wrapping paper",
+            "principales": "Stock from three distributors",
+            "como_llega": "Sold over the counter; motorbike deliveries on Saturdays"
+          },
+          "produccion-alimentos": {
+            "que_produce": "Small-batch jams and preserves",
+            "volumen": "1,500 jars a month",
+            "equipos": "Industrial pots, filling machine, cold room",
+            "que_tiran": "Peels, broken jars, cardboard from supplies",
+            "principales": "Fruit, sugar, glass jars",
+            "como_llega": "We deliver to 20 shops in our own van"
+          },
+          "indumentaria-textil": {
+            "que_produce": "Cotton T-shirts and sweatshirts",
+            "volumen": "800 garments a month",
+            "equipos": "Sewing machines, overlocker, industrial iron",
+            "que_tiran": "Fabric offcuts, thread cones, bags",
+            "principales": "Cotton fabric, thread, labels",
+            "como_llega": "Shipped by post and picked up at the workshop"
+          },
+          "belleza-cuidado-personal": {
+            "que_produce": "Haircuts, colour and hair treatments",
+            "volumen": "120 clients a month",
+            "equipos": "Hair dryers, straighteners, water heater",
+            "que_tiran": "Dye tubes, foil, wipes",
+            "principales": "Dyes, shampoo, disposable gloves",
+            "como_llega": "Clients buy products at the salon"
+          },
+          "servicios-profesionales": {
+            "que_produce": "Accounting firm for small businesses",
+            "volumen": "40 clients a month",
+            "equipos": "Computers, printer, air conditioning",
+            "que_tiran": "Paper, ink cartridges, coffee cups",
+            "principales": "Paper, toner, coffee, cleaning supplies",
+            "como_llega": "Everything is delivered by email"
+          },
+          "logistica-transporte": {
+            "que_produce": "Last-mile delivery for shops",
+            "volumen": "1,200 deliveries a month",
+            "equipos": "Warehouse cold room, lights and gate",
+            "que_tiran": "Film, cardboard, broken pallets",
+            "principales": "Fuel, tyres, packing film",
+            "como_llega": "Three vans of our own on daily routes"
+          },
+          "hoteleria-turismo": {
+            "que_produce": "12-room inn with breakfast",
+            "volumen": "250 occupied nights a month",
+            "equipos": "Washing machines, water heater, air conditioners",
+            "que_tiran": "Bottles, amenity bottles, breakfast leftovers",
+            "principales": "Linen, amenities, breakfast supplies",
+            "como_llega": "Guests arrive on their own"
+          },
+          "agro-vivero-huerta": {
+            "que_produce": "Vegetable seedlings and herbs",
+            "volumen": "3,000 seedlings a season",
+            "equipos": "Irrigation pump, greenhouse lights",
+            "que_tiran": "Broken pots, substrate bags, prunings",
+            "principales": "Substrate, seeds, pots",
+            "como_llega": "Sold at the nursery and at two markets a week"
+          },
+          "limpieza-higiene": {
+            "que_produce": "Cleaning offices and apartment buildings",
+            "volumen": "25 buildings a month",
+            "equipos": "Vacuum cleaners, pressure washer",
+            "que_tiran": "Empty jugs, worn-out cloths, bags",
+            "principales": "Bleach, detergent, degreaser, cloths",
+            "como_llega": "We get to each place by public transport"
+          },
+          "hogar-construccion": {
+            "que_produce": "Custom wooden furniture",
+            "volumen": "15 pieces a month",
+            "equipos": "Circular saw, sanders, compressor",
+            "que_tiran": "Wood offcuts, sawdust, lacquer tins",
+            "principales": "MDF boards, solid wood, fittings, lacquers",
+            "como_llega": "We deliver and install with a hired van"
+          },
+          "reparacion-reuso": {
+            "que_produce": "Phone and computer repairs",
+            "volumen": "150 devices a month",
+            "equipos": "Soldering station, computers, lights",
+            "que_tiran": "Broken screens, batteries, cables",
+            "principales": "Spare parts, screens, batteries",
+            "como_llega": "Picked up at the shop; some motorbike deliveries"
+          }
         }
       },
       "errores": {

@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { Download, Share2, X } from 'lucide-react';
 
 import { RANK_BY_TIER } from '@/lib/ranks';
 import { formatWhole } from '@/lib/impact';
-import { scriptFor } from '@/lib/world/ceremony';
+import { scriptFor, type CeremonyScript } from '@/lib/world/ceremony';
 import { discoveriesAt, type Discovery } from '@/lib/world/game/discoveries';
 import { IMPACT_PROVENANCE } from '@/lib/world/config';
 import type { ImpactTotals } from '@/lib/world/types';
@@ -34,6 +35,22 @@ interface TierUpOverlayProps {
   growth: number;
   goal: number;
   streakDays?: number;
+  /**
+   * Marks a ceremony celebrated. "Seguir jugando" ends whatever is still queued
+   * behind the one on screen, and those have to be marked too or they replay
+   * on the next visit.
+   */
+  onCelebrated?: (script: CeremonyScript) => void;
+}
+
+/** Can this device hand a picture to the share sheet? Otherwise it downloads. */
+function puedeCompartirArchivos(): boolean {
+  try {
+    if (typeof navigator === 'undefined' || !navigator.canShare) return false;
+    return navigator.canShare({ files: [new File([new Blob()], 'brote.png', { type: 'image/png' })] });
+  } catch {
+    return false;
+  }
 }
 
 /** Enough to feel like a lot, few enough to read in five seconds. */
@@ -53,6 +70,7 @@ export function TierUpOverlay({
   growth,
   goal,
   streakDays,
+  onCelebrated,
 }: TierUpOverlayProps) {
   const t = useTranslations('mundo.tierup');
   const tVerb = useTranslations('mundo.verb');
@@ -60,8 +78,11 @@ export function TierUpOverlay({
   const ceremony = useSessionStore((s) => s.ceremony);
   const reducedMotion = useSessionStore((s) => s.reducedMotion);
   const skipCeremony = useSessionStore((s) => s.skipCeremony);
-  const nextCeremony = useSessionStore((s) => s.nextCeremony);
+  const endCeremonies = useSessionStore((s) => s.endCeremonies);
   const [sharing, setSharing] = useState(false);
+  const [compartido, setCompartido] = useState(false);
+  const [puedeCompartir, setPuedeCompartir] = useState(false);
+  useEffect(() => setPuedeCompartir(puedeCompartirArchivos()), []);
   /** Read by the Escape handler, which must not re-bind on every beat. */
   const beatRef = useRef(ceremony.beat);
   beatRef.current = ceremony.beat;
@@ -114,20 +135,29 @@ export function TierUpOverlay({
     [worldIndex, biomeName, growth, goal, streakDays, line, t],
   );
 
-  const onShare = useCallback(
-    async (format: 'portrait' | 'square') => {
-      const canvas = canvasRef.current;
-      if (!canvas || sharing) return;
-      setSharing(true);
-      try {
-        const blob = await composeTierUpCard(canvas, ceremony.before, meta, format);
-        if (blob) await shareCard(blob, `brote-${script?.kind ?? ''}-${script?.tier ?? ''}.png`);
-      } finally {
-        setSharing(false);
-      }
-    },
-    [canvasRef, ceremony.before, meta, script, sharing],
-  );
+  const onShare = useCallback(async () => {
+    const canvas = canvasRef.current;
+    if (!canvas || sharing) return;
+    setSharing(true);
+    try {
+      const blob = await composeTierUpCard(canvas, ceremony.before, meta, 'portrait');
+      // Cancelling the share sheet returns false: nothing to say, the card stays.
+      if (blob && (await shareCard(blob, `brote-${script?.kind ?? ''}-${script?.tier ?? ''}.png`))) setCompartido(true);
+    } finally {
+      setSharing(false);
+    }
+  }, [canvasRef, ceremony.before, meta, script, sharing]);
+
+  /**
+   * "Seguir jugando": the island comes back, now. It used to be `nextCeremony`,
+   * which started the NEXT queued ceremony instead of closing, so the button
+   * read "Volver a la isla" and put you in another cutscene (2026-11-29).
+   */
+  const seguir = useCallback(() => {
+    const rest = endCeremonies();
+    for (const r of rest) onCelebrated?.(scriptFor(r, { reducedMotion }));
+    setCompartido(false);
+  }, [endCeremonies, onCelebrated, reducedMotion]);
 
   // Escape skips, the same as the button. A ceremony that cannot be dismissed
   // from a keyboard is a ceremony that traps somebody.
@@ -135,12 +165,12 @@ export function TierUpOverlay({
     if (request === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (beatRef.current === 'share' || beatRef.current === 'return') nextCeremony();
+      if (beatRef.current === 'share' || beatRef.current === 'return') seguir();
       else skipCeremony();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [request, skipCeremony, nextCeremony]);
+  }, [request, skipCeremony, seguir]);
 
   if (!script || request === null) return null;
   const found = script.kind === 'tier' ? discoveriesAt(script.tier, 1).slice(0, DISCOVER_MAX) : [];
@@ -150,7 +180,9 @@ export function TierUpOverlay({
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 flex flex-col justify-end p-6"
+      // Above every HUD layer: the joystick zone and the top-right counters
+      // used to paint over this and take its taps on a phone (2026-11-29).
+      className="pointer-events-none absolute inset-0 z-40 flex flex-col justify-end pb-[var(--hud-b)] pl-[var(--hud-l)] pr-[var(--hud-r)] pt-[var(--hud-t)]"
       role="status"
       aria-live="polite"
     >
@@ -160,7 +192,7 @@ export function TierUpOverlay({
         <button
           type="button"
           onClick={skipCeremony}
-          className="pointer-events-auto absolute right-4 top-4 rounded-pill bg-brote-ink/60 px-4 py-2 text-caption font-semibold text-brote-cream"
+          className="pointer-events-auto absolute right-[var(--hud-r)] top-[var(--hud-t)] min-h-[44px] rounded-pill bg-brote-ink/70 px-5 py-2.5 text-small font-semibold text-brote-cream backdrop-blur-sm"
         >
           {t('skip')}
         </button>
@@ -206,36 +238,48 @@ export function TierUpOverlay({
       )}
 
       {(beat === 'share' || beat === 'return') && (
-        <Card>
-          <div className="flex flex-wrap gap-3">
-            {/* Dismissing is beat 7. It is a real button rather than a timeout
-                because the card is the one thing the player might want to act
-                on, and nothing else is competing for this screen. */}
+        <Card interactive>
+          {/* What this card is, in one look: the rank reached, that the island
+              is yours again, and ONE optional extra. It used to offer "Guardar
+              el antes y después", "Guardar cuadrado" and "Volver a la isla":
+              two "save" buttons that opened the phone's share sheet and a way
+              back that did not close (2026-11-29). */}
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brote-lime">{t('listo.eyebrow')}</p>
+              <h2 className="mt-1 font-display text-h2 font-bold leading-tight text-brote-cream">{heading}</h2>
+            </div>
             <button
               type="button"
-              onClick={() => onShare('portrait')}
+              onClick={seguir}
+              aria-label={t('listo.cerrar')}
+              className="pointer-events-auto -mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-brote-cream/80 transition-colors hover:bg-white/10 hover:text-brote-cream"
+            >
+              <X className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+          <p className="mt-1.5 text-small leading-relaxed text-brote-cream/80">
+            {compartido ? t('listo.compartido') : puedeCompartir ? t('listo.cuerpoCompartir') : t('listo.cuerpoDescargar')}
+          </p>
+          <div className="mt-4 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={seguir}
+              className="pointer-events-auto min-h-[48px] rounded-pill bg-brote-cream px-5 py-3 text-body font-bold text-brote-ink transition-transform active:scale-[0.98]"
+            >
+              {t('listo.seguir')}
+            </button>
+            <button
+              type="button"
+              onClick={() => void onShare()}
               disabled={sharing}
               className={cn(
-                'pointer-events-auto rounded-pill bg-brote-green px-5 py-3 text-body font-semibold text-white',
+                'pointer-events-auto flex min-h-[48px] items-center justify-center gap-2 rounded-pill border border-white/25 px-5 py-3 text-small font-semibold text-brote-cream transition-colors hover:bg-white/10',
                 sharing && 'opacity-60',
               )}
             >
-              {t('share')}
-            </button>
-            <button
-              type="button"
-              onClick={() => onShare('square')}
-              disabled={sharing}
-              className="pointer-events-auto rounded-pill bg-brote-cream/95 px-5 py-3 text-body font-semibold text-brote-ink"
-            >
-              {t('square')}
-            </button>
-            <button
-              type="button"
-              onClick={nextCeremony}
-              className="pointer-events-auto rounded-pill px-5 py-3 text-body font-semibold text-brote-cream underline"
-            >
-              {t('volver')}
+              {puedeCompartir ? <Share2 className="h-4 w-4" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />}
+              {sharing ? t('listo.armando') : puedeCompartir ? t('listo.compartir') : t('listo.descargar')}
             </button>
           </div>
         </Card>
@@ -244,10 +288,20 @@ export function TierUpOverlay({
   );
 }
 
-/** One card, one message. The ceremony never stacks two. */
-function Card({ children }: { children: React.ReactNode }) {
+/**
+ * One card, one message. The ceremony never stacks two. The last card is
+ * `interactive`: a tap in its padding lands on the card, not on the world
+ * behind it (where it started a camera drag).
+ */
+function Card({ children, interactive = false }: { children: React.ReactNode; interactive?: boolean }) {
   return (
-    <div className="pointer-events-none mx-auto w-full max-w-md rounded-2xl bg-brote-ink/80 p-5 backdrop-blur-sm">
+    <div
+      className={cn(
+        'mx-auto max-h-full w-full max-w-md rounded-2xl bg-brote-ink/85 p-5 backdrop-blur-sm acostado:mr-0 acostado:max-w-sm acostado:p-4',
+        interactive && 'touch-pan-y overflow-y-auto overscroll-contain',
+        interactive ? 'pointer-events-auto shadow-2xl' : 'pointer-events-none',
+      )}
+    >
       {children}
     </div>
   );

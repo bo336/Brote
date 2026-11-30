@@ -992,9 +992,6 @@
       "worldtitle": "Mundo {n}",
       "worldline": "Tu isla cambió de aire. Bienvenido al mundo {n}.",
       "newverb": "Ahora podés {verbo}.",
-      "share": "Guardar el antes y después",
-      "square": "Guardar cuadrado",
-      "volver": "Volver a la isla",
       "antes": "Antes",
       "ahora": "Ahora",
       "skip": "Saltear",
@@ -1010,7 +1007,19 @@
       "t10": "Se despejó el horizonte. Hay otra orilla.",
       "t11": "Gaia. Tu isla ya puede sembrar otras.",
       "descubriste": "Descubriste",
-      "descubristeLine": "Ya están en tu isla, esperando que los restaures jugando."
+      "descubristeLine": "Ya están en tu isla, esperando que los restaures jugando.",
+      "listo": {
+        "eyebrow": "Tu isla creció",
+        "cerrar": "Cerrar y seguir jugando",
+        "seguir": "Seguir jugando",
+        "compartir": "Compartir el antes y después",
+        "descargar": "Descargar el antes y después",
+        "armando": "Armando la imagen…",
+        "cuerpoCompartir": "Tu isla ya es tuya de nuevo. Si querés, armamos una imagen con el antes y el después para compartir.",
+        "cuerpoDescargar": "Tu isla ya es tuya de nuevo. Si querés, bajá una imagen con el antes y el después.",
+        "compartido": "¡Listo! Ya podés seguir jugando."
+      },
+      "volver": "Volver a la isla"
     },
     "world": {
       "complete": "Completaste un mundo. Tu isla cambió de color."
@@ -1053,7 +1062,8 @@
       "sound": "Sonido",
       "music": "Música",
       "text": "Tamaño de texto",
-      "vibrate": "Vibración"
+      "vibrate": "Vibración",
+      "title": "Ajustes"
     },
     "chore": {
       "regar_canteros": "Regar los canteros",
@@ -1789,6 +1799,14 @@
     "liviano": {
       "aviso": "Modo liviano: la última vez tu teléfono no pudo con la isla completa.",
       "probar": "Probar completa"
+    },
+    "giro": {
+      "titulo": "Girá el teléfono",
+      "cuerpo": "Acostado se juega más cómodo: con un pulgar caminás y con el otro mirás y saltás.",
+      "traba": "Cuando lo gires, el juego se acomoda solo. Si la pantalla no gira, desactivá el bloqueo de rotación.",
+      "quedarme": "Seguir en vertical",
+      "completa": "Pantalla completa",
+      "salirCompleta": "Salir de pantalla completa"
     }
   },
   "negocio": {
@@ -2349,9 +2367,9 @@
       "dossier": {
         "eyebrow": "Mejora · dossier",
         "titulo": "Cómo funciona tu negocio",
-        "intro": "Ocho bloques cortos. Cuanto más completo, mejores los objetivos. Se guarda bloque por bloque y lo podés editar cuando quieras.",
+        "intro": "Unos pasos cortos, solo con lo que aplica a tu negocio. Cuanto más completo, mejores los objetivos. Se guarda paso por paso y lo podés editar cuando quieras.",
         "completitud": "Dossier al {n}%",
-        "bloque": "Bloque {n} de 8",
+        "bloque": "Paso {n} de {total}",
         "guardado": "Guardado",
         "siguiente": "Siguiente",
         "atras": "Atrás",
@@ -2369,13 +2387,24 @@
         },
         "operacion": {
           "titulo": "Operación",
-          "subtitulo": "Qué hacen y en qué volumen.",
-          "que_produce": "Qué producen o venden",
-          "que_producePh": "Pan de masa madre, facturas y sándwiches para llevar",
+          "subtitulo": "Qué hacen y dónde. Con esto dejamos afuera las preguntas que no te tocan.",
           "volumen": "Volumen aproximado",
-          "volumenPh": "200 kg de harina por semana",
           "estacionalidad": "Estacionalidad",
-          "estacionalidadPh": "Baja en enero, sube en invierno"
+          "estacionalidadPh": "Baja en enero, sube en invierno",
+          "ofrece": "Qué ofrecen",
+          "ofrece_fabrica": "Hacemos lo que vendemos",
+          "ofrece_revende": "Compramos y vendemos",
+          "ofrece_servicios": "Damos un servicio",
+          "lugar": "Dónde trabajan",
+          "lugar_local": "Local, taller o depósito",
+          "lugar_oficina": "Oficina",
+          "lugar_cowork": "Oficina compartida o cowork",
+          "lugar_casa": "Desde casa",
+          "lugar_movil": "Sin lugar fijo (a domicilio, en la calle)",
+          "que_produce_fabrica": "Qué hacen",
+          "que_produce_revende": "Qué venden",
+          "que_produce_servicios": "Qué servicio dan",
+          "volumen_servicios": "Cuántos clientes o trabajos por mes"
         },
         "energia": {
           "titulo": "Energía",
@@ -2387,13 +2416,12 @@
           "tiene_factura": "¿Tenés las facturas a mano?",
           "consumo_mensual": "Consumo mensual (kWh)",
           "equipos": "Equipos grandes",
-          "equiposPh": "Horno, dos heladeras, aire acondicionado"
+          "subtituloCasa": "Si trabajás desde casa, sirve la factura de tu casa."
         },
         "residuos": {
           "titulo": "Residuos",
           "subtitulo": "Qué sale por la puerta cada semana.",
           "que_tiran": "Qué tiran",
-          "que_tiranPh": "Bolsas de harina, cartón, restos de cocina",
           "bolsas_semana": "Bolsas de residuo mixto por semana",
           "separa": "¿Separan alguna corriente?",
           "retiro_reciclables": "¿Tienen quién retire los reciclables?"
@@ -2411,15 +2439,14 @@
           "titulo": "Insumos y proveedores",
           "subtitulo": "De dónde viene lo que usás.",
           "principales": "Insumos principales",
-          "principalesPh": "Harina, levadura, manteca",
           "proveedores_clave": "Cuántos proveedores clave",
-          "puede_cambiar_proveedores": "¿Podés cambiar de proveedor si aparece uno mejor?"
+          "puede_cambiar_proveedores": "¿Podés cambiar de proveedor si aparece uno mejor?",
+          "principales_servicios": "Qué compran seguido para trabajar"
         },
         "logistica": {
           "titulo": "Logística",
           "subtitulo": "Cómo llega lo que vendés a quien lo compra.",
           "como_llega": "Cómo llega el producto al cliente",
-          "como_llegaPh": "Retiran en el local; dos repartos por semana",
           "flota": "Flota",
           "propia": "Propia",
           "tercerizada": "Tercerizada",
@@ -2437,7 +2464,9 @@
             "energia": "Algo de energía o iluminación",
             "residuos": "Algo de residuos o reciclaje",
             "envases": "Algo de envases o packaging",
-            "proveedores": "Algún cambio de proveedor"
+            "proveedores": "Algún cambio de proveedor",
+            "papel": "Algo de papel o impresiones",
+            "traslados": "Algo de traslados o viajes"
           }
         },
         "restricciones": {
@@ -2453,7 +2482,106 @@
           "local": "El local es",
           "alquilado": "Alquilado",
           "propio": "Propio",
-          "localAyuda": "Define si tiene sentido proponerte cambios en la instalación."
+          "localAyuda": "Define si tiene sentido proponerte cambios en la instalación.",
+          "oficina": "La oficina es"
+        },
+        "ejemplos": {
+          "gastronomia": {
+            "que_produce": "Pan de masa madre, facturas y sándwiches para llevar",
+            "volumen": "200 kg de harina por semana",
+            "equipos": "Horno, dos heladeras, aire acondicionado",
+            "que_tiran": "Bolsas de harina, cartón, restos de cocina",
+            "principales": "Harina, levadura, manteca",
+            "como_llega": "Retiran en el local; dos repartos por semana"
+          },
+          "comercio-minorista": {
+            "que_produce": "Almacén con secos, bebidas y artículos de limpieza",
+            "volumen": "300 tickets por semana",
+            "equipos": "Heladera exhibidora, freezer, luces",
+            "que_tiran": "Cajas de cartón, film, papel de envolver",
+            "principales": "Mercadería de tres distribuidores",
+            "como_llega": "Venden en el mostrador; envíos en moto los sábados"
+          },
+          "produccion-alimentos": {
+            "que_produce": "Mermeladas y conservas artesanales",
+            "volumen": "1.500 frascos por mes",
+            "equipos": "Ollas industriales, envasadora, cámara de frío",
+            "que_tiran": "Cáscaras, frascos rotos, cartón de los insumos",
+            "principales": "Fruta, azúcar, frascos de vidrio",
+            "como_llega": "Repartimos a 20 almacenes con camioneta propia"
+          },
+          "indumentaria-textil": {
+            "que_produce": "Remeras y buzos de algodón",
+            "volumen": "800 prendas por mes",
+            "equipos": "Rectas, overlock, plancha industrial",
+            "que_tiran": "Retazos de tela, conos de hilo, bolsas",
+            "principales": "Tela de algodón, hilos, etiquetas",
+            "como_llega": "Envíos por correo y retiro en el taller"
+          },
+          "belleza-cuidado-personal": {
+            "que_produce": "Cortes, color y tratamientos capilares",
+            "volumen": "120 clientes por mes",
+            "equipos": "Secadores, planchitas, termotanque",
+            "que_tiran": "Envases de tintura, papel de aluminio, toallitas",
+            "principales": "Tinturas, shampoo, guantes descartables",
+            "como_llega": "Los clientes compran productos en el salón"
+          },
+          "servicios-profesionales": {
+            "que_produce": "Estudio contable para pymes",
+            "volumen": "40 clientes por mes",
+            "equipos": "Computadoras, impresora, aire acondicionado",
+            "que_tiran": "Papel, cartuchos de tinta, vasos de café",
+            "principales": "Papel, tóner, café, artículos de limpieza",
+            "como_llega": "Todo se entrega por mail"
+          },
+          "logistica-transporte": {
+            "que_produce": "Reparto de última milla para comercios",
+            "volumen": "1.200 entregas por mes",
+            "equipos": "Cámara de frío, luces y portón del depósito",
+            "que_tiran": "Film, cartón, pallets rotos",
+            "principales": "Combustible, cubiertas, film para embalar",
+            "como_llega": "Tres camionetas propias con rutas diarias"
+          },
+          "hoteleria-turismo": {
+            "que_produce": "Hostería de 12 habitaciones con desayuno",
+            "volumen": "250 noches ocupadas por mes",
+            "equipos": "Lavarropas, termotanque, aires acondicionados",
+            "que_tiran": "Botellas, envases de amenities, restos del desayuno",
+            "principales": "Blancos, amenities, insumos del desayuno",
+            "como_llega": "Los huéspedes llegan por su cuenta"
+          },
+          "agro-vivero-huerta": {
+            "que_produce": "Plantines de huerta y aromáticas",
+            "volumen": "3.000 plantines por temporada",
+            "equipos": "Bomba de riego, luces del invernadero",
+            "que_tiran": "Macetas rotas, bolsas de sustrato, poda",
+            "principales": "Sustrato, semillas, macetas",
+            "como_llega": "Venden en el vivero y en dos ferias por semana"
+          },
+          "limpieza-higiene": {
+            "que_produce": "Limpieza de oficinas y consorcios",
+            "volumen": "25 edificios por mes",
+            "equipos": "Aspiradoras, hidrolavadora",
+            "que_tiran": "Bidones vacíos, trapos gastados, bolsas",
+            "principales": "Lavandina, detergente, desengrasante, trapos",
+            "como_llega": "Vamos a cada lugar en transporte público"
+          },
+          "hogar-construccion": {
+            "que_produce": "Muebles de madera a medida",
+            "volumen": "15 muebles por mes",
+            "equipos": "Sierra circular, lijadoras, compresor",
+            "que_tiran": "Recortes de madera, aserrín, latas de laca",
+            "principales": "Placas de MDF, madera maciza, herrajes, lacas",
+            "como_llega": "Entregamos e instalamos con flete tercerizado"
+          },
+          "reparacion-reuso": {
+            "que_produce": "Reparación de celulares y computadoras",
+            "volumen": "150 equipos por mes",
+            "equipos": "Estación de soldado, computadoras, luces",
+            "que_tiran": "Pantallas rotas, baterías, cables",
+            "principales": "Repuestos, pantallas, baterías",
+            "como_llega": "Retiran en el local; algunos envíos en moto"
+          }
         }
       },
       "errores": {

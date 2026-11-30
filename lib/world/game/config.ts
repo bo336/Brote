@@ -114,6 +114,8 @@ export const GAME = {
     stationDistanceM: 7.5,
     stationPitchDeg: 30,
     stationDropM: 2.4,
+    /** Held sideways the panel is on the right: the station moves left, not up. */
+    acostado: { panelPct: 0.52, panelMaxPx: 416, dropM: 0.4 },
     talkDistanceM: 4.6,
     talkPitchDeg: 12,
     talkLookUpM: 0.55,

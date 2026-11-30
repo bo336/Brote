@@ -39,7 +39,7 @@ export function Camino() {
         <p className="mt-2">
           {t.rich('nivel', { ...rich, tier: ctx.tier, rank: RANKS[ctx.tier - 1]?.name_es ?? '', div: ctx.div })}
         </p>
-        <Link href="/acciones" className="mt-3 inline-block rounded-full bg-white/10 px-3.5 py-1.5 text-[12.5px] font-semibold text-brote-cream">
+        <Link href="/acciones" className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-white/10 px-4 py-1.5 text-[12.5px] font-semibold text-brote-cream">
           {t('irAcciones')}
         </Link>
       </section>

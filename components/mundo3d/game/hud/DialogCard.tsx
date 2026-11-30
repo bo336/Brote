@@ -46,13 +46,13 @@ export function DialogCard() {
 
   if (!dialog || lines.length === 0) return null;
   return (
-    <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-20 flex justify-center px-4 pb-[max(env(safe-area-inset-bottom),20px)]">
+    <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-20 flex justify-center pb-[var(--hud-b)] pl-[var(--hud-l)] pr-[var(--hud-r)]">
       <motion.button
         type="button"
         onClick={next}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-xl rounded-3xl bg-brote-cream px-5 py-4 text-left text-brote-ink shadow-soft-lg"
+        className="w-full max-w-xl rounded-3xl bg-brote-cream px-5 py-4 text-left text-brote-ink shadow-soft-lg acostado:py-3"
       >
         <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em]">
           <span className="h-3 w-3 rounded-full" style={{ background: COLOR[dialog.who] ?? '#9CC93B' }} />

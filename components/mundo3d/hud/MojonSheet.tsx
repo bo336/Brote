@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { X } from 'lucide-react';
 
 import { formatWater } from '@/lib/impact';
 import { buildMojon } from '@/lib/world/mojon';
@@ -49,6 +50,7 @@ function Badge({ kind }: { kind: 'medido' | 'estimado' }) {
 
 export function MojonSheet({ open, onClose, totals, tier, collectiveWaterL }: MojonSheetProps) {
   const t = useTranslations('mundo.mojon');
+  const tJuego = useTranslations('mundo.juego');
   const [showMethod, setShowMethod] = useState(false);
 
   const panel = useMemo(
@@ -59,15 +61,20 @@ export function MojonSheet({ open, onClose, totals, tier, collectiveWaterL }: Mo
   if (!open) return null;
 
   return (
-    <div className="absolute inset-0 z-10 flex items-end bg-brote-ink/50" onClick={onClose}>
+    <div className="absolute inset-0 z-10 flex items-end bg-brote-ink/50 acostado:items-stretch acostado:justify-end" onClick={onClose}>
       <div
-        className="max-h-[85%] w-full overflow-y-auto rounded-t-[24px] bg-background p-5 pb-10"
+        className="max-h-[85%] w-full touch-pan-y overflow-y-auto overscroll-contain rounded-t-[24px] bg-background pb-10 pl-5 pr-[max(env(safe-area-inset-right),1.25rem)] acostado:max-h-none acostado:w-[min(30rem,64%)] acostado:rounded-l-[24px] acostado:rounded-tr-none"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label={t('title')}
       >
-        <h2 className="text-body font-semibold">{t('title')}</h2>
+        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-background pt-3 acostado:pt-[var(--hud-t)]">
+          <h2 className="text-body font-semibold">{t('title')}</h2>
+          <button type="button" onClick={onClose} aria-label={tJuego('cerrar')} className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-2">
+            <X className="h-5 w-5" aria-hidden />
+          </button>
+        </header>
 
         {panel.rows.length === 0 ? (
           // Nothing logged yet is not an error and not an empty state to
@@ -118,7 +125,7 @@ export function MojonSheet({ open, onClose, totals, tier, collectiveWaterL }: Mo
           type="button"
           onClick={() => setShowMethod((v) => !v)}
           aria-expanded={showMethod}
-          className="mt-4 text-caption font-semibold text-brote-greenDeep underline underline-offset-2"
+          className="mt-2 min-h-[44px] text-caption font-semibold text-brote-greenDeep underline underline-offset-2"
         >
           {t('como')}
         </button>

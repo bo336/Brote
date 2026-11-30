@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('titulo') };
 }
 
-/** `/negocio/mejora/dossier` — los ocho bloques, uno por pantalla (fase 2 §4). */
+/** `/negocio/mejora/dossier` — un bloque por pantalla, solo los que le aplican al negocio (fase 2 §4, `lib/mejora/perfil.ts`). */
 export default async function DossierPage({ searchParams }: { searchParams: { b?: string } }) {
   const activo = await getActiveBusiness();
   if (!activo) redirect('/negocio/alta');
@@ -22,6 +22,7 @@ export default async function DossierPage({ searchParams }: { searchParams: { b?
   return (
     <DossierNegocio
       negocioId={activo.id}
+      rubro={estado.negocio.rubro}
       inicial={dossier}
       completitudInicial={estado.dossier?.completitud ?? 0}
       puedeEditar={puede(estado.rol, 'editar_negocio')}

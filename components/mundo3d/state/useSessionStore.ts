@@ -154,6 +154,12 @@ interface SessionStoreState {
   queueCeremonies: (requests: readonly CeremonyRequest[]) => void;
   /** Start the next queued one, or clear when the queue is empty. */
   nextCeremony: () => void;
+  /**
+   * "Seguir jugando": ends the ceremony on screen **and anything still queued
+   * behind it**, and gives the island back. Returns what was still queued, so
+   * the caller can mark it celebrated — otherwise it would replay next visit.
+   */
+  endCeremonies: () => CeremonyRequest[];
   setCeremonyBeat: (beat: BeatId) => void;
   setCeremonyBefore: (before: string | null) => void;
   skipCeremony: () => void;
@@ -221,6 +227,9 @@ interface SessionStoreState {
   markControl: (k: ControlKind) => void;
   helpOpen: boolean;
   setHelpOpen: (open: boolean) => void;
+  /** The "turn the phone" question is up: the guide waits for the answer. */
+  giroPendiente: boolean;
+  setGiroPendiente: (pendiente: boolean) => void;
   /** Saplings planted this session, growing where they went in. */
   plantings: Planting[];
   addPlanting: (at: readonly [number, number, number]) => void;
@@ -249,7 +258,7 @@ export interface Planting {
 const MAX_PLANTINGS = 12;
 let rewardSeq = 0;
 
-export const useSessionStore = create<SessionStoreState>((set) => ({
+export const useSessionStore = create<SessionStoreState>((set, get) => ({
   ready: false,
   active: null,
   hud: 'play',
@@ -281,6 +290,11 @@ export const useSessionStore = create<SessionStoreState>((set) => ({
         hud: 'cutscene' as const,
       };
     }),
+  endCeremonies: () => {
+    const rest = get().ceremonyQueue;
+    set({ ceremony: NO_CEREMONY, ceremonyQueue: [], hud: 'play' });
+    return rest;
+  },
   setCeremonyBeat: (beat) =>
     set((s) => (s.ceremony.beat === beat ? s : { ceremony: { ...s.ceremony, beat } })),
   setCeremonyBefore: (before) => set((s) => ({ ceremony: { ...s.ceremony, before } })),
@@ -357,6 +371,8 @@ export const useSessionStore = create<SessionStoreState>((set) => ({
   markControl: (k) => set((s) => (s.controlsUsed[k] ? s : { controlsUsed: { ...s.controlsUsed, [k]: true } })),
   helpOpen: false,
   setHelpOpen: (helpOpen) => set({ helpOpen }),
+  giroPendiente: false,
+  setGiroPendiente: (giroPendiente) => set({ giroPendiente }),
   plantings: [],
   addPlanting: (at) =>
     set((s) => ({

@@ -13,7 +13,7 @@ import type { Dossier } from './tipos';
  * medición en lugar de reducción. No son lo mismo y nunca se colapsan.
  */
 export const DOSSIER_VACIO: Dossier = {
-  operacion: { que_produce: '', volumen: '', estacionalidad: '' },
+  operacion: { que_produce: '', volumen: '', estacionalidad: '', ofrece: null, lugar: null },
   energia: { suministro: null, tiene_factura: null, consumo_mensual: null, equipos: '' },
   residuos: { que_tiran: '', bolsas_semana: null, separa: null, retiro_reciclables: null },
   agua: { es_relevante: null, medicion: null, consumo_mensual: null },

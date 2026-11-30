@@ -121,13 +121,13 @@ export function MundoNoAbre({
   const src = snapshotUrl || defaultPosterFor(Math.min(11, Math.max(1, tier)));
 
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col bg-brote-ink text-brote-cream">
-      <div className="relative h-[42dvh] w-full overflow-hidden">
+    <div className="fixed inset-0 z-[70] flex flex-col bg-brote-ink text-brote-cream acostado:flex-row">
+      <div className="relative h-[42dvh] w-full shrink-0 overflow-hidden acostado:h-full acostado:w-[40%]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt="" className="h-full w-full object-cover opacity-80" />
         <div aria-hidden className="absolute inset-0 bg-ink-scrim" />
       </div>
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6">
+      <div className="mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col gap-3 overflow-y-auto px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 acostado:pr-[max(1.5rem,env(safe-area-inset-right))] acostado:pt-4">
         <h1 className="font-display text-h1 font-bold leading-tight">{t(`titulo_${motivo}`)}</h1>
         <p className="text-small leading-relaxed text-brote-cream/75">{t(`cuerpo_${motivo}`)}</p>
         <div className="mt-auto flex flex-col gap-2.5">

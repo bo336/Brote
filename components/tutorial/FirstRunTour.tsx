@@ -141,7 +141,7 @@ export function FirstRunTour({ force = false, onClose }: { force?: boolean; onCl
         role="dialog"
         aria-modal="true"
         aria-labelledby="tour-titulo"
-        className="w-full max-w-sm rounded-sheet border border-border bg-surface p-5 shadow-soft-lg"
+        className="max-h-full w-full max-w-sm overflow-y-auto overscroll-contain rounded-sheet border border-border bg-surface p-5 shadow-soft-lg"
       >
         <div className="mb-4 flex items-start justify-between">
           <span className="flex items-center" aria-hidden>

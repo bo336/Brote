@@ -9,7 +9,7 @@ import { arrivalPlan, type ArrivalPlan } from '@/lib/render/arrivals';
 import { ISLAND_WIDE, REVEAL_OFF, smoothEase, type RevealState } from '@/lib/render/reveal';
 import { updateReveal } from '@/lib/render/materials';
 import { CLAY } from '@/lib/render/palette';
-import { SHARE_CARD, TERRAIN } from '@/lib/world/config';
+import { CEREMONY, SHARE_CARD } from '@/lib/world/config';
 import { sampleHeight, type Heightfield } from '@/lib/world/terrain';
 import type { IslandLayout } from '@/lib/world/layout';
 import type { CameraShot } from '@/lib/render/reveal';
@@ -206,7 +206,7 @@ export function useCeremonyRunner({
     // Skipping jumps straight to it. Nothing is lost: beat 2 already took the
     // before-shot and the overlay composes the after from the live canvas.
     if (skipped) elapsed.current = hold;
-    else elapsed.current = Math.min(hold, elapsed.current + Math.min(delta, TERRAIN.frameClampS));
+    else elapsed.current = Math.min(hold, elapsed.current + Math.min(delta, CEREMONY.clockClampS));
 
     const at = beatAt(script, elapsed.current);
     if (at.beat.id !== lastBeat.current) {

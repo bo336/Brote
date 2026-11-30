@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { X } from 'lucide-react';
 
 import { useSettings } from '@/stores/settings';
 import { cn } from '@/lib/utils/cn';
@@ -27,7 +28,7 @@ const QUALITY_OPTIONS: { value: QualityValue; key: string }[] = [
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 py-3">
+    <div className="flex min-h-[52px] items-center justify-between gap-4 py-1">
       <span className="text-small">{label}</span>
       {children}
     </div>
@@ -36,42 +37,51 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
+    // 44 px to the thumb around a 28 px switch.
     <button
       type="button"
       role="switch"
       aria-checked={on}
       aria-label={label}
       onClick={() => onChange(!on)}
-      className={cn(
-        'relative h-7 w-12 shrink-0 rounded-pill transition-colors',
-        on ? 'bg-brote-green' : 'bg-muted',
-      )}
+      className="flex h-11 w-14 shrink-0 items-center justify-center"
     >
-      <span
-        className={cn(
-          'absolute top-1 h-5 w-5 rounded-full bg-white transition-transform',
-          on ? 'translate-x-6' : 'translate-x-1',
-        )}
-      />
+      <span className={cn('relative h-7 w-12 rounded-pill transition-colors', on ? 'bg-brote-green' : 'bg-muted')}>
+        {/* `left-0`: without it the knob started from the middle of the track,
+            so "on" drew it outside the switch and "off" looked like "on". */}
+        <span
+          className={cn(
+            'absolute left-0 top-1 h-5 w-5 rounded-full bg-white shadow transition-transform',
+            on ? 'translate-x-6' : 'translate-x-1',
+          )}
+        />
+      </span>
     </button>
   );
 }
 
 export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useTranslations('mundo');
+  const tJuego = useTranslations('mundo.juego');
   const settings = useSettings();
 
   if (!open) return null;
   return (
-    <div className="absolute inset-0 z-10 flex items-end bg-brote-ink/50" onClick={onClose}>
+    <div className="absolute inset-0 z-10 flex items-end bg-brote-ink/50 acostado:items-stretch acostado:justify-end" onClick={onClose}>
       <div
-        className="max-h-[80%] w-full overflow-y-auto rounded-t-[24px] bg-background p-5 pb-10"
+        className="flex max-h-[80%] w-full flex-col rounded-t-[24px] bg-background acostado:max-h-none acostado:w-[min(30rem,64%)] acostado:rounded-l-[24px] acostado:rounded-tr-none"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-label={t('set.quality.label')}
+        aria-label={t('set.title')}
       >
-        <div className="divide-y divide-border">
+        <header className="flex shrink-0 items-center justify-between gap-3 pl-5 pr-[max(env(safe-area-inset-right),0.75rem)] pt-3 acostado:pt-[var(--hud-t)]">
+          <h2 className="font-display text-h3 font-bold">{t('set.title')}</h2>
+          <button type="button" onClick={onClose} aria-label={tJuego('cerrar')} className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-2">
+            <X className="h-5 w-5" aria-hidden />
+          </button>
+        </header>
+        <div className="min-h-0 touch-pan-y divide-y divide-border overflow-y-auto overscroll-contain pb-[max(env(safe-area-inset-bottom),2rem)] pl-5 pr-[max(env(safe-area-inset-right),1.25rem)]">
           <div className="py-3">
             <span className="text-small">{t('set.quality.label')}</span>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -82,7 +92,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
                   onClick={() => settings.setDetailMode(option.value)}
                   aria-pressed={settings.detailMode === option.value}
                   className={cn(
-                    'rounded-pill px-4 py-2 text-caption font-semibold transition-colors',
+                    'min-h-[44px] rounded-pill px-4 py-2 text-caption font-semibold transition-colors',
                     settings.detailMode === option.value
                       ? 'bg-brote-green text-white'
                       : 'bg-surface-2 text-muted-foreground',
@@ -122,7 +132,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
                   cameraSensitivityY: Number(e.target.value),
                 })
               }
-              className="w-32"
+              className="h-11 w-40 max-w-[45%]"
             />
           </Row>
           <Row label={t('set.sound')}>

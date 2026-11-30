@@ -59,9 +59,11 @@ export function ControlsHelp() {
           // On a phone it sat over the goal card, three rows tall: now it is the
           // three gestures a thumb cannot see (the jump and use buttons label
           // themselves), low in the frame between the thumbs.
-          className="pointer-events-auto absolute inset-x-0 bottom-4 mx-auto w-fit max-w-[94vw] rounded-2xl bg-brote-ink/65 px-3.5 py-2.5 text-white backdrop-blur-md [@media(pointer:coarse)]:bottom-[24%] [@media(pointer:coarse)]:max-w-[78vw] [@media(pointer:coarse)]:px-3 [@media(pointer:coarse)]:py-2"
+          // Nothing in it is a button (`pointer-events-none`), so a thumb goes
+          // straight through. Sideways it is one line between the two thumbs.
+          className="pointer-events-none absolute inset-x-0 bottom-4 mx-auto w-fit max-w-[94vw] rounded-2xl bg-brote-ink/65 px-3.5 py-2.5 text-white backdrop-blur-md [@media(pointer:coarse)]:bottom-[24%] [@media(pointer:coarse)]:max-w-[78vw] [@media(pointer:coarse)]:px-3 [@media(pointer:coarse)]:py-2 acostado:!bottom-[var(--hud-b)] acostado:!max-w-[50vw]"
         >
-          <p className="mb-1.5 text-center text-[11px] font-semibold uppercase tracking-[0.1em] text-brote-sun">{t('guide.title')}</p>
+          <p className="mb-1.5 text-center text-[11px] font-semibold uppercase tracking-[0.1em] text-brote-sun acostado:hidden">{t('guide.title')}</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
             {ROWS.filter((row) => !touch || TOUCH_KINDS.has(row.kind)).map((row) => {
               const done = row.kind !== 'run' && used[row.kind];

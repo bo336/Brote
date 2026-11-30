@@ -9,6 +9,7 @@ import {
   palancasParaPrompt,
 } from '@/lib/mejora/generador';
 import { palanca } from '@/lib/mejora/palancas';
+import { tieneEspacioPropio } from '@/lib/mejora/perfil';
 import { validarObjetivo } from '@/lib/mejora/realismo';
 import { replanificarPorReglas } from '@/lib/mejora/replanificar';
 import type {
@@ -123,9 +124,18 @@ export async function generarObjetivos(
   let validos: ObjetivoPropuesto[] = [];
   let por: 'ia' | 'reglas' = 'reglas';
   let limite = false;
+  // Lo que la IA puede proponer: las palancas que ya pasaron el perfil del
+  // negocio, y nada de un tema que el dossier dice que no tienen (agua, la luz
+  // de un local que no tienen).
+  const permitidas = palancasParaPrompt(negocio, dossier);
+  const slugsPermitidos = new Set(permitidas.map((p) => p.slug));
+  const aplicaAlNegocio = (o: ObjetivoPropuesto) =>
+    (!o.palanca_slug || slugsPermitidos.has(o.palanca_slug)) &&
+    !(o.dominio === 'agua' && dossier.agua.es_relevante === false) &&
+    !(o.dominio === 'energia' && !tieneEspacioPropio(dossier.operacion.lugar));
   try {
     const { data } = await supabase.functions.invoke('business-goals', {
-      body: { business_id: negocioId, modo: 'generar', palancas: palancasParaPrompt(negocio, dossier) },
+      body: { business_id: negocioId, modo: 'generar', palancas: permitidas },
     });
     const r = data as { ok?: boolean; status?: string; datos?: { objetivos?: unknown[] } } | null;
     if (r?.status === 'limite') limite = true;
@@ -137,7 +147,8 @@ export async function generarObjetivos(
           const claves = palanca(o.palanca_slug)?.claves;
           return validarObjetivo(o, ctx, { claves }).valido;
         })
-        .filter((o) => !o.palanca_slug || !excluir.includes(o.palanca_slug));
+        .filter((o) => !o.palanca_slug || !excluir.includes(o.palanca_slug))
+        .filter(aplicaAlNegocio);
       if (validos.length > 0) por = 'ia';
     }
   } catch {

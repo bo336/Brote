@@ -59,11 +59,14 @@ interface Verdict {
   chose: BinId;
 }
 
+/** One list, always the same one: a new `[]` per read loops the store's subscriber. */
+const SIN_RESIDUOS: WasteKind[] = [];
+
 export function SortGame() {
   const t = useTranslations('mundo.juego');
   const screen = useGameUi((s) => s.screen);
   const close = useGameUi((s) => s.close);
-  const bag = useGameStore((s) => s.state?.bag.residuos ?? []);
+  const bag = useGameStore((s) => s.state?.bag.residuos ?? SIN_RESIDUOS);
   const lvl = useGameStore((s) => s.state?.stations.punto_limpio?.lvl ?? 1);
   const dispatch = useGameStore((s) => s.dispatch);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
@@ -106,20 +109,20 @@ export function SortGame() {
   const shown = verdict?.waste ?? current;
 
   return (
-    <div className="pointer-events-auto absolute inset-0 z-20 flex flex-col bg-brote-ink/92 px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-[max(env(safe-area-inset-top),20px)] text-brote-cream backdrop-blur-sm">
-      <header className="mx-auto flex w-full max-w-xl items-center justify-between">
+    <div className="pointer-events-auto absolute inset-0 z-20 flex flex-col bg-brote-ink/95 pb-[var(--hud-b)] pl-[max(env(safe-area-inset-left),1.25rem)] pr-[max(env(safe-area-inset-right),1.25rem)] pt-[max(env(safe-area-inset-top),20px)] text-brote-cream backdrop-blur-sm acostado:grid acostado:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] acostado:grid-rows-[auto_minmax(0,1fr)] acostado:gap-x-4 acostado:pt-[var(--hud-t)]">
+      <button type="button" onClick={close} aria-label={t('cerrar')} className="absolute right-[max(env(safe-area-inset-right),1.25rem)] top-[max(env(safe-area-inset-top),20px)] z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 acostado:top-[var(--hud-t)]">
+        <X className="h-5 w-5" aria-hidden />
+      </button>
+      <header className="mx-auto w-full max-w-xl pr-14 acostado:pr-0">
         <div>
           <h2 className="font-display text-[22px] font-bold">{t('separar.titulo')}</h2>
           <p className="text-caption text-brote-cream/65">
             {bag.length > 0 ? t('separar.quedan', { n: bag.length }) : t('separar.nada')}{streak >= 3 ? ` · ${t('separar.racha', { n: streak })}` : ''}
           </p>
         </div>
-        <button type="button" onClick={close} aria-label={t('cerrar')} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
-          <X className="h-5 w-5" aria-hidden />
-        </button>
       </header>
 
-      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center">
+      <div className="mx-auto flex min-h-0 w-full max-w-xl flex-1 touch-pan-y flex-col items-center overflow-y-auto [justify-content:safe_center] acostado:col-start-1 acostado:row-start-2">
         {!shown ? (
           <p className="max-w-xs text-center text-[14px] leading-relaxed text-brote-cream/75">
             {t('separar.vacio')}
@@ -133,10 +136,10 @@ export function SortGame() {
               exit={{ opacity: 0, y: -16 }}
               className="flex flex-col items-center text-center"
             >
-              <div className={`flex h-32 w-32 items-center justify-center rounded-[2rem] ${verdict ? (verdict.right ? 'bg-brote-green/25 text-brote-green' : 'bg-brote-coral/20 text-brote-coral') : 'bg-white/8 text-brote-cream'}`}>
+              <div className={`flex h-32 w-32 shrink-0 items-center justify-center rounded-[2rem] acostado:h-24 acostado:w-24 ${verdict ? (verdict.right ? 'bg-brote-green/25 text-brote-green' : 'bg-brote-coral/20 text-brote-coral') : 'bg-white/8 text-brote-cream'}`}>
                 <Glyph kind={shown} />
               </div>
-              <p className="mt-3 font-display text-[20px] font-semibold">{WASTE[shown].name}</p>
+              <p className="mt-3 font-display text-[20px] font-semibold acostado:mt-1.5 acostado:text-[17px]">{WASTE[shown].name}</p>
               {verdict && (
                 <div className="mt-2 max-w-sm">
                   <p className={`flex items-center justify-center gap-1.5 text-[14px] font-bold ${verdict.right ? 'text-brote-green' : 'text-brote-sun'}`}>
@@ -152,14 +155,14 @@ export function SortGame() {
       </div>
 
       {current && (
-        <div className={`mx-auto grid w-full max-w-xl gap-2 ${bins.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`}>
+        <div className={`mx-auto grid w-full max-w-xl gap-2 acostado:col-start-2 acostado:row-span-2 acostado:row-start-1 acostado:grid-cols-2 acostado:auto-rows-fr acostado:pt-[3.5rem] ${bins.length === 4 ? 'grid-cols-2' : 'grid-cols-3'}`}>
           {bins.map((b, i) => (
             <button
               key={b}
               type="button"
               disabled={!!verdict}
               onClick={() => choose(b)}
-              className="flex flex-col items-center gap-1 rounded-2xl px-2 py-3 text-white shadow-soft transition-transform active:scale-95 disabled:opacity-50"
+              className="flex min-h-[84px] flex-col items-center justify-center gap-1 rounded-2xl px-2 py-3 text-white shadow-soft transition-transform active:scale-95 disabled:opacity-50 acostado:min-h-0 acostado:py-2 acostado:last:odd:col-span-2"
               style={{ background: BINS[b].color }}
             >
               <span className="text-[14px] font-bold">{BINS[b].name}</span>

@@ -61,7 +61,7 @@ export function BitacoraSheet({
 
   return (
     <div className="pointer-events-auto absolute inset-0 z-10 flex flex-col bg-brote-ink/95 backdrop-blur-sm">
-      <header className="flex items-center justify-between px-5 pb-3 pt-6">
+      <header className="flex items-center justify-between gap-3 pb-3 pl-[max(env(safe-area-inset-left),1.25rem)] pr-[max(env(safe-area-inset-right),1.25rem)] pt-[max(env(safe-area-inset-top),1.5rem)] acostado:pb-2 acostado:pt-[var(--hud-t)]">
         <div>
           <h2 className="font-display text-h2 font-bold text-brote-cream">{t('title')}</h2>
           {/* Counted up, never down. */}
@@ -101,7 +101,8 @@ export function BitacoraSheet({
         </div>
       </header>
 
-      <div className="flex-1 overflow-y-auto px-5 pb-8">
+      <div className="flex-1 touch-pan-y overflow-y-auto overscroll-contain pb-8 pl-[max(env(safe-area-inset-left),1.25rem)] pr-[max(env(safe-area-inset-right),1.25rem)]">
+        <div className="mx-auto max-w-2xl">
         {/* First, not after four thousand pixels of census: where you are, and
             what the next level brings, is the question somebody opens this with. */}
         <LevelPath tier={tier} worldIndex={worldIndex} growth={worldGrowth} goal={worldGoal} />
@@ -175,6 +176,7 @@ export function BitacoraSheet({
             </section>
           );
         })}
+        </div>
       </div>
     </div>
   );

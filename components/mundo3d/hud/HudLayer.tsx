@@ -8,6 +8,8 @@ import { useSessionStore } from '../state/useSessionStore';
 import { BitacoraSheet } from './BitacoraSheet';
 import { ControlsHelp } from './ControlsHelp';
 import { GameHud } from '../game/hud/GameHud';
+import { TagLayer } from '../game/hud/TagLayer';
+import { GiraElTelefono } from './GiraElTelefono';
 import { HowToPlay } from './HowToPlay';
 import { WorldLabels } from './WorldLabels';
 import { RegionTitle } from './RegionTitle';
@@ -19,6 +21,7 @@ import { useGiftInbox } from './useGiftInbox';
 import { MojonSheet } from './MojonSheet';
 import { PlacementBar } from './PlacementBar';
 import { SettingsSheet } from './SettingsSheet';
+import type { CeremonyScript } from '@/lib/world/ceremony';
 import { TierUpOverlay } from './TierUpOverlay';
 import { VisitHud } from '../visit/VisitHud';
 import type { VisitSession } from '../visit/useVisit';
@@ -55,6 +58,8 @@ export interface HudLayerProps {
   perf: boolean;
   /** Somebody else's island. Replaces this layer with the visitor's four controls. */
   visit?: VisitSession;
+  /** Marks a ceremony celebrated (`useCelebrate`), for the ones "Seguir jugando" ends unseen. */
+  onCelebrated?: (script: CeremonyScript) => void;
 }
 
 export function HudLayer({
@@ -72,6 +77,7 @@ export function HudLayer({
   journal,
   perf,
   visit,
+  onCelebrated,
 }: HudLayerProps) {
   const hud = useSessionStore((s) => s.hud);
   const setHud = useSessionStore((s) => s.setHud);
@@ -95,6 +101,7 @@ export function HudLayer({
     return (
       <>
         <VisitHud visit={visit} />
+        <GiraElTelefono />
         {perf && <PerfOverlay />}
       </>
     );
@@ -102,20 +109,20 @@ export function HudLayer({
 
   return (
     <>
-      <TierUpOverlay
-        canvasRef={canvasRef}
-        totals={impact}
-        worldIndex={worldIndex}
-        biomeName={biomeName}
-        growth={worldGrowth}
-        goal={worldGoal}
-      />
+      {/* Words that hang in the world — the tags over things, the mission's pin
+          (and the way to it from the screen edge), the E chip. First in the
+          tree, so they go under every button, card and screen: on a phone held
+          sideways they were painting over the zoom and the jump. */}
+      {hud === 'play' && !helpOpen && (
+        <>
+          <TagLayer />
+          <WorldLabels />
+        </>
+      )}
       <HUD onOpenBitacora={() => setHud('bitacora')} />
-      {/* What to do, how to do it, and that it worked. */}
-      {/* The game: mission card, tags, gains, toasts, and its screens. */}
+      {/* The game: mission card, gains, toasts, and its screens — what to do,
+          how to do it, and that it worked. */}
       <GameHud />
-      {/* The mission's pin over its target (and the way to it from the screen edge), and the E chip. */}
-      {hud === 'play' && !helpOpen && <WorldLabels />}
       {hud === 'play' && <ControlsHelp />}
       <HowToPlay
         tier={tier}
@@ -172,6 +179,19 @@ export function HudLayer({
         tier={tier}
         collectiveWaterL={collective || collectiveWaterL}
       />
+      {/* The ceremony's cards LAST, so nothing in the HUD paints over them.
+          First in the tree, the joystick zone and the top-right counters sat on
+          top of its buttons and took their taps on a phone (2026-11-29). */}
+      <TierUpOverlay
+        canvasRef={canvasRef}
+        totals={impact}
+        worldIndex={worldIndex}
+        biomeName={biomeName}
+        growth={worldGrowth}
+        goal={worldGoal}
+        onCelebrated={readOnly ? undefined : onCelebrated}
+      />
+      <GiraElTelefono />
       {perf && PerfOverlay && <PerfOverlay />}
     </>
   );

@@ -62,7 +62,7 @@ export function Mochila() {
                 <button
                   type="button"
                   onClick={() => dispatch({ t: 'sell', material: m, n: state.bag[m] })}
-                  className="rounded-full bg-white/10 px-2.5 py-1 text-[11.5px] font-semibold text-brote-cream active:scale-95"
+                  className="min-h-[44px] rounded-full bg-white/10 px-3.5 py-1 text-[12px] font-semibold text-brote-cream active:scale-95"
                   title={t('venderHint', { n: SEMILLAS.sell[m] })}
                 >
                   {t('vender')}

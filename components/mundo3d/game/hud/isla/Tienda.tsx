@@ -64,7 +64,7 @@ export function Tienda() {
             key={id}
             type="button"
             onClick={() => setSection(id)}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${section === id ? 'bg-brote-cream text-brote-ink' : 'bg-white/10 text-brote-cream/80'}`}
+            className={`min-h-[44px] shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${section === id ? 'bg-brote-cream text-brote-ink' : 'bg-white/10 text-brote-cream/80'}`}
           >
             {t(`secciones.${id}`)}
           </button>
@@ -93,7 +93,7 @@ export function Tienda() {
                     type="button"
                     disabled={locked || money < price}
                     onClick={() => dispatch({ t: 'tool', tool })}
-                    className="mt-2 w-full rounded-full bg-brote-sun px-4 py-2 text-[13px] font-bold text-brote-ink disabled:bg-white/10 disabled:text-brote-cream/40"
+                    className="mt-2 min-h-[44px] w-full rounded-full bg-brote-sun px-4 py-2 text-[13px] font-bold text-brote-ink disabled:bg-white/10 disabled:text-brote-cream/40"
                   >
                     {locked ? when(tier!, 1) : t('mejorar', { value: toolValue(tool, lvl + 1), unit: def.unit, price })}
                   </button>
@@ -130,7 +130,7 @@ export function Tienda() {
                       type="button"
                       disabled={money < item.price || missing}
                       onClick={() => dispatch({ t: 'buy', slug: item.slug })}
-                      className="flex-1 rounded-full bg-brote-sun px-3 py-1.5 text-[12.5px] font-bold text-brote-ink disabled:bg-white/10 disabled:text-brote-cream/40"
+                      className="min-h-[44px] flex-1 rounded-full bg-brote-sun px-3 py-1.5 text-[12.5px] font-bold text-brote-ink disabled:bg-white/10 disabled:text-brote-cream/40"
                     >
                       {item.mats ? t('precioMats', { price: item.price, mats: mats(item) }) : t('precio', { price: item.price })}
                     </button>
@@ -141,7 +141,7 @@ export function Tienda() {
                           useGameUi.getState().close();
                           useSessionStore.getState().setHud('placement');
                         }}
-                        className="rounded-full bg-white/10 px-3 py-1.5 text-[12.5px] font-semibold text-brote-cream"
+                        className="min-h-[44px] rounded-full bg-white/10 px-3.5 py-1.5 text-[12.5px] font-semibold text-brote-cream"
                       >
                         {t('colocar')}
                       </button>

@@ -68,14 +68,17 @@ export function StationSheet() {
   const readyToUpgrade = cost && Object.keys(missing).length === 0 && balance(state) >= (cost.semillas ?? 0);
 
   return (
-    <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-20 max-h-[78vh] overflow-y-auto rounded-t-3xl bg-brote-ink/95 px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-4 text-brote-cream shadow-soft-lg backdrop-blur-md">
+    // Upright, a bottom card with the station above it. Sideways, a panel on the
+    // right with the station beside it (`Framing`), the walking thumb free.
+    <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-20 max-h-[78%] touch-pan-y overflow-y-auto overscroll-contain rounded-t-3xl bg-brote-ink/95 px-5 pb-[max(env(safe-area-inset-bottom),20px)] text-brote-cream shadow-soft-lg backdrop-blur-md acostado:inset-y-0 acostado:left-auto acostado:max-h-none acostado:w-[min(26rem,52%)] acostado:rounded-l-3xl acostado:rounded-tr-none acostado:pl-4 acostado:pr-[var(--hud-r)]">
       <div className="mx-auto max-w-xl">
-        <div className="flex items-start justify-between gap-3">
+        {/* The way out stays in sight however far down the panel is read. */}
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 bg-brote-ink pb-1 pt-4 acostado:pt-[var(--hud-t)]">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brote-sun">{t('estacion.nivelDe', { lvl: st.lvl })}</p>
             <h2 className="font-display text-[22px] font-bold">{def.name}</h2>
           </div>
-          <button type="button" onClick={close} aria-label={t('cerrar')} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+          <button type="button" onClick={close} aria-label={t('cerrar')} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10">
             <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
@@ -92,7 +95,7 @@ export function StationSheet() {
                 type="button"
                 disabled={st.out <= 0 || (makes.output === 'agua' && state.agua >= waterCap(state))}
                 onClick={() => dispatch({ t: 'collect', station: id })}
-                className="rounded-full bg-brote-sun px-4 py-2 text-[13px] font-bold text-brote-ink disabled:bg-white/10 disabled:text-brote-cream/40"
+                className="min-h-[44px] rounded-full bg-brote-sun px-4 py-2 text-[13px] font-bold text-brote-ink disabled:bg-white/10 disabled:text-brote-cream/40"
               >
                 {makes.output === 'agua' ? t('estacion.cargarRegadera') : t('estacion.retirar')}
               </button>
@@ -112,7 +115,7 @@ export function StationSheet() {
                   type="button"
                   disabled={!canFeed}
                   onClick={() => dispatch({ t: 'feed', station: id })}
-                  className="mt-2 w-full rounded-full bg-brote-green px-4 py-2 text-[13px] font-bold text-white disabled:bg-white/10 disabled:text-brote-cream/40"
+                  className="mt-2 min-h-[44px] w-full rounded-full bg-brote-green px-4 py-2 text-[13px] font-bold text-white disabled:bg-white/10 disabled:text-brote-cream/40"
                 >
                   {t('estacion.cargar', { input: inputName, n: state.bag[makes.input as 'hojas'] })}
                 </button>
@@ -133,7 +136,7 @@ export function StationSheet() {
                   key={p.id}
                   type="button"
                   onClick={() => dispatch({ t: 'vivero', plant: p.id })}
-                  className={`rounded-full px-3 py-1.5 text-[12.5px] font-semibold ${(st.pick ?? 'flechilla') === p.id ? 'bg-brote-cream text-brote-ink' : 'bg-white/10 text-brote-cream/80'}`}
+                  className={`min-h-[44px] rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${(st.pick ?? 'flechilla') === p.id ? 'bg-brote-cream text-brote-ink' : 'bg-white/10 text-brote-cream/80'}`}
                 >
                   <span className="mr-1 inline-block h-2 w-2 rounded-full align-middle" style={{ background: p.color }} />
                   {p.name}
@@ -159,7 +162,7 @@ export function StationSheet() {
               <button
                 type="button"
                 onClick={() => dispatch({ t: 'deliverAll', station: id })}
-                className="flex-1 rounded-full bg-white/10 px-4 py-2 text-[13px] font-semibold"
+                className="min-h-[44px] flex-1 rounded-full bg-white/10 px-4 py-2 text-[13px] font-semibold"
               >
                 {t('estacion.entregar')}
               </button>
@@ -167,7 +170,7 @@ export function StationSheet() {
                 type="button"
                 disabled={!readyToUpgrade}
                 onClick={() => dispatch({ t: 'deliverAll', station: id })}
-                className="flex-1 rounded-full bg-brote-sun px-4 py-2 text-[13px] font-bold text-brote-ink disabled:bg-white/10 disabled:text-brote-cream/40"
+                className="min-h-[44px] flex-1 rounded-full bg-brote-sun px-4 py-2 text-[13px] font-bold text-brote-ink disabled:bg-white/10 disabled:text-brote-cream/40"
               >
                 {t('estacion.mejorar')}
               </button>

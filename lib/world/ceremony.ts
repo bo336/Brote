@@ -239,12 +239,19 @@ export function skipTo(script: CeremonyScript): number {
 }
 
 /**
- * Everything owed, in the order it should play.
+ * What plays when the player walks in: **at most one rank ceremony** — the
+ * newest one owed — and then the world completion, if there is one.
  *
- * Rank tiers first, oldest first, then the world completion. A world completes
- * far more often than a rank changes, so when both are owed the rank is the one
- * somebody came back for — and an eight-second coda after it lands better than
- * an eight-second delay before it.
+ * It used to be every rank owed, oldest first. Somebody who climbed four
+ * ranks while away (or a test account moved up from the panel) sat through
+ * four forty-second cutscenes with their controls locked, and on a phone each
+ * one ended on a card they could not close — that is the bug report of
+ * 2026-11-29. The island only looks like the rank it is at now, so the newest
+ * ceremony is the one worth showing; `world_mark_celebrated` keeps the
+ * greatest tier sent, so celebrating the newest marks the older ones too.
+ *
+ * A world completes far more often than a rank changes, so when both are owed
+ * the rank is the one somebody came back for, and the world is its coda.
  */
 export function queueFor(
   celebratedTier: number,
@@ -252,8 +259,8 @@ export function queueFor(
   celebratedWorld: number,
   worldIndex: number,
 ): CeremonyRequest[] {
-  const out: CeremonyRequest[] = pendingCeremonies(celebratedTier, tier)
-    .map((n) => ({ kind: 'tier' as const, n }));
+  const owed = pendingCeremonies(celebratedTier, tier);
+  const out: CeremonyRequest[] = owed.length > 0 ? [{ kind: 'tier', n: owed[owed.length - 1]! }] : [];
   // Only the world they are in now. Somebody who completed four worlds while
   // away gets one ceremony, not four — the island only looks like the last one.
   if (worldIndex > celebratedWorld && worldIndex > 1) out.push({ kind: 'world', n: worldIndex });

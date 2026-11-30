@@ -7,6 +7,7 @@ import {
   palancasPara,
   type Palanca,
 } from './palancas';
+import { nombreDelEspacio, porDefecto } from './perfil';
 import {
   BANDA_SUSTITUCION,
   BANDAS,
@@ -86,16 +87,24 @@ export function puntuarPalanca(p: Palanca, d: Dossier): number {
   // 6. Empezar barato es empezar.
   if (p.esfuerzo_horas_mes <= 2) s += 10;
 
+  // 7. Lo propio del rubro primero. Las transversales (luz, residuos) le sirven
+  // a cualquiera, y por eso mismo no le dicen nada a nadie: una peluquería
+  // tiene que ver primero algo de peluquería.
+  // Solo las de UN rubro: medir el agua o el orgánico se comparten entre varios
+  // y siguen siendo transversales en espíritu.
+  if (p.rubros.length === 1 && p.rubros[0] !== '*') s += 20;
+
   return s;
 }
 
-function variables(p: Palanca, d: Dossier, pct: number): Record<string, string> {
+function variables(p: Palanca, d: Dossier, pct: number, rubro: string): Record<string, string> {
   const material = d.residuos.que_tiran?.trim();
   const producto = d.operacion.que_produce?.trim();
+  const defecto = porDefecto(rubro);
   return {
-    espacio: 'el local',
-    materiales: material ? primeraFrase(material) : 'cartón y vidrio',
-    producto: producto ? primeraFrase(producto) : 'lo que más vendés',
+    espacio: nombreDelEspacio(d, rubro),
+    materiales: material ? primeraFrase(material) : defecto.materiales,
+    producto: producto ? primeraFrase(producto) : defecto.producto,
     porcentaje: String(Math.round(pct * 100)),
     pct: String(Math.round(pct * 100)),
     km: String(KM_LOCAL),
@@ -151,7 +160,7 @@ export function rellenarPlantilla(p: Palanca, d: Dossier, negocio: NegocioParaMe
     origen_base = base.origen;
   }
 
-  const vars = variables(p, d, delta);
+  const vars = variables(p, d, delta, negocio.rubro);
   const propuesto: ObjetivoPropuesto = {
     titulo: sustituir(p.titulo_plantilla, vars),
     porque: p.porque,
@@ -195,7 +204,7 @@ export function rellenarPlantilla(p: Palanca, d: Dossier, negocio: NegocioParaMe
  * pide 02 §4.4: medir es el primer escalón, no un objetivo caro.
  */
 function comoMedicion(p: Palanca, d: Dossier, negocio: NegocioParaMejora): ObjetivoPropuesto {
-  const vars = variables(p, d, 0);
+  const vars = variables(p, d, 0, negocio.rubro);
   return {
     titulo: `Medir ${p.metrica} para tener una línea de base`,
     porque: `Sin el dato de ${p.metrica} cualquier meta sería un número inventado. Tres registros seguidos alcanzan para saber de dónde partís, y recién ahí el objetivo de bajarlo tiene sentido.`,
@@ -257,26 +266,29 @@ export function objetivosPorReglas(
   const elegidas: ObjetivoPropuesto[] = [];
   const usadas = new Set<string>();
 
-  const tomar = (filtro: (p: Palanca) => boolean): void => {
-    if (elegidas.length >= cantidad) return;
+  // Una tanda de tres "medí primero" no es un plan: es una planilla. Con un
+  // dossier sin números casi todo se vuelve medición, así que se toma como mucho
+  // una mientras haya otra cosa que hacer, y el resto se completa después.
+  const yaMide = () => elegidas.some((g) => g.metrica_tipo === 'medicion');
+  const tomar = (filtro: (p: Palanca) => boolean, unaMedicion = true): boolean => {
+    if (elegidas.length >= cantidad) return false;
     for (const { p } of candidatas) {
       if (usadas.has(p.slug) || !filtro(p)) continue;
       const g = rellenarPlantilla(p, dossier, negocio);
       if (!g) continue;
+      if (unaMedicion && g.metrica_tipo === 'medicion' && yaMide()) continue;
       if (!validarObjetivo(g, ctx, { claves: p.claves }).valido) continue;
       elegidas.push(g);
       usadas.add(p.slug);
-      return;
+      return true;
     }
+    return false;
   };
 
   tomar((p) => p.ambicion === 'basico');
   tomar((p) => p.ambicion === 'intermedio');
-  while (elegidas.length < cantidad) {
-    const antes = elegidas.length;
-    tomar(() => true);
-    if (elegidas.length === antes) break; // no queda nada que valide
-  }
+  while (elegidas.length < cantidad && tomar(() => true));
+  while (elegidas.length < cantidad && tomar(() => true, false));
 
   return elegidas;
 }
