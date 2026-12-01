@@ -1803,8 +1803,8 @@
     "giro": {
       "titulo": "Turn your phone",
       "cuerpo": "It plays better sideways: one thumb walks, the other looks and jumps.",
-      "traba": "Turn it whenever you like and the game adjusts. If the screen doesn't turn, switch off rotation lock.",
-      "quedarme": "Stay upright",
+      "traba": "Turn it whenever you like: the game adjusts. If the screen doesn't turn, switch off rotation lock.",
+      "quedarme": "Got it",
       "completa": "Full screen",
       "salirCompleta": "Leave full screen"
     }

@@ -505,8 +505,13 @@ En el centro de El Claro, junto a donde aparecés, crece **tu Ceibo**: un árbol
   **El mundo nunca gira la pantalla solo** (pedido del dueño): ni la sugerencia
   ni la pantalla completa llaman a `screen.orientation.lock`; acostado es
   cuando el jugador gira el teléfono. iPhone no tiene pantalla completa en la
-  web: ahí no hay botón. `manifest.orientation` pasó a `any` para que la app
-  instalada pueda acompañar el giro del teléfono.
+  web: ahí no hay botón.
+- **2026-12-01 — el manifest no declara `orientation`** (reporte del dueño:
+  tras "Seguir en vertical" el teléfono no giraba). La página nunca bloqueó el
+  giro; sí lo hace una app instalada con el `portrait` viejo, que Chrome recién
+  renueva con la app cerrada, cargando y con Wi-Fi (o reinstalándola). `any`
+  tampoco servía: Android puede ignorar el bloqueo de rotación del usuario. Sin
+  la clave, manda el teléfono. El botón pasó a "Entendido": no elige modo.
 - Arreglos de paso: los interruptores de Ajustes se veían al revés; Ajustes y
   Mojón no tenían cómo cerrarse; separar residuos no tenía fondo; deslizar la
   bandeja de objetos elegía uno; deslizar un panel giraba la cámara; en

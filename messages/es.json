@@ -1803,8 +1803,8 @@
     "giro": {
       "titulo": "Girá el teléfono",
       "cuerpo": "Acostado se juega más cómodo: con un pulgar caminás y con el otro mirás y saltás.",
-      "traba": "Cuando lo gires, el juego se acomoda solo. Si la pantalla no gira, desactivá el bloqueo de rotación.",
-      "quedarme": "Seguir en vertical",
+      "traba": "Podés girarlo cuando quieras: el juego se acomoda solo. Si la pantalla no gira, desactivá el bloqueo de rotación.",
+      "quedarme": "Entendido",
       "completa": "Pantalla completa",
       "salirCompleta": "Salir de pantalla completa"
     }

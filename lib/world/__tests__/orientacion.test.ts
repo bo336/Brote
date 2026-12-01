@@ -1,4 +1,6 @@
 import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { JOYSTICK, GUIDE } from '../config';
@@ -23,4 +25,11 @@ test('sideways the goal pin has room to move, and the stick leaves the right hal
   assert.ok(JOYSTICK.acostado.zoneWidthPct < 0.5);
   // A thumb halfway up the screen is on the stick.
   assert.ok(1 - JOYSTICK.acostado.zoneHeightPct < 0.4);
+});
+
+test('el manifest no fija la orientación: manda el teléfono', () => {
+  // Con "portrait" la app instalada no gira; con "any" Android puede ignorar el
+  // bloqueo de rotación. Sin la clave se respeta lo que elija cada persona.
+  const manifest = JSON.parse(readFileSync(join(process.cwd(), 'public', 'manifest.webmanifest'), 'utf-8'));
+  assert.equal('orientation' in manifest, false);
 });
