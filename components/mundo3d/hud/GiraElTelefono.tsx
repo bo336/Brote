@@ -12,9 +12,9 @@ import { useMedia, useTactil } from './useMedia';
  *
  * Sideways is the comfortable way to play, so the world says so before the
  * how-to guide opens (which then shows already turned). **It is an invitation,
- * never a wall**, and it never turns the screen itself: playing upright keeps
- * working, and once answered — by turning or by choosing to stay — it does not
- * ask again.
+ * never a wall**, and it never turns or locks the screen: playing upright keeps
+ * working, and the phone can be turned at any moment after. Closing it is not a
+ * choice of orientation — it only stops the suggestion from showing again.
  */
 const KEY = 'brote.mundo.vertical.v1';
 
