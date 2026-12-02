@@ -512,6 +512,13 @@ En el centro de El Claro, junto a donde aparecés, crece **tu Ceibo**: un árbol
   renueva con la app cerrada, cargando y con Wi-Fi (o reinstalándola). `any`
   tampoco servía: Android puede ignorar el bloqueo de rotación del usuario. Sin
   la clave, manda el teléfono. El botón pasó a "Entendido": no elige modo.
+  **Copias ya instaladas** (el dueño, Android, 2026-12-01: "no anda en la versión
+  descargada" y no la había reinstalado): `components/pwa/SoltarGiro.tsx` llama
+  `screen.orientation.lock('any')` al abrir, solo en Android y solo en la app
+  instalada (`lib/giro.ts`, con test). Pisa el `portrait` que Android grabó en la
+  copia vieja sin esperar a Chrome. Costo asumido: en esa app el giro sigue al
+  sensor aunque el teléfono tenga el bloqueo de rotación puesto. Verificado con
+  CDP: instalada+Android llama `any`; navegador e iPhone no llaman nada.
 - Arreglos de paso: los interruptores de Ajustes se veían al revés; Ajustes y
   Mojón no tenían cómo cerrarse; separar residuos no tenía fondo; deslizar la
   bandeja de objetos elegía uno; deslizar un panel giraba la cámara; en

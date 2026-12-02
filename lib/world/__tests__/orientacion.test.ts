@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { JOYSTICK, GUIDE } from '../config';
+import { debeSoltarGiro } from '../../giro';
 import { ACOSTADO_MEDIA, esAcostado } from '../orientacion';
 
 test('a phone held sideways is landscape and short; nothing else is', () => {
@@ -32,4 +33,12 @@ test('el manifest no fija la orientación: manda el teléfono', () => {
   // bloqueo de rotación. Sin la clave se respeta lo que elija cada persona.
   const manifest = JSON.parse(readFileSync(join(process.cwd(), 'public', 'manifest.webmanifest'), 'utf-8'));
   assert.equal('orientation' in manifest, false);
+});
+
+test('una app instalada en Android suelta la rotación vieja; el navegador y el iPhone no', () => {
+  const base = { instalada: true, android: true, hayLock: true };
+  assert.equal(debeSoltarGiro(base), true);
+  assert.equal(debeSoltarGiro({ ...base, instalada: false }), false);
+  assert.equal(debeSoltarGiro({ ...base, android: false }), false);
+  assert.equal(debeSoltarGiro({ ...base, hayLock: false }), false);
 });
