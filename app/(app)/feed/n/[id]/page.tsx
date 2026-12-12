@@ -18,6 +18,7 @@ import { ThreadReply } from '@/components/feed/ThreadReply';
 import { ReactionBar } from '@/components/feed/ReactionBar';
 import { getDomain } from '@/lib/domains';
 import { BRAND } from '@/lib/brand';
+import { etiquetaAngulo } from '@/lib/noticias/angulos';
 import { fetchNewsItem, fetchDoSomething, fetchNewsPostId } from '@/lib/api/plaza';
 import { fetchThread, deletePost, type FeedItem } from '@/lib/api/feed';
 import { useSession } from '@/stores/session';
@@ -156,6 +157,11 @@ export default function NewsDetailPage() {
       <SafeImage src={item.image_url} fallback={null} className="h-52 w-full rounded-card object-cover" />
 
       <div className="flex flex-wrap items-center gap-1.5">
+        {etiquetaAngulo(item.angle) && (
+          <Pill color="#1FB57A" size="sm">
+            {etiquetaAngulo(item.angle)}
+          </Pill>
+        )}
         {item.domain_tags.map((d) => {
           const dom = getDomain(d);
           return dom ? (
@@ -171,7 +177,13 @@ export default function NewsDetailPage() {
       <h1 className="font-display text-h1 font-bold leading-tight">{item.title_es}</h1>
       <p className="text-caption text-muted-foreground">
         {item.source ? `${t('source')}: ${item.source}` : ''} {when && `· ${when}`}
+        {(item.story_sources ?? 0) >= 2 && ` · La contaron ${item.story_sources} medios`}
       </p>
+      {item.active === false && (
+        <p className="rounded-card border border-border bg-surface-2 p-3 text-caption leading-relaxed text-muted-foreground">
+          Esta noticia ya salió de la Plaza. La dejamos acá por la conversación.
+        </p>
+      )}
 
       {item.summary_es && <p className="text-body leading-relaxed">{item.summary_es}</p>}
 

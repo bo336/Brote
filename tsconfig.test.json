@@ -47,7 +47,10 @@
     "lib/consumidor/__tests__/**/*.ts",
     "lib/url-app.ts",
     "lib/impacto/**/*.ts",
-    "lib/lugares.ts"
+    "lib/lugares.ts",
+    "lib/noticias/**/*.ts",
+    "supabase/functions/_shared/mosaic-feeds.ts",
+    "supabase/functions/_shared/mosaic-mapeo.ts"
   ],
   "exclude": [
     "node_modules"

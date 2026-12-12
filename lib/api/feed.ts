@@ -29,6 +29,10 @@ export interface FeedNews {
   source: string | null;
   source_url: string;
   published_at: string | null;
+  /** Mosaic's angle (0151): innovation, solution, science… Null on older stories. */
+  angle?: string | null;
+  /** How many outlets covered the same story. Null on older stories. */
+  story_sources?: number | null;
 }
 
 /** The original post behind a "replantar". */

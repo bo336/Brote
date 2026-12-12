@@ -12,6 +12,7 @@ import { PostMenu } from './PostMenu';
 import { getDomain } from '@/lib/domains';
 import { RANK_BY_SLUG } from '@/lib/ranks';
 import { relativeLabel } from '@/lib/utils/dates';
+import { etiquetaAngulo, textoMedios } from '@/lib/noticias/angulos';
 import { useSession } from '@/stores/session';
 import type { FeedItem } from '@/lib/api/feed';
 import { cn } from '@/lib/utils/cn';
@@ -262,8 +263,12 @@ export const FeedCard = memo(function FeedCard({
               />
               <div className="p-3">
                 <p className="eyebrow text-muted-foreground">
+                  {etiquetaAngulo(item.news.angle) && (
+                    <span className="text-primary">{etiquetaAngulo(item.news.angle)} · </span>
+                  )}
                   {item.news.source}
                   {item.news.published_at ? ` · ${relativeLabel(item.news.published_at)}` : ''}
+                  {textoMedios(item.news.story_sources) ? ` · ${textoMedios(item.news.story_sources)}` : ''}
                 </p>
                 <p className="mt-1 font-display text-body font-bold leading-snug">
                   <span className="link-underline">{item.news.title_es}</span>
