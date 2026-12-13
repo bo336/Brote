@@ -715,3 +715,41 @@ export async function adminConsumidorResolver(
   if (error) return { ok: false, error: error.message };
   return data as { ok: boolean; error?: string };
 }
+
+/** Una empresa o tienda registrada, como la ve el panel (0152). */
+export interface EmpresaFila {
+  id: string;
+  slug: string;
+  nombre: string;
+  /** Lo que quiere hacer: vender en el Mercado, mejorar su impacto, o las dos cosas. */
+  objetivo: 'vender' | 'mejorar' | 'ambos' | string;
+  modelo: 'vendedor' | 'empresa' | 'legacy' | string;
+  status: string;
+  created_at: string;
+  activa_at: string | null;
+  mp: boolean;
+  demo: boolean;
+  duenio: string | null;
+  suscripcion: string | null;
+  publicados: number;
+  falta: string[];
+  sin_cobro: boolean;
+  sin_cobro_nota: string | null;
+}
+
+export async function adminEmpresasTodas(pass: string): Promise<EmpresaFila[] | null> {
+  const { data, error } = await createClient().rpc('admin_empresas_todas', { p_pass: pass });
+  if (error || !data || (data as { ok?: boolean }).ok === false) return null;
+  return (data as { items: EmpresaFila[] }).items;
+}
+
+/** Deja a una empresa abrir y publicar sin Mercado Pago (o se lo quita). Sólo la dueña de Brote. */
+export async function adminEmpresaSinCobro(pass: string, id: string, activar: boolean, nota?: string): Promise<boolean> {
+  const { data, error } = await createClient().rpc('admin_empresa_sin_cobro', {
+    p_pass: pass,
+    p_id: id,
+    p_activar: activar,
+    p_nota: nota ?? null,
+  });
+  return !error && (data as { ok?: boolean } | null)?.ok === true;
+}
