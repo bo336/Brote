@@ -132,6 +132,13 @@ export interface NewsRow {
   domain_tags: string[];
   interest_score: number;
   published_at: string | null;
+  /** 0151 — where the story came from, and what Mosaic says about it. */
+  provider?: 'rss' | 'mosaic';
+  angle?: string | null;
+  story_sources?: number | null;
+  source_domain?: string | null;
+  expires_at?: string | null;
+  active?: boolean;
 }
 
 export interface NotificationRow {

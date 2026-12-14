@@ -24,6 +24,7 @@ import {
   Package,
   Settings,
   ShieldAlert,
+  Store,
   Target,
   Trophy,
   Users,
@@ -70,6 +71,7 @@ const GRUPOS: { titulo?: string; items: Item[] }[] = [
     titulo: 'Empresas y Mercado',
     items: [
       { href: '/panel/negocios', label: 'Empresas', Icon: Building2, pendientes: ['negocios'] },
+      { href: '/panel/empresas', label: 'Todas las empresas', Icon: Store },
       { href: '/panel/desafios', label: 'Desafíos y certificados', Icon: Award, pendientes: ['desafios'] },
       { href: '/panel/objetivos', label: 'Objetivos', Icon: Target, pendientes: ['objetivos'] },
       { href: '/panel/listados', label: 'Productos', Icon: Package, pendientes: ['listados', 'auditoria'] },

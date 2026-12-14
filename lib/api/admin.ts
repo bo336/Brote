@@ -563,6 +563,31 @@ export async function adminSalud(pass: string): Promise<PanelSalud | null> {
   return data as PanelSalud;
 }
 
+/** Cómo anda la sincronización con Mosaic (0151, `app_state.news_sync`). */
+export interface NoticiasEstado {
+  ok: true;
+  sync: {
+    ultima_corrida?: string;
+    ultimo_ok?: string;
+    ok?: boolean;
+    error?: string | null;
+    feeds?: Record<string, { status?: string; ok_at?: string; error?: string | null; full_at?: string | null; ultima?: Record<string, unknown> }>;
+  };
+  activas: number;
+  activas_mosaic: number;
+  activas_rss: number;
+  para_chicos: number;
+  ultimas_24h: number;
+  con_foto: number;
+}
+
+/** Null también si 0151 todavía no está aplicada: la sección simplemente no aparece. */
+export async function adminNoticiasEstado(pass: string): Promise<NoticiasEstado | null> {
+  const { data, error } = await createClient().rpc('admin_noticias_estado', { p_pass: pass });
+  if (error || !data || (data as { ok?: boolean }).ok === false) return null;
+  return data as NoticiasEstado;
+}
+
 export interface FichaPersona {
   ok: true;
   persona: {
@@ -689,4 +714,42 @@ export async function adminConsumidorResolver(
   });
   if (error) return { ok: false, error: error.message };
   return data as { ok: boolean; error?: string };
+}
+
+/** Una empresa o tienda registrada, como la ve el panel (0152). */
+export interface EmpresaFila {
+  id: string;
+  slug: string;
+  nombre: string;
+  /** Lo que quiere hacer: vender en el Mercado, mejorar su impacto, o las dos cosas. */
+  objetivo: 'vender' | 'mejorar' | 'ambos' | string;
+  modelo: 'vendedor' | 'empresa' | 'legacy' | string;
+  status: string;
+  created_at: string;
+  activa_at: string | null;
+  mp: boolean;
+  demo: boolean;
+  duenio: string | null;
+  suscripcion: string | null;
+  publicados: number;
+  falta: string[];
+  sin_cobro: boolean;
+  sin_cobro_nota: string | null;
+}
+
+export async function adminEmpresasTodas(pass: string): Promise<EmpresaFila[] | null> {
+  const { data, error } = await createClient().rpc('admin_empresas_todas', { p_pass: pass });
+  if (error || !data || (data as { ok?: boolean }).ok === false) return null;
+  return (data as { items: EmpresaFila[] }).items;
+}
+
+/** Deja a una empresa abrir y publicar sin Mercado Pago (o se lo quita). Sólo la dueña de Brote. */
+export async function adminEmpresaSinCobro(pass: string, id: string, activar: boolean, nota?: string): Promise<boolean> {
+  const { data, error } = await createClient().rpc('admin_empresa_sin_cobro', {
+    p_pass: pass,
+    p_id: id,
+    p_activar: activar,
+    p_nota: nota ?? null,
+  });
+  return !error && (data as { ok?: boolean } | null)?.ok === true;
 }

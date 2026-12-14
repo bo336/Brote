@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { fecha, Actualizar, Cargando, ErrorCarga, Etiqueta, Medidor, PageHeader, Section, Stat, StatGrid, Tabla, Td, Th, Vacio, fechaHora, hace, num } from '@/components/panel/ui';
-import { CUENTA, adminSalud } from '@/lib/api/admin';
+import { CUENTA, adminNoticiasEstado, adminSalud, type NoticiasEstado } from '@/lib/api/admin';
 
 /**
  * `/panel/salud` — si algo está roto, se ve acá antes de que alguien avise:
@@ -43,6 +43,7 @@ const mb = (b: number) => (b >= 1048576 ? `${Math.round(b / 1048576)} MB` : `${M
 
 export default function SaludPage() {
   const q = useQuery({ queryKey: ['panel', 'salud'], queryFn: () => adminSalud(CUENTA), refetchInterval: 120_000 });
+  const nq = useQuery({ queryKey: ['panel', 'noticias'], queryFn: () => adminNoticiasEstado(CUENTA), refetchInterval: 120_000 });
 
   const cabecera = (
     <PageHeader
@@ -167,6 +168,8 @@ export default function SaludPage() {
           </Section>
         </div>
 
+        {nq.data && <NoticiasMosaic n={nq.data} />}
+
         <Section title="Acceso al panel" description="Sólo tu cuenta puede abrirlo. Si otra lo intenta, queda acá y te llega un aviso.">
           <p className="text-small">
             Tu última entrada: <span className="font-semibold">{fechaHora(s.accesos.ultimo_tuyo)}</span>
@@ -187,6 +190,38 @@ export default function SaludPage() {
         </Section>
       </div>
     </div>
+  );
+}
+
+const NOMBRE_FEED: Record<string, string> = { 'brote-ambiente': 'Plaza', 'brote-chicos': 'Plaza para chicos' };
+
+/**
+ * Las noticias vienen de Mosaic (docs/NOTICIAS.md). Lo importante: si la última
+ * corrida salió bien, y si no, el error tal cual lo dio Mosaic.
+ */
+function NoticiasMosaic({ n }: { n: NoticiasEstado }) {
+  const s = n.sync ?? {};
+  const alDia = !!s.ultimo_ok && Date.now() - new Date(s.ultimo_ok).getTime() < 6 * 3600_000;
+  return (
+    <Section title="Noticias (Mosaic)" description="Se piden cada hora. Mosaic suma notas nuevas cada unas 3 horas.">
+      <dl className="space-y-3 text-small">
+        <Fila k="Última corrida" v={s.ultima_corrida ? hace(s.ultima_corrida) : 'Todavía ninguna'} ok={s.ultima_corrida ? s.ok !== false : undefined} />
+        <Fila k="Último paso bien" v={s.ultimo_ok ? hace(s.ultimo_ok) : 'Nunca'} ok={alDia} />
+        <Fila k="Activas en la Plaza" v={`${num(n.activas)} (${num(n.activas_mosaic)} de Mosaic${n.activas_rss ? `, ${num(n.activas_rss)} del sistema viejo` : ''})`} />
+        <Fila k="Aptas para chicos" v={num(n.para_chicos)} />
+        <Fila k="Llegadas en 24 h" v={num(n.ultimas_24h)} ok={n.ultimas_24h > 0} />
+        <Fila k="Con foto" v={n.activas ? `${Math.round((100 * n.con_foto) / n.activas)} %` : '—'} />
+        {Object.entries(s.feeds ?? {}).map(([slug, f]) => (
+          <Fila
+            key={slug}
+            k={`Feed ${NOMBRE_FEED[slug] ?? slug}`}
+            v={f.error ? f.error.slice(0, 140) : `${f.status ?? '—'} · bien ${f.ok_at ? hace(f.ok_at) : 'nunca'}`}
+            ok={!f.error}
+          />
+        ))}
+      </dl>
+      {s.error && <p className="mt-4 rounded-card border border-border bg-surface-2 p-3 text-caption leading-relaxed">{s.error}</p>}
+    </Section>
   );
 }
 

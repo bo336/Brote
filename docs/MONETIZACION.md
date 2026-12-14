@@ -79,3 +79,23 @@ Cobrar antes de tener retención mata el embudo.
 ## 4. Métricas que mandan
 - D1/D7/D30 retention (meta: 40/20/10 al inicio), rachas activas ≥7 días,
   conversión a Brote+ (meta 2-4% de MAU), share rate de mundos, K-factor de invitaciones.
+
+## Acceso libre para una empresa (0152) — sólo la dueña de Brote
+
+Para pruebas, o para ofrecerle publicar gratis a negocios conocidos al empezar.
+
+- **Dónde:** Panel → Empresas y Mercado → **Todas las empresas**. Lista las que venden en el
+  Mercado y las que mejoran su impacto, con lo que le falta a cada una. El botón **Dar** deja a
+  esa empresa abrir su tienda y publicar sin vincular Mercado Pago ni suscribirse; **Quitar** lo
+  deshace. Se puede dejar una nota para acordarse por qué.
+- **Qué saltea:** sólo el pago (Mercado Pago y la suscripción). Siguen haciendo falta la
+  aprobación del equipo, la tienda completa, los compromisos con foto, la prueba verde y los
+  términos aceptados.
+- **Que nadie más lo vea:** la marca vive en `negocios_sin_cobro`, una tabla sin ninguna
+  política de lectura y con los permisos de `anon` y `authenticated` quitados. La empresa no
+  recibe ningún aviso y su pantalla se ve igual que con el cobro apagado ("Abrir mi tienda").
+- **Qué pasa al quitarlo:** si la tienda ya estaba abierta sigue abierta pero queda en modo
+  lectura (no puede publicar productos nuevos) hasta que se suscriba, como cualquier tienda sin
+  suscripción. Nada se borra.
+- **Empresas que mejoran su impacto:** hoy no se les cobra a ninguna (`negocios_cobro_activo`
+  apagado). Si algún día se enciende, las que tengan acceso libre siguen con el plan Raíz.
