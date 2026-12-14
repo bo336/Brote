@@ -94,28 +94,22 @@ export interface FeedMosaic {
 }
 
 /**
- * Deja el feed en Mosaic como lo describe Brote. Lo crea si no está; si cambió
- * el pedido lo vuelve a crear (la API no deja cambiarlo con PATCH); si no, le
- * manda temas y opciones.
+ * Deja el feed en Mosaic como lo describe Brote. Lo crea si no está; si ya
+ * existe, le manda pedido, temas y opciones con PATCH (la API ya deja cambiar el
+ * pedido: los items que siguen valiendo se quedan y el feed nunca queda vacío).
  */
-export async function asegurarFeed(f: FeedBrote): Promise<{ accion: 'creado' | 'recreado' | 'actualizado'; feed: FeedMosaic }> {
+export async function asegurarFeed(f: FeedBrote): Promise<{ accion: 'creado' | 'actualizado'; feed: FeedMosaic }> {
   const cuerpo = { name: f.name, slug: f.slug, request: f.request, topics: f.topics, options: f.options };
   const r = await llamar(`/feeds/${f.slug}`);
   if (r.status === 404) {
     const feed = await datos<FeedMosaic>(await llamar('/feeds', { method: 'POST', body: cuerpo, timeoutMs: 90_000 }));
     return { accion: 'creado', feed };
   }
-  const actual = await datos<FeedMosaic>(r);
-  if (actual.request !== f.request) {
-    const del = await llamar(`/feeds/${f.slug}`, { method: 'DELETE' });
-    if (!del.ok && del.status !== 404) throw await aError(del);
-    const feed = await datos<FeedMosaic>(await llamar('/feeds', { method: 'POST', body: cuerpo, timeoutMs: 90_000 }));
-    return { accion: 'recreado', feed };
-  }
+  await datos<FeedMosaic>(r);
   const feed = await datos<FeedMosaic>(
     await llamar(`/feeds/${f.slug}`, {
       method: 'PATCH',
-      body: { name: f.name, topics: f.topics, options: f.options, status: 'active' },
+      body: { name: f.name, request: f.request, topics: f.topics, options: f.options, status: 'active' },
       timeoutMs: 90_000,
     }),
   );
