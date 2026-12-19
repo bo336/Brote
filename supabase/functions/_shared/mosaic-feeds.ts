@@ -146,7 +146,7 @@ const FOCO = [
 
 const EXCLUIR = [
   'condiciones climáticas', 'temperaturas que predominarán', 'pronóstico del tiempo', 'pronóstico extendido',
-  'clima para mañana', 'horóscopo', 'cupones', 'código de descuento', 'promo code',
+  'clima para mañana', 'previsión meteorológica', 'estado del tiempo', 'horóscopo', 'cupones', 'código de descuento', 'promo code',
 ];
 
 export const FEEDS_BROTE: FeedBrote[] = [
