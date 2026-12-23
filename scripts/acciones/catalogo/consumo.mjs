@@ -19,13 +19,6 @@ export default [
     pasos: ['Elegí algo que uses mucho: zapatillas, mochila, campera.', 'Limpialo y guardalo bien.', 'Si tiene un detalle roto, arreglalo antes de que crezca.'],
     ef: nada(), tags: ['cuidar', 'chicos'],
   }),
-  d('con-espera-24-horas', 'Antes de comprar algo que no necesitás hoy, esperá un día', {
-    dom, e: 'easy', i: 'low', min: 1, edad: 'ta', rut: true, ahorra: true,
-    corto: 'La mayoría de las ganas de comprar se pasan en 24 horas.',
-    desc: 'Muchas compras online o en la calle se deciden en segundos. Dejarla en el carrito o anotarla y volver a pensarla mañana separa lo que necesitás de lo que te tentó.',
-    pasos: ['Si querés comprar algo que no es urgente, no lo compres ahora.', 'Anotalo o dejalo en el carrito.', 'Mañana preguntate si lo seguís queriendo.'],
-    ef: nada(), tags: ['compras', 'impulso'],
-  }),
   d('con-usa-lo-que-ya-tenes', 'Antes de comprar, fijate si ya tenés algo que sirva', {
     dom, e: 'easy', i: 'low', min: 3, rut: true, ahorra: true,
     corto: 'Muchas veces lo que vamos a comprar ya está en un cajón.',
@@ -138,28 +131,6 @@ export default [
     ef: { c: 25, r: 0.2 }, fuente: 'ewaste-monitor', tags: ['electronicos', 'usado'],
     mercado: ['reparacion-y-reuso', 'reacondicionados', 'Reacondicionado, con garantía y sin fabricar uno nuevo. Estos negocios están en el programa de Brote.'],
   }),
-  c('con-regla-30-dias', 'Esperá 30 días antes de una compra grande', {
-    dom, e: 'easy', i: 'medium', min: 5, formato: 'reto', edad: 'ta', ahorra: true, cool: 720,
-    corto: 'Si en un mes lo seguís queriendo, es una buena compra.',
-    desc: 'Para algo caro (un aparato, ropa de marca, un mueble), anotalo con la fecha y esperá un mes. Muchas veces las ganas se pasan o aparece una opción usada o prestada. Si no, comprás con la cabeza fría.',
-    pasos: ['Anotá lo que querés comprar y la fecha.', 'Esperá 30 días.', 'Volvé a preguntarte si lo necesitás, y si no hay una opción usada.'],
-    ef: nada(), tags: ['compras', 'impulso'], hereda: ['cons-espera-antes-de-comprar'],
-  }),
-  c('cons-elegi-lo-que-se-puede-reparar', 'Elegí productos que se puedan reparar', {
-    dom, e: 'easy', i: 'medium', min: 15, formato: 'aprender', edad: 'ta', cool: 720,
-    corto: 'Si no se abre ni tiene repuestos, está diseñado para tirarse.',
-    desc: 'Antes de comprar un aparato, una mochila o unas zapatillas, mirá si tiene repuestos, si se abre con tornillos y si hay service en tu ciudad. Lo que se puede arreglar dura más, aunque cueste un poco más.',
-    pasos: ['Antes de comprar, buscá si hay repuestos y service de esa marca.', 'Preferí lo que se abre con tornillos y no con pegamento.', 'Guardá la garantía.'],
-    ef: nada(), fuente: 'ue-derecho-reparar', tags: ['compras', 'arreglo'], hereda: ['con-elegir-durable'],
-    mercado: ['reparacion-y-reuso', null, 'Lo que se puede abrir y arreglar dura más. Estos negocios están en el programa de Brote.'],
-  }),
-  c('cons-regala-una-experiencia', 'Regalá una experiencia en vez de un objeto', {
-    dom, e: 'easy', i: 'medium', min: 20, formato: 'social', edad: 'kta', cool: 720,
-    corto: 'Una salida, una clase o un día juntos no genera residuos ni queda en un cajón.',
-    desc: 'Para el próximo cumpleaños, regalá algo para hacer: una entrada, una clase, una salida a la naturaleza, una comida hecha por vos, un vale por un favor. Se recuerda más y no se tira.',
-    pasos: ['Pensá qué le gusta hacer a esa persona.', 'Armá el regalo: una entrada, una salida o un vale escrito a mano.'],
-    ef: nada(), tags: ['regalos'],
-  }),
   c('cons-envolve-sin-papel-nuevo', 'Envolvé un regalo sin papel nuevo', {
     dom, e: 'easy', i: 'low', min: 10, edad: 'kta', cool: 168,
     corto: 'El papel de regalo plastificado no se recicla y dura minutos.',
@@ -205,13 +176,6 @@ export default [
     ef: plastico(0.15), tags: ['plastico', 'baño'],
     mercado: ['cuidado-personal', 'higiene-menstrual', 'Copa, toallitas de tela o ropa interior absorbente. Estos negocios están en el programa de Brote.'],
   }),
-  c('cons-desuscribite-de-promociones', 'Desuscribite de los mails de promociones', {
-    dom, e: 'easy', i: 'low', min: 10, edad: 'ta', frec: 'recurring', cool: 2160, lugar: 'celular',
-    corto: 'Las promociones existen para crear la necesidad que no tenías.',
-    desc: 'Los mails y notificaciones de ofertas son la puerta a compras que no estaban en tus planes. Darte de baja de los que no te sirven es menos tentación, menos compras por impulso y un mail más ordenado.',
-    pasos: ['Buscá en tu mail las promociones de tiendas.', 'Tocá "desuscribirse" al pie de cada una.', 'Desactivá las notificaciones de ofertas de las apps de compras.'],
-    ef: nada(), tags: ['compras', 'digital'], hereda: ['con-desuscribirse-promos'],
-  }),
   c('compra-productos-con-contenido-reciclado', 'Elegí productos hechos con material reciclado', {
     dom, e: 'easy', i: 'low', min: 10, lugar: 'compras', edad: 'ta', cool: 720,
     corto: 'Reciclar sólo cierra el círculo si alguien compra lo reciclado.',
@@ -219,14 +183,6 @@ export default [
     pasos: ['En la próxima compra de papel, cuadernos o bolsas, buscá la opción reciclada.', 'Fijate en la etiqueta el porcentaje de material reciclado.'],
     tags: ['reciclaje', 'compras'],
     mercado: ['hogar-y-deco', null, 'Con contenido reciclado declarado y su nivel de evidencia a la vista. Estos negocios están en el programa de Brote.'],
-  }),
-  c('hace-un-mes-sin-compras-innecesarias', 'Hacé un mes sin compras que no sean necesarias', {
-    dom, e: 'hard', i: 'high', min: 30, formato: 'reto', edad: 'ta', rango: 'plantula', ahorra: true, cool: 720,
-    corto: 'Un mes comprando sólo comida, remedios y lo imprescindible.',
-    desc: 'Durante treinta días, nada de ropa, aparatos, decoración ni compras por impulso: sólo lo necesario. Es un reto, y casi siempre deja algo: la cuenta de lo que no hacía falta, y plata ahorrada.',
-    pasos: ['Definí qué es "necesario" para vos (comida, remedios, transporte, arreglos).', 'Durante 30 días, no compres nada fuera de esa lista.', 'Anotá las ganas de comprar que se te pasaron solas.'],
-    ef: { c: 5, r: 1 }, tags: ['reto', 'compras'],
-    hereda: ['evita-la-moda-rapida-toda-una-temporada'],
   }),
   c('res-cajas-para-mudanza', 'Pedí cajas usadas en vez de comprar', {
     dom, e: 'easy', i: 'low', min: 20, formato: 'salida', edad: 'ta', ahorra: true, cool: 2160,

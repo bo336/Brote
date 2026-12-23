@@ -168,19 +168,12 @@ export default [
     pasos: ['Recorré la casa varias veces en el día.', 'Apagá las luces de las piezas vacías y anotá una rayita por cada una.', 'A la noche, contá las rayitas con tu familia.'],
     ef: elec(0.2), fuente: 'gcba-energia', tags: ['chicos', 'mision', 'luz'],
   }),
-  c('mision-detective-basura', 'Misión: descubrí qué es lo que más se tira en tu casa', {
-    dom: 'residuos', e: 'easy', i: 'medium', min: 20, formato: 'aprender', edad: 'k', adulto: true, cool: 720,
-    corto: 'Con guantes y un adulto, sos detective de la basura por un día.',
-    desc: 'Con un adulto y guantes, mirá la bolsa de basura del día (o anotá todo lo que se tira): ¿hay más plástico, papel, restos de comida? Lo que más aparece es la pista para la próxima misión de tu familia.',
-    pasos: ['Con un adulto, anotá durante un día todo lo que se tira en casa.', 'Separalo en grupos: plástico, papel, comida, otros.', 'Contá cuál ganó y pensá una idea para que haya menos.'],
+  c('mision-detective-basura', 'Misión: bajá la basura que más se repite en tu casa', {
+    dom: 'residuos', e: 'easy', i: 'medium', min: 20, formato: 'tarea', edad: 'k', adulto: true, cool: 720,
+    corto: 'Encontrá lo que más se tira y reemplazalo por algo que no se tire.',
+    desc: 'Con un adulto, mirá qué se tiró durante un día: ¿más plástico, papel o restos de comida? Elegí lo que más se repite y hacé un cambio concreto: una bolsa de tela en la puerta, un frasco para las galletitas sueltas, un tacho para las cáscaras.',
+    pasos: ['Con un adulto, anotá durante un día todo lo que se tira.', 'Fijate qué se repite más.', 'Armá con lo que hay en casa el reemplazo y dejalo listo para usar.'],
     ef: nada(), tags: ['chicos', 'mision', 'basura'],
-  }),
-  c('mision-cartel-en-casa', 'Misión: hacé carteles para cuidar el agua y la luz en casa', {
-    dom: 'comunidad', e: 'easy', i: 'low', min: 30, edad: 'k', cool: 720,
-    corto: 'Un cartel dibujado por vos al lado de la canilla o la llave de luz se recuerda más.',
-    desc: 'Dibujá carteles con mensajes cortos ("¡Cerrame mientras te cepillás!", "¿Hay alguien? Si no, apagame") y pegalos donde hacen falta. Son recordatorios para toda la familia, hechos por vos.',
-    pasos: ['Pensá dónde se olvidan más las cosas en tu casa.', 'Dibujá un cartel corto y con color para cada lugar.', 'Pegalos con permiso.'],
-    ef: nada(), tags: ['chicos', 'mision', 'familia'],
   }),
   c('mision-juguete-arreglado', 'Misión: arreglá un juguete roto con ayuda', {
     dom: 'consumo', e: 'easy', i: 'low', min: 30, edad: 'k', adulto: true, cool: 336,
@@ -195,27 +188,6 @@ export default [
     desc: 'Con un adulto, buscá en la heladera lo que hay que usar (verdura, arroz, pan) e inventen algo juntos: un revuelto, unas tortillas, unos bocaditos. Es comida que no se tira y una receta propia.',
     pasos: ['Con un adulto, buscá en la heladera lo que hay que usar.', 'Elijan juntos qué preparar.', 'Ayudá a cocinar y ponele un nombre a tu receta.'],
     ef: comida(0.2), tags: ['chicos', 'mision', 'cocina', 'desperdicio'],
-  }),
-  c('mision-mapa-del-camino', 'Misión: dibujá el mapa de tu camino a la escuela', {
-    dom: 'movilidad', e: 'easy', i: 'low', min: 30, formato: 'aprender', req: ['estudio'], edad: 'k', frec: 'one_time',
-    corto: 'Árboles, esquinas, perros, plazas: tu camino de todos los días tiene mucho para descubrir.',
-    desc: 'Dibujá el camino de tu casa a la escuela con todo lo que ves: árboles, plazas, negocios, cruces peligrosos, bicisendas. Sirve para pensar con tu familia si se puede ir caminando o en bici, y por dónde es más seguro.',
-    pasos: ['Prestá atención a tu camino a la escuela durante unos días.', 'Dibujalo con todo lo que ves.', 'Mirá con tu familia si se puede hacer caminando o en bici.'],
-    ef: nada(), tags: ['chicos', 'mision', 'escuela', 'caminar'],
-  }),
-  c('mision-un-metro-cuadrado', 'Misión: buscá vida en un metro cuadrado de pasto', {
-    dom: 'ciencia', e: 'easy', i: 'low', min: 20, formato: 'observar', edad: 'k', lugar: 'naturaleza', cool: 168,
-    corto: 'Con una lupa (o sin ella), un pedacito de pasto es una selva.',
-    desc: 'Marcá un cuadrado de un metro en el pasto de la plaza o el jardín con un piolín y buscá todo lo que vive ahí: hormigas, bichos bolita, arañas, tréboles, flores chiquitas. Dibujá o contá lo que encontrás.',
-    pasos: ['Marcá un cuadrado de un metro con un piolín o ramitas.', 'Buscá con atención (con lupa si tenés) todo lo que vive ahí.', 'Dibujá o anotá cada cosa distinta que encontraste.'],
-    ef: nada(), tags: ['chicos', 'mision', 'biodiversidad', 'experimento'],
-  }),
-  c('mision-dibuja-un-animal', 'Misión: dibujá un animal de tu barrio y averiguá su nombre', {
-    dom: 'ciencia', e: 'easy', i: 'low', min: 20, formato: 'observar', edad: 'k', cool: 168,
-    corto: 'Un pájaro, un bicho o un sapo: todos tienen nombre y una historia.',
-    desc: 'Elegí un animal que hayas visto cerca (un pájaro en un cable, una mariposa, un sapo), dibujalo y averiguá con un adulto cómo se llama, qué come y dónde vive. Así empezaban los naturalistas.',
-    pasos: ['Observá un animal de tu barrio.', 'Dibujalo con todos los detalles que puedas.', 'Con un adulto, averigüen su nombre y algo de cómo vive.'],
-    ef: nada(), tags: ['chicos', 'mision', 'animales'],
   }),
 
   // ── Más cosas de todos los días ────────────────────────────────────────────

@@ -11,7 +11,7 @@ export const CAMINOS = [
   {
     slug: 'ducha-y-bano', dom: 'agua', titulo: 'El agua del baño',
     desc: 'Del gesto de la canilla a encontrar la pérdida que nadie ve: el baño es donde más agua se va en una casa.',
-    pasos: ['cerra-la-canilla-mientras-te-cepillas-o-enjabona', 'agua-cerrar-mientras-shampoo', 'ducha-corta-5-min', 'agua-balde-ducha-fria', 'agua-medi-tu-ducha', 'agua-revisar-perdida-inodoro'],
+    pasos: ['cerra-la-canilla-mientras-te-cepillas-o-enjabona', 'agua-cerrar-mientras-shampoo', 'ducha-corta-5-min', 'agua-balde-ducha-fria', 'agua-regular-mochila', 'agua-revisar-perdida-inodoro'],
   },
   {
     slug: 'separar-en-serio', dom: 'residuos', titulo: 'Separar en serio',
@@ -50,8 +50,8 @@ export const CAMINOS = [
   },
   {
     slug: 'en-bici', dom: 'movilidad', titulo: 'La bici, de verdad',
-    desc: 'Una bici lista, una ruta segura, los primeros viajes y saber arreglarla: hasta poder enseñarle a otro.',
-    pasos: ['mov-mantene-la-bici', 'mov-ensenar-ruta-segura', 'anda-en-bici-a-algun-lado-hoy', 'mov-taller-de-bici', 'mov-ensenar-a-andar-en-bici'],
+    desc: 'Una bici lista, los primeros viajes, saber arreglarla, dónde llevar las compras y un día entero al trabajo o a estudiar.',
+    pasos: ['mov-mantene-la-bici', 'anda-en-bici-a-algun-lado-hoy', 'mov-taller-de-bici', 'mov-canasto-bici', 'mov-al-trabajo-en-bici'],
   },
   {
     slug: 'balcon-vivo', dom: 'plantas', titulo: 'Balcón vivo',
@@ -65,42 +65,42 @@ export const CAMINOS = [
   },
   {
     slug: 'amigo-de-las-aves', dom: 'animales', titulo: 'Amigo de las aves',
-    desc: 'Vidrios que no matan, qué hacer con un pichón, a quién llamar, nunca comprar fauna y noches más oscuras.',
-    pasos: ['pone-calcomanias-anti-choque-en-las-ventanas', 'ani-pichon-caido', 'reporta-fauna-herida-a-un-centro-de-rescate', 'ani-no-comprar-fauna-silvestre', 'anim-apaga-las-luces-de-noche'],
+    desc: 'Noches más oscuras, agua limpia, vidrios que no matan, plazas sin hilos y una flor para los colibríes.',
+    pasos: ['anim-apaga-las-luces-de-noche', 'ani-limpiar-bebedero', 'pone-calcomanias-anti-choque-en-las-ventanas', 'ani-hilos-en-arboles', 'ani-plantas-para-colibri'],
   },
   {
-    slug: 'ojos-de-naturalista', dom: 'ciencia', titulo: 'Ojos de naturalista',
-    desc: 'Mirar, reconocer y registrar: de cinco minutos en la ventana a tus primeros datos para la ciencia.',
-    pasos: ['cie-cinco-minutos-ventana', 'anim-identifica-las-aves-de-tu-cuadra', 'cie-fotografiar-planta', 'registra-una-observacion-de-biodiversidad', 'hace-un-conteo-de-aves'],
+    slug: 'rio-limpio', dom: 'agua_azul', titulo: 'Que no llegue al río',
+    desc: 'De la pileta de tu cocina a la orilla: aceite, toallitas, la rejilla, la boca de tormenta y cien metros de costa.',
+    pasos: ['azul-aceite-no-pileta', 'agua-azul-no-tirar-toallitas', 'azul-rejilla-filtro', 'adopta-una-boca-de-tormenta-y-mantenela-despejad', 'azul-cien-metros-orilla'],
   },
   {
-    slug: 'pequeno-naturalista', dom: 'ciencia', titulo: 'Pequeño naturalista',
-    desc: 'Un poroto que nace, un metro cuadrado lleno de vida, tu primer dibujo de un animal y un cuaderno propio.',
-    pasos: ['pla-germinar-poroto', 'mision-un-metro-cuadrado', 'mision-dibuja-un-animal', 'cie-cuaderno-de-campo', 'ciencia-mide-la-contaminacion-luminica'],
+    slug: 'manos-en-la-tierra', dom: 'plantas', titulo: 'Manos en la tierra',
+    desc: 'Para chicos: un poroto que nace, macetas bien cuidadas, un almácigo en rollos de cartón y la huerta de la escuela.',
+    pasos: ['pla-germinar-poroto', 'pla-girar-macetas', 'pla-aflojar-tierra', 'pla-almacigo', 'pla-huerta-escuela'],
   },
   {
     slug: 'guardian-de-casa', dom: 'energia', titulo: 'Guardián de tu casa',
-    desc: 'Cinco misiones para chicos: las luces, el agua, el stand-by, los carteles y la basura de tu casa.',
-    pasos: ['mision-guardian-de-luces', 'agua-guardian-del-dia', 'ene-detective-stand-by', 'mision-cartel-en-casa', 'mision-detective-basura'],
+    desc: 'Cinco misiones para chicos: las luces, el agua, el stand-by, la basura y un juguete que vuelve a andar.',
+    pasos: ['mision-guardian-de-luces', 'agua-guardian-del-dia', 'ene-detective-stand-by', 'mision-detective-basura', 'mision-juguete-arreglado'],
   },
   {
     slug: 'comprar-mejor', dom: 'consumo', titulo: 'Comprar mejor',
-    desc: 'La lista, esperar un día, usar lo que ya tenés, lo usado, reparar e intercambiar.',
-    pasos: ['con-lista-y-nada-mas', 'con-espera-24-horas', 'con-usa-lo-que-ya-tenes', 'compra-ropa-de-segunda-mano-o-vintage', 'repara-algo-en-vez-de-tirarlo', 'organiza-o-participa-de-un-intercambio-de-ropa'],
+    desc: 'La lista, usar lo que ya tenés, lo usado, reparar e intercambiar.',
+    pasos: ['con-lista-y-nada-mas', 'con-usa-lo-que-ya-tenes', 'compra-ropa-de-segunda-mano-o-vintage', 'repara-algo-en-vez-de-tirarlo', 'organiza-o-participa-de-un-intercambio-de-ropa'],
   },
   {
     slug: 'vecino-activo', dom: 'comunidad', titulo: 'Vecino activo',
     desc: 'De levantar una botella de la vereda a organizar la limpieza del barrio.',
-    pasos: ['recoge-un-poco-de-basura-que-viste-en-la-calle', 'com-mapea-los-puntos-verdes', 'com-ayudar-vecino-reciclar', 'com-reportar-basural', 'organiza-o-sumate-a-una-limpieza-del-barrio'],
+    pasos: ['recoge-un-poco-de-basura-que-viste-en-la-calle', 'com-vereda-barrida', 'com-ayudar-vecino-reciclar', 'com-reportar-basural', 'organiza-o-sumate-a-una-limpieza-del-barrio'],
   },
   {
     slug: 'escuela-verde', dom: 'comunidad', titulo: 'Escuela verde',
-    desc: 'La colación sin envoltorios, el papel de los dos lados, las luces del recreo y una propuesta para toda la escuela.',
-    pasos: ['escuela-colacion-sin-envoltorio', 'res-papel-de-los-dos-lados', 'ene-aula-luces-recreo', 'com-propone-el-tema-en-la-escuela'],
+    desc: 'La colación sin envoltorios, el papel de los dos lados, las luces del recreo y una limpieza con todo el curso.',
+    pasos: ['escuela-colacion-sin-envoltorio', 'res-papel-de-los-dos-lados', 'ene-aula-luces-recreo', 'com-jornada-escuela'],
   },
   {
     slug: 'oficina-verde', dom: 'comunidad', titulo: 'Trabajo verde',
-    desc: 'Tu taza, tu puesto apagado, la impresora, la heladera compartida y una propuesta para todo el equipo.',
-    pasos: ['trabajo-taza-propia', 'ene-oficina-apagar-puesto', 'trabajo-impresora-doble-faz', 'trabajo-heladera-compartida', 'com-proponer-en-el-trabajo'],
+    desc: 'Tu taza, tu puesto apagado, la impresora y la heladera compartida.',
+    pasos: ['trabajo-taza-propia', 'ene-oficina-apagar-puesto', 'trabajo-impresora-doble-faz', 'trabajo-heladera-compartida'],
   },
 ];

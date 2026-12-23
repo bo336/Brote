@@ -152,18 +152,18 @@ export default [
     pasos: ['Sacá todo y tirá (al compost) lo que ya no sirve.', 'Volvé a poner lo más viejo adelante y lo nuevo atrás.', 'Armá un estante o una caja de "comer primero".'],
     ef: comida(0.3), tags: ['desperdicio', 'heladera', 'chicos'],
   }),
-  c('alim-guarda-bien-cada-alimento', 'Aprendé dónde se guarda cada alimento', {
-    dom, e: 'easy', i: 'medium', min: 15, formato: 'aprender', frec: 'one_time', edad: 'kta',
+  c('alim-guarda-bien-cada-alimento', 'Guardá cada verdura donde más dura', {
+    dom, e: 'easy', i: 'medium', min: 15, formato: 'tarea', frec: 'one_time', edad: 'kta',
     corto: 'Mal guardada, la verdura dura días en vez de semanas.',
     desc: 'El tomate y la banana fuera de la heladera; la lechuga envuelta en un repasador húmedo; las papas lejos de las cebollas y a oscuras; las hierbas en un vaso con agua. Saber esto hace que la compra dure el doble.',
-    pasos: ['Buscá cómo se conserva cada fruta y verdura que comprás seguido.', 'Reorganizá la cocina según eso.'],
+    pasos: ['Sacá de la heladera tomates y bananas; las papas, a oscuras y lejos de las cebollas.', 'Envolvé la lechuga en un repasador húmedo y poné las hierbas en un vaso con agua.', 'Dejá a la vista lo que hay que comer primero.'],
     tags: ['desperdicio', 'heladera'],
   }),
-  c('alim-entende-las-fechas-de-vencimiento', 'Aprendé a leer las dos fechas de los envases', {
-    dom, e: 'easy', i: 'medium', min: 10, formato: 'aprender', frec: 'one_time', edad: 'kta',
+  c('alim-entende-las-fechas-de-vencimiento', 'Rescatá de la alacena lo que pasó su fecha "preferente"', {
+    dom, e: 'easy', i: 'medium', min: 10, formato: 'tarea', frec: 'one_time', edad: 'kta',
     corto: '"Consumir preferentemente antes de" no quiere decir vencido.',
     desc: '"Consumir antes de" es una fecha de seguridad. "Consumir preferentemente antes de" es de calidad: muchos alimentos secos (arroz, fideos, galletitas, latas) siguen bien después. Confundirlas manda a la basura comida en buen estado. Con carne, pescado y lácteos frescos, la fecha manda.',
-    pasos: ['Revisá la alacena buscando las dos leyendas.', 'Lo que tiene "preferentemente" y pasó la fecha, miralo, olelo y probalo antes de tirarlo.', 'Lo fresco con fecha vencida, no se come.'],
+    pasos: ['Sacá todo de la alacena y mirá qué leyenda tiene cada envase.', 'Lo seco con "preferentemente" pasado, miralo, olelo y cocinalo esta semana.', 'Lo fresco con fecha vencida, no se come.'],
     fuente: 'fao', tags: ['desperdicio', 'etiquetas'],
   }),
   c('ali-caldo-con-restos', 'Hacé caldo con las cáscaras y los tallos', {
@@ -181,11 +181,11 @@ export default [
     ef: plastico(0.05), tags: ['feria', 'compras', 'productores'], hereda: ['pasa-una-semana-100-a-base-de-plantas'],
     mercado: ['alimentos-frescos', null, 'Si no tenés feria cerca, estos productores del programa de Brote venden directo.'],
   }),
-  c('ali-leer-etiqueta', 'Fijate de dónde viene lo que comprás', {
-    dom, e: 'easy', i: 'low', min: 10, formato: 'aprender', edad: 'kta', cool: 720,
-    corto: 'Saber el origen cambia lo que elegís.',
-    desc: 'Mirá la etiqueta de cinco productos que comprás siempre: ¿de qué provincia o de qué país vienen? Muchas veces hay una opción producida mucho más cerca, igual de buena.',
-    pasos: ['Elegí cinco productos que compres seguido.', 'Buscá en la etiqueta dónde se elaboraron.', 'Para alguno, buscá una opción de tu provincia o región.'],
+  c('ali-leer-etiqueta', 'Cambiá un producto de lejos por uno de tu provincia', {
+    dom, e: 'easy', i: 'low', min: 10, formato: 'salida', edad: 'kta', cool: 720,
+    corto: 'Menos kilómetros de camión para llegar a tu mesa.',
+    desc: 'Miel, yerba, aceite, dulce, harina: casi todas las provincias producen algo que solemos comprar traído de lejos. Mirá la etiqueta, elegí uno que compres siempre y reemplazalo por el que se hace más cerca.',
+    pasos: ['Mirá en la etiqueta dónde se elaboró algo que comprás siempre.', 'Buscá en la feria, el almacén o la góndola uno de tu provincia.', 'Comprá ese la próxima vez que se te termine.'],
     ef: nada(), tags: ['compras', 'etiquetas'], hereda: ['compra-productos-locales-y-de-estacion'],
     mercado: ['alimentos-frescos', null, 'Estos negocios del programa de Brote cuentan de dónde viene lo que venden, con su nivel de evidencia.'],
   }),

@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -12,7 +11,6 @@ import { useCatalog, useCatalogCompletions, useDomainPoints } from '@/hooks/use-
 import { useSugeridas } from '@/hooks/use-acciones';
 import { razonTexto } from '@/lib/acciones/presentar';
 import { getDomainName } from '@/lib/domains';
-import { fetchMyRecommendations } from '@/lib/api/catalog';
 import { scoreActivities } from '@/lib/recommendations';
 import { impactoDeAccion, pistaDeImpacto, type ConImpacto } from '@/lib/inicio/impacto';
 import { getDomain } from '@/lib/domains';
@@ -56,12 +54,6 @@ export function ParaVos() {
   const catalog = useCatalog(profile?.accountType ?? 'adult', cerca && usarCliente);
   const completions = useCatalogCompletions(profile?.id, cerca && usarCliente);
   const domainPoints = useDomainPoints(profile?.id, cerca && usarCliente);
-  const recs = useQuery({
-    queryKey: ['ai-recs', profile?.id],
-    queryFn: fetchMyRecommendations,
-    enabled: cerca && usarCliente && !!profile?.id,
-    staleTime: 30 * 60_000,
-  });
 
   const lista = useMemo(() => {
     if (sugeridas.data && sugeridas.data.length > 0) {
@@ -88,16 +80,11 @@ export function ParaVos() {
         provincia: profile?.city ?? null,
       },
     );
-    const ai = new Map((recs.data ?? []).map((r, i) => [r.slug, { rank: i, reason: r.reason }]));
     return base
-      .map((s) => {
-        const r = ai.get(s.activity.slug);
-        return r && !hechas.has(s.activity.id) ? { ...s, score: s.score + 1000 - r.rank, reason: r.reason || s.reason } : s;
-      })
       .filter((s) => !s.locked && s.apta && !hechas.has(s.activity.id))
       .sort((a, b) => b.score - a.score)
       .slice(0, 6);
-  }, [sugeridas.data, catalog.data, completions.data, domainPoints.data, recs.data, profile?.interests, profile?.totalXp, profile?.context, profile?.accountType, profile?.city]);
+  }, [sugeridas.data, catalog.data, completions.data, domainPoints.data, profile?.interests, profile?.totalXp, profile?.context, profile?.accountType, profile?.city]);
 
   return (
     <section ref={ref} aria-labelledby="para-vos">

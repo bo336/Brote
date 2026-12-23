@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { ArrowRight, PenLine } from 'lucide-react';
@@ -33,8 +33,8 @@ import { BotonesConsumidor } from '@/components/legal/BotonesConsumidor';
 
 type Accion = AccionConRazon & ConImpacto;
 
-/** How many extra daily actions the "más" row offers (the pool has ~170). */
-const EXTRAS = 6;
+/** Cuántas acciones extra se piden juntas; se muestran de a pocas (hay más de 200 del día). */
+const EXTRAS = 16;
 
 /**
  * Hoy — el día (docs/REESTRUCTURA.md D4).
@@ -104,6 +104,17 @@ export default function InicioPage() {
     () => ((masQ.data ?? []) as Accion[]).filter((a) => !set.some((s) => s.id === a.id)),
     [masQ.data, set],
   );
+
+  // Si ya hizo todas las que le ofrecimos, se piden otras: siempre hay una más.
+  const ultimaTanda = useRef('');
+  const { refetch: pedirMas, isFetching: pidiendoMas } = masQ;
+  useEffect(() => {
+    if (pidiendoMas || extra.length === 0 || extra.some((a) => !done.has(a.id))) return;
+    const tanda = extra.map((a) => a.id).join();
+    if (tanda === ultimaTanda.current) return;
+    ultimaTanda.current = tanda;
+    void pedirMas();
+  }, [extra, done, pidiendoMas, pedirMas]);
 
   // What "Antes de cerrar" talks about: the action just marked, or — coming
   // back later the same day — one that was done earlier.

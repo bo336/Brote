@@ -1,9 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronDown, Clock, Cloud, Droplets, Recycle, Sparkles, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Clock, Cloud, Droplets, Recycle, RefreshCw, Sparkles, Zap, type LucideIcon } from 'lucide-react';
 import { DomainIcon } from '@/components/icons/DomainIcon';
 import { Skeleton } from '@/components/ui/skeleton';
 import { impactoDeAccion, pistaDeImpacto, sumar, type ConImpacto, type Metrica } from '@/lib/inicio/impacto';
@@ -32,7 +33,12 @@ export const ICONO_METRICA: Record<Metrica, LucideIcon> = {
  * Each row shows the real amount it adds (the heaviest metric of that action,
  * from `activities.impact_*`), so marking it is visibly the thing that moves
  * the impact panel above.
+ *
+ * Terminar las cinco no cierra nada: la lista pasa sola a ofrecer más, de a
+ * pocas, con otras a un toque y el catálogo entero detrás.
  */
+const EXTRAS_A_LA_VISTA = 4;
+
 export function AccionesDeHoy({
   set,
   extra,
@@ -54,6 +60,7 @@ export function AccionesDeHoy({
   const t = useTranslations('inicio.hoy');
   const [masAbierto, setMasAbierto] = useState(false);
   const [verHechas, setVerHechas] = useState(false);
+  const [desde, setDesde] = useState(0);
 
   const hechas = set.filter((a) => done.has(a.id)).length;
   const total = set.length;
@@ -66,6 +73,10 @@ export function AccionesDeHoy({
     [set, done],
   );
   const extrasHechas = extra.filter((a) => done.has(a.id)).length;
+  const inicio = desde < extra.length ? desde : 0;
+  const extrasVisibles = extra.slice(inicio, inicio + EXTRAS_A_LA_VISTA);
+  const hayOtras = extra.length > EXTRAS_A_LA_VISTA;
+  const mostrarExtras = completo || masAbierto;
 
   if (loading) {
     return (
@@ -97,11 +108,13 @@ export function AccionesDeHoy({
         <div className="min-w-0 flex-1">
           <span className="eyebrow block text-primary">{t('eyebrow')}</span>
           <h2 id="acciones-de-hoy" className="mt-0.5 font-display text-h2 font-bold leading-tight">
-            {completo ? t('completoTitulo') : t('titulo')}
+            {completo ? t('completoTitulo', { n: total }) : t('titulo')}
           </h2>
           <p className="mt-0.5 text-small leading-snug text-muted-foreground">
             {completo
-              ? t('completoCuerpo')
+              ? extrasHechas > 0
+                ? t('completoYMas', { n: extrasHechas })
+                : t('completoCuerpo')
               : pendiente
                 ? t('quedan', { impacto: pendiente.texto, puntos: puntosPendientes })
                 : t('quedanPuntos', { puntos: puntosPendientes })}
@@ -122,9 +135,24 @@ export function AccionesDeHoy({
           {filas.map((a) => (
             <Fila key={a.id} a={a} hecha={done.has(a.id)} onComplete={onComplete} onAbrir={onAbrir} efemeride={efemeride} />
           ))}
-          <AnimatePresence initial={false}>
-            {masAbierto &&
-              extra.map((a) => (
+          {mostrarExtras && extrasVisibles.length > 0 && (
+            <li className="flex items-center justify-between gap-2 bg-surface-2/50 px-4 py-2">
+              <span className="text-small font-semibold">{t('masIdeas')}</span>
+              {hayOtras && (
+                <button
+                  type="button"
+                  onClick={() => setDesde(inicio + EXTRAS_A_LA_VISTA >= extra.length ? 0 : inicio + EXTRAS_A_LA_VISTA)}
+                  className="press inline-flex h-9 items-center gap-1.5 rounded-pill px-2.5 text-small font-semibold text-hecho hover:bg-hecho/[0.08]"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden />
+                  {t('otras')}
+                </button>
+              )}
+            </li>
+          )}
+          <AnimatePresence initial={false} mode="popLayout">
+            {mostrarExtras &&
+              extrasVisibles.map((a) => (
                 <motion.li
                   key={a.id}
                   initial={{ opacity: 0, height: 0 }}
@@ -150,18 +178,24 @@ export function AccionesDeHoy({
             {verHechas ? t('ocultarHechas') : t('verHechas', { n: total })}
           </button>
         )}
-        {extra.length > 0 && (
+        {completo && (
+          <Link
+            href="/acciones"
+            className="group flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-l border-hairline px-3 py-3 text-small font-semibold text-hecho transition-colors duration-150 hover:bg-hecho/[0.06]"
+          >
+            {t('verCatalogo')}
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+          </Link>
+        )}
+        {!completo && extra.length > 0 && (
           <button
             type="button"
             aria-expanded={masAbierto}
             onClick={() => setMasAbierto((v) => !v)}
-            className={cn(
-              'flex flex-1 items-center justify-center gap-1.5 px-3 py-3 text-small font-semibold text-primary transition-colors duration-150 hover:bg-primary/[0.06]',
-              completo && 'border-l border-hairline',
-            )}
+            className="flex flex-1 items-center justify-center gap-1.5 px-3 py-3 text-small font-semibold text-primary transition-colors duration-150 hover:bg-primary/[0.06]"
           >
-            <span className="whitespace-nowrap">{masAbierto ? t('menos') : completo ? t('unaMas') : t('mas', { n: extra.length })}</span>
-            {extrasHechas > 0 && !masAbierto && !completo && (
+            <span className="whitespace-nowrap">{masAbierto ? t('menos') : t('mas')}</span>
+            {extrasHechas > 0 && !masAbierto && (
               <span className="whitespace-nowrap rounded-pill bg-primary/12 px-1.5 text-caption tnum">{t('extrasHechas', { n: extrasHechas })}</span>
             )}
             <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', masAbierto && 'rotate-180')} aria-hidden />

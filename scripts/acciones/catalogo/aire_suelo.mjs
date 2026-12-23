@@ -57,13 +57,6 @@ export default [
     pasos: ['Juntá las hojas en un rincón del jardín o en bolsas.', 'Usalas de mantillo sobre los canteros o sumalas al compost.', 'Nunca las quemes.'],
     fuente: 'oms-aire-exterior', tags: ['hojas', 'compost', 'humo'],
   }),
-  c('aire-campo-no-quemar-pastizal', 'No quemes pastizales ni rastrojos', {
-    dom, e: 'easy', i: 'high', min: 10, formato: 'aprender', req: ['campo'], edad: 'a', frec: 'one_time',
-    corto: 'Una quema "controlada" puede volverse un incendio con un cambio de viento.',
-    desc: 'La Ley de Manejo del Fuego regula las quemas. Quemar pastizales, banquinas o rastrojos degrada el suelo, mata fauna, llena de humo las rutas y muchas veces se escapa de control. Hay alternativas: pastoreo, corte, incorporación al suelo.',
-    pasos: ['No quemes pastizales, banquinas ni rastrojos.', 'Consultá con el INTA o la autoridad provincial las alternativas para tu caso.', 'Si ves una quema que se descontrola, llamá a bomberos o a la brigada.'],
-    ef: nada(), fuente: 'ley-27604-fuego', tags: ['campo', 'fuego', 'suelo'],
-  }),
   c('aire-sierras-sin-fuego', 'En temporada de incendios, no hagas fuego en las sierras ni el monte', {
     dom, e: 'easy', i: 'high', min: 5, formato: 'salida', reg: ['centro', 'cuyo', 'noa'], est: ['invierno', 'primavera'], edad: 'kta', lugar: 'naturaleza', cool: 720,
     corto: 'En invierno y primavera, en las sierras, una chispa alcanza para quemar miles de hectáreas.',
@@ -114,12 +107,5 @@ export default [
     pasos: ['Mezclá mitad vinagre blanco y mitad agua en un rociador reusado, y etiquetalo.', 'Para el sarro y la grasa, usá bicarbonato con un poco de agua.', 'Nunca mezcles vinagre con lavandina.'],
     ef: nada(), tags: ['limpieza', 'aire'],
     mercado: ['limpieza-hogar', 'limpiadores', 'Si preferís comprarlo hecho, estos negocios del programa de Brote hacen limpieza con menos química.'],
-  }),
-  c('aire-analiza-el-suelo-antes-de-plantar', 'Hacé la prueba del frasco para conocer tu suelo', {
-    dom, e: 'easy', i: 'medium', min: 20, formato: 'observar', req: ['balcon'], edad: 'kta', adulto: true, cool: 4320,
-    corto: 'Un frasco con tierra y agua muestra cuánta arena, limo y arcilla tiene tu suelo.',
-    desc: 'Poné tierra en un frasco con agua, agitá y dejalo quieto: en un día las capas se separan (arena abajo, limo en el medio, arcilla arriba). Así sabés si tu tierra drena rápido o retiene agua, y qué le conviene.',
-    pasos: ['Llená un tercio de un frasco con tierra y el resto con agua.', 'Agitá fuerte y dejalo quieto un día.', 'Mirá el grosor de cada capa y anotalo.'],
-    ef: nada(), fuente: 'fao-suelos', tags: ['suelo', 'experimento', 'chicos'], hereda: ['hace-un-test-de-calidad-de-tu-suelo'],
   }),
 ];

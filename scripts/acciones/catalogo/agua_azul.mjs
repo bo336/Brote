@@ -65,14 +65,6 @@ export default [
     fuente: 'unep-plasticos', tags: ['microplasticos', 'ropa', 'lavarropas'], hereda: ['azul-bolsa-de-lavado'],
     mercado: ['limpieza-hogar', null, 'Bolsas filtrantes para lavar ropa sintética. Estos negocios están en el programa de Brote.'],
   }),
-  c('azul-cosmeticos-sin-microplastico', 'Revisá si tus cosméticos tienen microplásticos', {
-    dom, e: 'easy', i: 'medium', min: 10, formato: 'aprender', edad: 'ta', frec: 'one_time',
-    corto: 'Algunas cremas y exfoliantes llevan plástico en polvo que va directo al agua.',
-    desc: 'En la lista de ingredientes, "polyethylene", "polypropylene" o "nylon" indican microplásticos. Esos productos se enjuagan y terminan en ríos y mares. La próxima vez, elegí alternativas sin ellos.',
-    pasos: ['Leé los ingredientes de exfoliantes, pastas dentales y cremas.', 'Buscá "polyethylene", "polypropylene" o "nylon".', 'Cuando se terminen, reemplazalos por opciones sin microplásticos.'],
-    ef: nada(), tags: ['microplasticos', 'baño'],
-    mercado: ['cuidado-personal', 'cosmetica', 'Si estás cambiando de producto, estos negocios del programa de Brote cuentan qué lleva el suyo.'],
-  }),
   c('agua-azul-detergente-biodegradable', 'Pasate a un detergente biodegradable', {
     dom, e: 'easy', i: 'medium', min: 10, formato: 'salida', edad: 'ta', lugar: 'compras', cool: 2160,
     corto: 'Los fosfatos de algunos detergentes alimentan algas que ahogan arroyos y lagunas.',
@@ -96,10 +88,10 @@ export default [
     tags: ['pesca', 'rio', 'aves'],
   }),
   c('azul-pesca-responsable', 'Si pescás, devolvé los chicos y respetá la veda', {
-    dom, e: 'easy', i: 'high', min: 10, formato: 'aprender', req: ['costa'], edad: 'ta', frec: 'one_time',
+    dom, e: 'easy', i: 'high', min: 60, formato: 'salida', req: ['costa'], edad: 'ta', frec: 'one_time',
     corto: 'Un pez chico devuelto hoy es el que se reproduce mañana.',
     desc: 'Cada provincia tiene tallas mínimas, cupos y temporadas de veda para proteger la reproducción de especies como el dorado, el surubí o el pejerrey. Conocerlas y respetarlas, y devolver con cuidado lo que no se va a comer, mantiene la pesca para todos.',
-    pasos: ['Averiguá las tallas mínimas y la veda de tu provincia.', 'Usá anzuelos sin rebaba para devolver mejor.', 'Devolvé al agua los peces chicos, mojándote las manos antes de tocarlos.'],
+    pasos: ['Antes de salir, mirá la talla mínima y la veda de tu provincia.', 'Usá anzuelos sin rebaba para devolver mejor.', 'Mojate las manos y devolvé al agua los peces chicos.'],
     ef: nada(), fuente: 'fao-pesca-sofia', tags: ['pesca', 'rio'],
   }),
   c('elegi-pescado-de-origen-sustentable', 'Elegí pescado de mar argentino y de temporada', {
@@ -109,20 +101,6 @@ export default [
     pasos: ['En la pescadería, preguntá qué hay fresco y de dónde viene.', 'Probá especies del Mar Argentino, como la anchoíta o la caballa.'],
     ef: nada(), fuente: 'inidep', tags: ['pescado', 'compras', 'mar'], hereda: ['azul-pescado-responsable'],
     mercado: ['alimentos-frescos', 'carnes-y-huevos', 'Pescaderías y productores que cuentan de dónde viene su pescado. Están en el programa de Brote.'],
-  }),
-  c('agua-azul-visita-un-humedal', 'Conocé un humedal de tu zona', {
-    dom, e: 'easy', i: 'medium', min: 120, formato: 'salida', edad: 'kta', lugar: 'naturaleza', cool: 720,
-    corto: 'Los humedales filtran agua, frenan inundaciones y son de lo primero que se rellena.',
-    desc: 'Lagunas, bañados, esteros, el Delta, la costa del río: los humedales son reservas de agua, refugio de aves y protección contra las inundaciones. Visitar uno (muchas reservas urbanas lo son) es la mejor forma de entender por qué hay que cuidarlos.',
-    pasos: ['Buscá una reserva, laguna o bañado cerca (muchas tienen senderos y son gratuitas).', 'Andá con binoculares o el celular para fotos.', 'Volvé con tu basura.'],
-    ef: nada(), fuente: 'ramsar', tags: ['humedal', 'reserva', 'familia'],
-  }),
-  c('azul-aprender-cuenca', 'Averiguá a qué río va el agua de tu casa', {
-    dom, e: 'easy', i: 'medium', min: 15, formato: 'aprender', edad: 'kta', frec: 'one_time',
-    corto: 'Saber a dónde va tu agua cambia cómo la cuidás.',
-    desc: 'El agua que usás viene de algún río o acuífero, y la que tirás vuelve a uno. ¿Es el Paraná, el Río de la Plata, el Matanza-Riachuelo, el Salí-Dulce, el Mendoza, un acuífero? Averiguarlo es entender que lo de tu casa y lo del río son lo mismo.',
-    pasos: ['Buscá de dónde toma el agua tu ciudad (la empresa de agua lo informa).', 'Averiguá a dónde van las cloacas y las lluvias.', 'Contáselo a tu familia.'],
-    ef: nada(), fuente: 'acumar', tags: ['cuenca', 'rio', 'chicos'],
   }),
   c('agua-azul-nunca-soltar-globos', 'Festejá sin soltar globos', {
     dom, e: 'easy', i: 'medium', min: 5, edad: 'kta', cool: 720,
