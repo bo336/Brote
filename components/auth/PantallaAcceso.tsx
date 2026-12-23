@@ -35,6 +35,7 @@ import {
   signUpWithPassword,
   type AuthActionState,
 } from '@/app/(auth)/auth/actions';
+import { AvisoPlataforma } from '@/components/legal/AvisoPlataforma';
 import { BotonesConsumidor } from '@/components/legal/BotonesConsumidor';
 
 export type ModoAcceso = 'entrar' | 'crear' | 'enlace' | 'recuperar';
@@ -225,6 +226,7 @@ export function PantallaAcceso({
             </Link>
             .
           </p>
+          <AvisoPlataforma donde="acceso" className="mt-2" />
           <BotonesConsumidor className="mt-5" />
         </div>
       </main>

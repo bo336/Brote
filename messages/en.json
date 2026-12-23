@@ -593,7 +593,11 @@
     "deleteAccount": "Delete account",
     "deleteConfirm": "This erases all your progress. Sure?",
     "about": "About",
-    "academySources": "Academy sources"
+    "academySources": "Academy sources",
+    "verMundo": {
+      "titulo": "Show My world",
+      "cuerpo": "Your 3D island is optional. If you hide it, it leaves Today, Explore, the menu and your profile. Your progress is kept. Applies to this device."
+    }
   },
   "rewards": {
     "anilloUp": "Your forest gained a ring",
@@ -742,7 +746,16 @@
     "whoToFollow": "Who to follow",
     "whoToFollowBody": "Real accounts doing things like yours.",
     "withdrawRequest": "Withdraw",
-    "tabMercado": "Market"
+    "tabMercado": "Market",
+    "queEs": {
+      "titulo": "What is the Plaza?",
+      "bajada": "It is Brote’s wall: a list of short posts, with the newest and most relevant to you at the top. Scroll down to read.",
+      "leer": "Read environmental news and what other people are doing.",
+      "contar": "Share something, ask or comment. You don’t have to: just reading is fine.",
+      "seguir": "Follow someone and their posts show up in the Following tab.",
+      "entendido": "Got it",
+      "cerrar": "Close the explanation"
+    }
   },
   "proyectos": {
     "proyectos": "Projects",
@@ -764,7 +777,23 @@
     "nearbyBody": "{n} open to join",
     "leave": "Leave project",
     "createAdults": "Projects are organised by adults",
-    "createAdultsBody": "A project is an in-person meeting, with a place and a contact. You can join existing ones; organising is for adult accounts."
+    "createAdultsBody": "A project is an in-person meeting, with a place and a contact. You can join existing ones; organising is for adult accounts.",
+    "invitar": {
+      "crear": "Create a project",
+      "sumarse": "See the projects",
+      "plaza": {
+        "titulo": "Clean your street and plant native species with your neighbours",
+        "cuerpo": "Set a day and a place, and let people nearby join."
+      },
+      "mercado": {
+        "titulo": "Why not do it with your neighbours?",
+        "cuerpo": "A compost bin for the building or a shared bulk purchase: less packaging for everyone."
+      },
+      "academia": {
+        "titulo": "Take what you learned to your street",
+        "cuerpo": "A bed of native plants, an afternoon of sorting waste: get together and do it."
+      }
+    }
   },
   "perfilPublico": {
     "actions30d": "Actions (30 d)",
@@ -4433,5 +4462,11 @@
     "accionCta": "Go to the action · +{puntos} pts",
     "rehacerSesion": "Redo the session",
     "seguirCon": "Continue: {titulo}"
+  },
+  "aviso": {
+    "acceso": "Brote is only the platform: it is not responsible for what people post or what shops sell.",
+    "plaza": "Brote is only the platform: each person is responsible for what they post, and posts do not represent Brote’s views.",
+    "mercado": "Brote is only the platform: it does not sell, charge or deliver. Each shop is responsible for its products and sales.",
+    "enlace": "See the Terms"
   }
 }

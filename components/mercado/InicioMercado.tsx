@@ -5,6 +5,8 @@ import { BuscadorMercado } from '@/components/mercado/BuscadorMercado';
 import { CategoriasRail } from '@/components/mercado/CategoriasRail';
 import { Estante } from '@/components/mercado/Estante';
 import { GrillaInfinita } from '@/components/mercado/GrillaInfinita';
+import { AvisoPlataforma } from '@/components/legal/AvisoPlataforma';
+import { InvitarProyecto } from '@/components/proyectos/InvitarProyecto';
 import { TiendasEstante } from '@/components/mercado/TiendasEstante';
 import { EmptyState } from '@/components/ui/empty-state';
 import { urlBusqueda } from '@/lib/mercado/busqueda';
@@ -73,6 +75,8 @@ export function InicioMercado({
         </div>
       </details>
 
+      <AvisoPlataforma donde="mercado" className="mt-1.5" />
+
       <CategoriasRail conteos={inicio.categorias} esTeen={esTeen} className="mt-4" />
 
       {vacio ? (
@@ -85,6 +89,8 @@ export function InicioMercado({
           {antes.map(({ e, titulo, subtitulo, verTodo }, i) => (
             <Estante key={e.clave} titulo={titulo} subtitulo={subtitulo} verTodo={verTodo} items={e.items} prioridad={i === 0} />
           ))}
+
+          <InvitarProyecto donde="mercado" />
 
           <TiendasEstante tiendas={inicio.tiendas} titulo={t('tiendas')} />
 

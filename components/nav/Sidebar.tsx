@@ -7,6 +7,7 @@ import { Plus } from 'lucide-react';
 import { FONDO_LUGAR, SIDEBAR_NAV, TEXTO_LUGAR, isNavActive } from './nav-items';
 import { Logo } from '@/components/brand/Logo';
 import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
 import { useSumar } from '@/stores/sumar';
 import { cn } from '@/lib/utils/cn';
 
@@ -19,6 +20,7 @@ export function Sidebar() {
   const t = useTranslations('nav');
   const esKid = useSession((x) => x.profile?.accountType) === 'kid';
   const abrir = useSumar((s) => s.abrir);
+  const verMundo = useSettings((s) => s.verMundo);
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-border bg-surface px-3 py-5 lg:flex">
@@ -38,7 +40,7 @@ export function Sidebar() {
 
       <nav aria-label="Navegación principal" className="min-h-0 flex-1 overflow-y-auto no-scrollbar">
         <ul className="flex flex-col gap-0.5">
-          {SIDEBAR_NAV.filter((item) => !(item.soloAdultos && esKid)).map((item) => {
+          {SIDEBAR_NAV.filter((item) => !(item.soloAdultos && esKid) && !(item.opcional && !verMundo)).map((item) => {
             const active = isNavActive(item.href, pathname, item.incluye);
             const Icon = item.icon;
             return (

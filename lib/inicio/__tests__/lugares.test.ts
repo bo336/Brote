@@ -90,3 +90,13 @@ test('ningún lugar vive en una dirección que se redirige', () => {
     assert.ok(!origenes.includes(ruta), `${ruta} es el origen de un redirect en next.config.mjs`);
   }
 });
+
+test('Acciones va primero, el Mercado enseguida y Tu mundo al final', () => {
+  const nav = fs.readFileSync(path.join(raiz(), 'components/nav/nav-items.ts'), 'utf8');
+  const lateral = [...nav.slice(nav.indexOf('SIDEBAR_NAV')).matchAll(/\{ key: '(\w+)'/g)].map((m) => m[1]!);
+  assert.deepEqual(lateral.slice(2, 4), ['acciones', 'mercado']);
+  assert.deepEqual(lateral.slice(-2), ['mundo', 'perfil']);
+  const fila = fs.readFileSync(path.join(raiz(), 'components/inicio/FilaLugares.tsx'), 'utf8');
+  const paradas = [...fila.matchAll(/key: '(\w+)'/g)].map((m) => m[1]!);
+  assert.deepEqual(paradas, ['acciones', 'mercado', 'plaza', 'academia', 'proyectos', 'impacto', 'mundo']);
+});

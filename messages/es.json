@@ -593,7 +593,11 @@
     "deleteAccount": "Eliminar cuenta",
     "deleteConfirm": "Esto borra todo tu progreso. ¿Seguro?",
     "about": "Acerca de",
-    "academySources": "Fuentes de la Academia"
+    "academySources": "Fuentes de la Academia",
+    "verMundo": {
+      "titulo": "Mostrar Tu mundo",
+      "cuerpo": "Tu isla en 3D es opcional. Si la ocultás, deja de aparecer en Hoy, Explorar, el menú y tu perfil. Tu avance no se pierde. Vale para este dispositivo."
+    }
   },
   "rewards": {
     "anilloUp": "El bosque ganó un anillo",
@@ -742,7 +746,16 @@
     "whoToFollow": "A quién seguir",
     "whoToFollowBody": "Cuentas reales que hacen cosas parecidas a las tuyas.",
     "withdrawRequest": "Retirar",
-    "tabMercado": "Mercado"
+    "tabMercado": "Mercado",
+    "queEs": {
+      "titulo": "¿Qué es la Plaza?",
+      "bajada": "Es el muro de Brote: una lista de publicaciones cortas, con lo más nuevo y lo que más te puede interesar arriba. Bajá para leer.",
+      "leer": "Leé noticias del ambiente y lo que otras personas están haciendo.",
+      "contar": "Contá algo tuyo, preguntá o comentá. No hace falta: también podés sólo leer.",
+      "seguir": "Seguí a alguien y vas a ver sus publicaciones en la pestaña Siguiendo.",
+      "entendido": "Entendido",
+      "cerrar": "Cerrar la explicación"
+    }
   },
   "proyectos": {
     "proyectos": "Proyectos",
@@ -764,7 +777,23 @@
     "nearbyBody": "{n} abiertos para sumarse",
     "leave": "Salir del proyecto",
     "createAdults": "Los proyectos los organizan personas adultas",
-    "createAdultsBody": "Un proyecto es un encuentro en persona, con lugar y contacto. Podés sumarte a los que ya existen; organizarlos queda para cuentas adultas."
+    "createAdultsBody": "Un proyecto es un encuentro en persona, con lugar y contacto. Podés sumarte a los que ya existen; organizarlos queda para cuentas adultas.",
+    "invitar": {
+      "crear": "Crear un proyecto",
+      "sumarse": "Ver los proyectos",
+      "plaza": {
+        "titulo": "Limpiá la cuadra y plantá nativas con tus vecinos",
+        "cuerpo": "Poné día y lugar, y que se sume gente del barrio."
+      },
+      "mercado": {
+        "titulo": "¿Y si lo armás con tus vecinos?",
+        "cuerpo": "Una compostera para el edificio o una compra en común de productos sueltos: menos envases para todos."
+      },
+      "academia": {
+        "titulo": "Llevá lo que aprendiste a tu cuadra",
+        "cuerpo": "Un cantero con plantas nativas, una tarde de separar residuos: juntate con otros y hacelo."
+      }
+    }
   },
   "perfilPublico": {
     "actions30d": "Acciones (30 d)",
@@ -4433,5 +4462,11 @@
     "accionCta": "Ir a la acción · +{puntos} pts",
     "rehacerSesion": "Rehacer la sesión",
     "seguirCon": "Seguir: {titulo}"
+  },
+  "aviso": {
+    "acceso": "Brote es sólo la plataforma: no es responsable de lo que cada persona publica ni de lo que cada tienda vende.",
+    "plaza": "Brote es sólo la plataforma: cada persona es responsable de lo que publica, y no representa la opinión de Brote.",
+    "mercado": "Brote es sólo la plataforma: no vende, no cobra ni entrega. De cada producto y cada venta responde la tienda.",
+    "enlace": "Ver los Términos"
   }
 }

@@ -8,8 +8,9 @@
  *   1. aprender más del MISMO tema en la Academia (si hay una unidad abierta
  *      en esa rama y le queda savia),
  *   2. productos del Mercado para ese tema (si hay y la cuenta lo ve),
- *   3. su isla, donde el ceibo tiene una flor por cada acción real,
- *   4. la Plaza, para contarlo.
+ *   3. la Plaza, para contarlo,
+ *   4. su isla, donde el ceibo tiene una flor por cada acción real. Va última
+ *      porque es opcional (se puede ocultar desde Ajustes).
  *
  * Y lo que ya visitó hoy va al final: ofrecerle otra vez la puerta que acaba
  * de usar es la forma más rápida de que deje de mirar la tarjeta.
@@ -41,10 +42,10 @@ export function elegirPuentes(ctx: ContextoPuentes): Destino[] {
   };
   add('academia', ctx.academiaEnTema && conSavia);
   add('mercado', ctx.mercadoEnTema > 0);
-  add('mundo', ctx.mundoAbierto);
   add('plaza', true);
   add('academia', ctx.academiaSiguiente && conSavia);
   add('mercado', ctx.mercadoDisponible);
+  add('mundo', ctx.mundoAbierto);
 
   const visto = new Set(ctx.visitadosHoy);
   return [...orden.filter((d) => !visto.has(d)), ...orden.filter((d) => visto.has(d))];

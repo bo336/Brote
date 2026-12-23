@@ -8,6 +8,7 @@ import { fetchPulse } from '@/lib/api/feed';
 import { getMercadoDestacado } from '@/lib/mercado/acciones';
 import { esFallo, type Mapa, type UnidadDelMapa } from '@/lib/academia/modelo';
 import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
 
 /**
  * The queries Inicio shares between its cards. Same keys as the sections they
@@ -27,6 +28,12 @@ export function useImpactoHoy() {
 
 export function useMundoAbierto() {
   return useQuery({ queryKey: ['mundo-enabled'], queryFn: fetchMundoAbierto, staleTime: 10 * 60_000 });
+}
+
+/** Mostrar Tu mundo acá: está abierto y la persona no lo ocultó en Ajustes. */
+export function useMundoVisible(): boolean {
+  const abierto = useMundoAbierto().data === true;
+  return useSettings((s) => s.verMundo) && abierto;
 }
 
 export function useMapaAcademia(enabled = true) {

@@ -68,13 +68,13 @@ const base: ContextoPuentes = {
 
 test('a lesson in the same topic comes first', () => {
   const o = elegirPuentes({ ...base, academiaEnTema: true, mercadoEnTema: 4, mundoAbierto: true });
-  assert.deepEqual(o, ['academia', 'mercado', 'mundo', 'plaza']);
+  assert.deepEqual(o, ['academia', 'mercado', 'plaza', 'mundo']);
 });
 
 test('no sap left: the Academia is not offered first', () => {
   const o = elegirPuentes({ ...base, academiaEnTema: true, academiaSiguiente: true, saviaRestante: 0, mundoAbierto: true });
   assert.ok(!o.includes('academia'));
-  assert.equal(o[0], 'mundo');
+  assert.deepEqual(o, ['plaza', 'mundo']);
 });
 
 test('Brote+ (unlimited sap) still gets the lesson', () => {
@@ -94,7 +94,7 @@ test('what was already visited today goes to the end', () => {
     mercadoDisponible: true,
     visitadosHoy: ['academia'],
   });
-  assert.deepEqual(o, ['mundo', 'plaza', 'mercado', 'academia']);
+  assert.deepEqual(o, ['plaza', 'mercado', 'mundo', 'academia']);
 });
 
 test('no duplicates when a door qualifies twice', () => {

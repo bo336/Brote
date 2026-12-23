@@ -15,7 +15,7 @@ import {
   useMapaAcademia,
   useMercadoDeTema,
   useMercadoDestacado,
-  useMundoAbierto,
+  useMundoVisible,
 } from './datos';
 import { CEIBO_MAX_FLORES } from '@/components/explorar/TarjetasLugar';
 import { elegirPuentes, type Destino } from '@/lib/inicio/puentes';
@@ -73,7 +73,7 @@ export function AntesDeCerrar({
   const dominio = ultima?.domain_slug ?? null;
   const tema = dominio ? getDomain(dominio) : undefined;
   const mapa = mapaOk(useMapaAcademia().data);
-  const mundo = useMundoAbierto();
+  const conMundo = useMundoVisible();
   const mercadoTema = useMercadoDeTema(dominio);
   const mercado = useMercadoDestacado();
   const hoy = useImpactoHoy();
@@ -129,7 +129,7 @@ export function AntesDeCerrar({
           };
 
     const tier = Math.min(11, Math.max(1, profile?.mundoState?.rankTier ?? 1));
-    const mundoPuerta: Puerta | null = mundo.data
+    const mundoPuerta: Puerta | null = conMundo
       ? {
           destino: 'mundo',
           href: '/mundo',
@@ -154,7 +154,7 @@ export function AntesDeCerrar({
         };
 
     return { academia, mercado: mercadoPuerta, mundo: mundoPuerta, plaza };
-  }, [mapa, unidad, dominio, tema, productosTema, mercado.data, esKid, mundo.data, flores, profile, ultima, t]);
+  }, [mapa, unidad, dominio, tema, productosTema, mercado.data, esKid, conMundo, flores, profile, ultima, t]);
 
   const orden = elegirPuentes({
     academiaEnTema: !!unidad,

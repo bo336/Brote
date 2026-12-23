@@ -173,7 +173,7 @@ export function TarjetaMundo() {
     <Link
       href="/mundo"
       onClick={() => marcarVisita('mundo')}
-      className="press group relative block aspect-[4/5] overflow-hidden rounded-card bg-brote-ink shadow-soft hover:-translate-y-0.5 hover:shadow-lift sm:aspect-[5/4]"
+      className="press group relative block aspect-[16/10] overflow-hidden rounded-card bg-brote-ink shadow-soft hover:-translate-y-0.5 hover:shadow-lift sm:aspect-[2/1]"
     >
       <SafeImage
         src={src}

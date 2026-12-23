@@ -33,6 +33,9 @@ interface SettingsState extends MundoSettings {
   /** Tu Mundo render mode (BUILD_SPEC §9.1 low-detail fallback). */
   detailMode: DetailMode;
   setDetailMode: (m: DetailMode) => void;
+  /** Tu mundo es opcional: apagado, no aparece en ningún menú ni tarjeta. */
+  verMundo: boolean;
+  setVerMundo: (v: boolean) => void;
   setMundo: (patch: Partial<MundoSettings>) => void;
 }
 
@@ -50,6 +53,8 @@ export const useSettings = create<SettingsState>()(
       largeText: false,
       vibrate: true,
       setDetailMode: (detailMode) => set({ detailMode }),
+      verMundo: true,
+      setVerMundo: (verMundo) => set({ verMundo }),
       setMundo: (patch) => set(patch),
     }),
     { name: 'brote-settings' },

@@ -37,6 +37,8 @@ export interface NavItem {
   elevated?: boolean;
   /** Menores: el Mercado no existe para una cuenta de chico (08 §9). */
   soloAdultos?: boolean;
+  /** Se puede ocultar desde Ajustes (Tu mundo). */
+  opcional?: boolean;
   /**
    * Rutas que también prenden esta pestaña. Explorar es el mapa del pueblo:
    * estando en la Academia o en el Mercado, la barra dice que estás ahí.
@@ -68,20 +70,20 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 /**
- * La barra lateral (escritorio): todos los lugares con nombre, en el orden del
- * día — lo tuyo, hacer, la gente, aprender y crecer, comprar.
+ * La barra lateral (escritorio): todos los lugares con nombre. Primero hacer,
+ * después comprar, la gente y aprender; Tu mundo al final porque es opcional.
  */
 export const SIDEBAR_NAV: NavItem[] = [
   { key: 'hoy', href: '/', icon: Home, lugar: 'hoy' },
   { key: 'explorar', href: '/lugares', icon: Compass, lugar: 'explorar' },
   { key: 'acciones', href: '/acciones', icon: Leaf, lugar: 'acciones', incluye: ['/competencias'] },
+  { key: 'mercado', href: '/mercado', icon: Store, lugar: 'mercado', soloAdultos: true },
   { key: 'plaza', href: '/feed', icon: MessagesSquare, lugar: 'plaza', incluye: ['/buscar'] },
   { key: 'liga', href: '/ranking', icon: Trophy, lugar: 'liga' },
   { key: 'aprender', href: '/aprender', icon: GraduationCap, lugar: 'academia' },
-  { key: 'mundo', href: '/mundo', icon: TreePine, lugar: 'mundo' },
   { key: 'proyectos', href: '/acciones?tab=proyectos', icon: Users, lugar: 'proyectos', incluye: ['/proyectos'] },
-  { key: 'mercado', href: '/mercado', icon: Store, lugar: 'mercado', soloAdultos: true },
   { key: 'impacto', href: '/impacto', icon: Sprout, lugar: 'impacto' },
+  { key: 'mundo', href: '/mundo', icon: TreePine, lugar: 'mundo', opcional: true },
   { key: 'perfil', href: '/perfil', icon: User, lugar: 'vos' },
 ];
 
