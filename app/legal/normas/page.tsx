@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: `Qué se puede y qué no se puede publicar en La Plaza de ${BRAND.name}.`,
 };
 
-const UPDATED = '27 de agosto de 2026';
+const UPDATED = '23 de diciembre de 2026';
 
 /**
  * The community rules.
@@ -72,6 +72,11 @@ export default function NormasPage() {
           nada más. No publican, no comentan, no reaccionan, no siguen a nadie, no aparecen en búsquedas ni en
           sugerencias, y no se las puede mencionar. Esto no es una preferencia configurable: lo aplica el servidor
           en cada operación.
+        </p>
+        <p>
+          Aparte de La Plaza, una cuenta infantil puede mostrar un proyecto ambiental de su casa o de su escuela. Lo
+          aprueba antes una persona adulta responsable y lo revisa nuestro equipo. No se publica si se ve a una persona,
+          si aparece un nombre o un dato personal, o si se puede saber dónde queda. Una sola denuncia lo oculta.
         </p>
         <p>
           Las cuentas adolescentes (13 a 17) publican solo texto —sin imágenes ni enlaces— y su perfil arranca

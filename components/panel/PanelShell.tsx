@@ -8,6 +8,7 @@ import {
   Activity,
   ArrowLeft,
   Award,
+  Baby,
   BarChart3,
   Bell,
   Building2,
@@ -58,6 +59,7 @@ const GRUPOS: { titulo?: string; items: Item[] }[] = [
     items: [
       { href: '/panel/moderacion', label: 'Moderación', Icon: ShieldAlert, pendientes: ['reportes_plaza'] },
       { href: '/panel/proyectos', label: 'Proyectos', Icon: HandHeart },
+      { href: '/panel/chicos', label: 'Proyectos de chicos', Icon: Baby, pendientes: ['proyectos_chicos'] },
     ],
   },
   {

@@ -1,5 +1,6 @@
 'use client';
 
+import { borrarMisFotosChicos } from '@/lib/api/chicos';
 import { createClient } from '@/lib/supabase/client';
 import type { TitleRow, BadgeRow, GoalRow } from '@/lib/supabase/rows';
 import type { DomainSlug } from '@/lib/domains';
@@ -199,6 +200,9 @@ export async function deleteMyAccount(): Promise<void> {
       }),
     );
   }
+
+  // Las fotos de proyectos de chicos tienen rutas al azar: no están en su carpeta (0156).
+  await borrarMisFotosChicos().catch(() => undefined);
 
   const { error } = await supabase.rpc('delete_my_account');
   if (error) throw error;

@@ -12,7 +12,9 @@
  *   · CHICOS (hasta 12): aprender y hacer, sin exponerse. Acciones seguras,
  *     noticias elegidas para chicos que se leen dentro de la app, su isla y la
  *     Academia. Nada social con desconocidos, nada de compras, cero publicidad,
- *     sin charla con IA. La cuenta la autoriza una persona adulta (0145).
+ *     sin charla con IA. La cuenta la autoriza una persona adulta (0145). Pueden
+ *     mostrar un proyecto propio, sin nombre, si una persona adulta lo aprueba y
+ *     el equipo lo revisa antes (0156): no es la Plaza, ahí no publican.
  *   · ADOLESCENTES (13 a 17): autonomía con cuidado. Publican y siguen, se suman
  *     a proyectos, miran el Mercado sin precios ni categorías sensibles y sin
  *     contactar tiendas (0145). No organizan encuentros, no compran ni

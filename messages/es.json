@@ -792,6 +792,11 @@
       "academia": {
         "titulo": "Llevá lo que aprendiste a tu cuadra",
         "cuerpo": "Un cantero con plantas nativas, una tarde de separar residuos: juntate con otros y hacelo."
+      },
+      "mostrar": "Mostrar mi proyecto",
+      "chicos": {
+        "titulo": "¿Hiciste algo por el planeta?",
+        "cuerpo": "Una huerta, una compostera, un cartel… en tu casa o en tu escuela. Mostralo con una persona adulta."
       }
     }
   },

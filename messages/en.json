@@ -792,6 +792,11 @@
       "academia": {
         "titulo": "Take what you learned to your street",
         "cuerpo": "A bed of native plants, an afternoon of sorting waste: get together and do it."
+      },
+      "mostrar": "Show my project",
+      "chicos": {
+        "titulo": "Did you do something for the planet?",
+        "cuerpo": "A garden, a compost bin, a sign… at home or at school. Show it with a grown-up."
       }
     }
   },

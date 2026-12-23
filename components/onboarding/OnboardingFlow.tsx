@@ -461,7 +461,8 @@ export function OnboardingFlow({
                   </p>
                   <ul className="mt-2.5 space-y-1.5 text-caption leading-relaxed text-muted-foreground">
                     <li>· No ve publicidad y no puede comprar ni pagar nada.</li>
-                    <li>· No publica, no sigue ni habla con otras personas, y nadie la encuentra en la búsqueda.</li>
+                    <li>· No sigue ni habla con otras personas, y nadie la encuentra en la búsqueda.</li>
+                    <li>· Sólo puede mostrar un proyecto ambiental si vos lo aprobás con tu clave. Sale sin nombre y lo revisamos antes.</li>
                     <li>· Las noticias son elegidas para chicos y se leen dentro de la app, sin salir a otros sitios.</li>
                     <li>· Las acciones son seguras para su edad; las que necesitan ayuda dicen «con un adulto».</li>
                     <li>
