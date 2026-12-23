@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
-import { History, RotateCcw, X } from 'lucide-react';
+import { History, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ProgressBar } from '@/components/ui/progress';
 import { Sheet } from '@/components/ui/sheet';
@@ -16,13 +16,49 @@ import { PasoSeguro } from '@/components/academia/PasoSeguro';
 import { Retroalimentacion } from '@/components/academia/Retroalimentacion';
 import { Resultados } from '@/components/academia/Resultados';
 import { responder, retomarSesion, salirDeSesion, terminarSesion } from '@/lib/api/academia';
-import { esFallo, type Respuesta, type Resultado, type Sesion } from '@/lib/academia/modelo';
+import { esFallo, type Payload, type Respuesta, type Resultado, type Sesion } from '@/lib/academia/modelo';
 import { useJugada } from '@/lib/academia/jugada';
+import { corto } from '@/lib/academia/corto';
+import { guion, useVoz } from '@/lib/academia/voz';
 import { getDomainColor } from '@/lib/domains';
+import { cn } from '@/lib/utils/cn';
 import { haptic } from '@/lib/utils/haptics';
+import { useSettings } from '@/stores/settings';
 import { toast } from '@/stores/toast';
 
 const COLOR_TRONCO = '#1FB57A';
+
+/** Cómo se responde este paso, dicho en una frase: lo que lee la voz. */
+function instruccionDe(p: Payload, t: ReturnType<typeof useTranslations>): string | null {
+  switch (p.tipo) {
+    case 'teoria':
+    case 'ejemplo':
+    case 'vf':
+      return null;
+    case 'opcion':
+      return p.ayuda ?? t('ayudaOpcion');
+    case 'multiple':
+      return p.ayuda ?? t('ayudaMultiple');
+    case 'ordenar':
+      return p.ayuda ?? t('ayudaOrdenar');
+    case 'ranking':
+      return p.ayuda ?? t('ayudaRanking');
+    case 'cadena':
+      return p.ayuda ?? t('ayudaCadena', { n: p.largo });
+    case 'clasificar':
+      return p.ayuda ?? t('ayudaClasificar');
+    case 'emparejar':
+      return p.ayuda ?? t('ayudaEmparejar');
+    case 'completar':
+      return p.ayuda ?? t('ayudaCompletar');
+    case 'numero':
+      return p.ayuda ?? null;
+    case 'estimar':
+      return p.ayuda ?? t('ayudaEstimar');
+    case 'detectar':
+      return p.ayuda ?? t('ayudaDetectar');
+  }
+}
 
 /**
  * El jugador de una sesión.
@@ -62,6 +98,23 @@ export function Jugador({ sesion }: { sesion: Sesion }) {
   useEffect(() => {
     cuerpo.current?.scrollTo({ top: 0 });
   }, [indice]);
+
+  // La voz lee cada paso al aparecer y, después, la corrección. Es optativa y
+  // la elección queda guardada en este dispositivo.
+  const { disponible: hayVoz, decir, callar } = useVoz();
+  const conVoz = useSettings((s) => s.vozAcademia);
+  const setConVoz = useSettings((s) => s.setVozAcademia);
+  const hablar = hayVoz && conVoz && !resultado;
+  const lectura = !paso
+    ? ''
+    : correccion
+      ? `${correccion.correcto ? t('bien') : correccion.parcial > 0 ? t('vozCasi') : `${t('mal')}.`} ${corto(correccion.explicacion ?? '')}`
+      : guion(paso.payload, instruccionDe(paso.payload, t));
+  useEffect(() => {
+    if (!hablar || !lectura) return;
+    decir(lectura);
+    return callar;
+  }, [hablar, lectura, decir, callar]);
 
   const onCambio = useCallback((r: Respuesta | null) => setRespuesta(r), []);
 
@@ -187,9 +240,21 @@ export function Jugador({ sesion }: { sesion: Sesion }) {
             </p>
             <ProgressBar value={total ? hechos / total : 0} height={8} color={color} className="mt-1" />
           </div>
-          <span className="tnum shrink-0 text-caption font-semibold text-muted-foreground">
-            {Math.min(indice + 1, total)}/{total}
-          </span>
+          {hayVoz ? (
+            <button
+              type="button"
+              onClick={() => setConVoz(!conVoz)}
+              aria-pressed={conVoz}
+              aria-label={conVoz ? t('vozApagar') : t('vozPrender')}
+              className={cn(
+                'flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-pill px-3 text-caption font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                conVoz ? 'bg-primary/15 text-primary' : 'bg-surface-2 text-muted-foreground hover:text-foreground',
+              )}
+            >
+              {conVoz ? <Volume2 className="h-5 w-5" aria-hidden /> : <VolumeX className="h-5 w-5" aria-hidden />}
+              {conVoz ? null : t('vozCorta')}
+            </button>
+          ) : null}
         </div>
         <span className="sr-only" aria-live="polite">
           {t('progresoEtiqueta', { i: indice + 1, n: total })}
@@ -244,7 +309,7 @@ export function Jugador({ sesion }: { sesion: Sesion }) {
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <PasoSeguro onSalir={() => setPreguntandoSalida(true)}>
-                <PasoVista payload={paso.payload} onCambio={onCambio} bloqueado={correccion !== null} correccion={correccion} color={color} />
+                <PasoVista payload={paso.payload} onCambio={onCambio} bloqueado={correccion !== null} correccion={correccion} color={color} rama={ramaSlug} />
               </PasoSeguro>
             </motion.div>
           </LayoutGroup>

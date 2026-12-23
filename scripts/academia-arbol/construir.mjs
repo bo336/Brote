@@ -325,8 +325,8 @@ for (const u of unidades) {
       });
     });
 
-    const minutos =
-      l.minutos ?? Math.max(4, Math.round(presentacion.length * 1.2 + graduables.length * 0.55 + (l.tipo === 'leccion' ? 1.5 : 0)));
+    // Lo que dura la sesión SERVIDA (0155), no la escrita: siempre es corta.
+    const minutos = l.tipo === 'desafio' ? 4 : 3;
 
     return { slug: lslug, orden: li + 1, tipo: l.tipo, titulo_es: l.titulo, bajada_es: l.bajada, minutos, pasos: filas };
   });

@@ -217,7 +217,7 @@ export function Ficha({
       aria-pressed={seleccionada}
       className={cn(
         // min-h-11 = 44 px: el mínimo tocable del sistema de diseño.
-        'relative flex min-h-11 items-center rounded-card border-2 px-3.5 py-2.5 text-left text-small leading-snug transition-all duration-150',
+        'relative flex min-h-11 items-center rounded-card border-2 border-b-4 px-3.5 py-2.5 text-left text-small leading-snug transition-all duration-150',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         'disabled:cursor-default',
         marca === 'ninguna' && !seleccionada && 'border-border bg-surface hover:-translate-y-px hover:border-primary/40 hover:bg-surface-2',

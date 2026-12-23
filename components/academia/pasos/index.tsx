@@ -23,17 +23,20 @@ export function PasoVista({
   bloqueado,
   correccion,
   color,
+  rama,
 }: {
   payload: Payload;
   onCambio: (r: Respuesta | null) => void;
   bloqueado: boolean;
   correccion: Correccion | null;
   color: string;
+  /** Para elegir el dibujo que acompaña a la teoría. */
+  rama: string;
 }) {
   const p = { onCambio, bloqueado, correccion, color };
   switch (payload.tipo) {
     case 'teoria':
-      return <Teoria payload={payload} color={color} />;
+      return <Teoria payload={payload} color={color} rama={rama} />;
     case 'ejemplo':
       return <Ejemplo payload={payload} color={color} />;
     case 'opcion':

@@ -26,7 +26,7 @@ export function Opcion({ payload, onCambio, bloqueado, correccion, color }: Prop
     <div>
       <Adjuntos contexto={payload.contexto} datos={payload.datos} color={color} plegado={!!correccion} />
       <Enunciado texto={payload.enunciado} ayuda={payload.ayuda ?? null} />
-      <div role="radiogroup" aria-label={payload.enunciado} className="grid gap-2.5">
+      <div role="radiogroup" aria-label={payload.enunciado} className="aparece grid gap-2.5">
         {payload.opciones.map((o, i) => (
           <Ficha
             key={o.id}
@@ -89,7 +89,7 @@ export function Multiple({ payload, onCambio, bloqueado, correccion, color }: Pr
       {region}
       <Adjuntos contexto={payload.contexto} datos={payload.datos} color={color} plegado={!!correccion} />
       <Enunciado texto={payload.enunciado} ayuda={payload.ayuda ?? t('ayudaMultiple')} />
-      <div role="group" aria-label={payload.enunciado} className="grid gap-2.5">
+      <div role="group" aria-label={payload.enunciado} className="aparece grid gap-2.5">
         {payload.opciones.map((o) => {
           const puesta = marcadas.includes(o.id);
           const Icono = puesta ? CheckSquare : Square;
@@ -151,7 +151,7 @@ export function VF({ payload, onCambio, bloqueado, correccion, color }: PropsPas
         «{payload.afirmacion}»
       </blockquote>
 
-      <div role="radiogroup" aria-label={payload.enunciado} className="mt-4 grid grid-cols-2 gap-2.5">
+      <div role="radiogroup" aria-label={payload.enunciado} className="aparece mt-4 grid grid-cols-2 gap-2.5">
         {[true, false].map((v) => {
           const Icono = v ? ThumbsUp : ThumbsDown;
           return (
@@ -179,7 +179,7 @@ export function VF({ payload, onCambio, bloqueado, correccion, color }: PropsPas
       {conRazones && (valor !== null || correccion) ? (
         <div className="mt-5">
           <p className="mb-2.5 font-display text-h3 font-bold">{t('porQue')}</p>
-          <div role="radiogroup" aria-label={t('porQue')} className="grid gap-2">
+          <div role="radiogroup" aria-label={t('porQue')} className="aparece grid gap-2">
             {payload.razones!.map((r) => (
               <Ficha
                 key={r.id}

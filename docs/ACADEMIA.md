@@ -64,11 +64,12 @@ Una sola función decide qué está abierto para cada persona:
 empezar y terminar.
 
 - **Tronco:** la unidad *n* abre cuando la *n − 1* está completa.
-- **Rama:** una unidad abre cuando la anterior de la misma rama está completa
-  **y** la unidad del tronco que pide (`requiere_tronco`) también. Si falta
-  algo, el campo `falta` lo dice (por ejemplo, `tronco:Del saber al hacer`).
+- **Rama:** una unidad abre cuando la anterior de la misma rama está completa.
+  Desde 0155 **ninguna rama pide el tronco**: se elige un tema y se empieza
+  (`requiere_tronco` sigue en la tabla, sin uso).
 - **Sesión:** la primera de una unidad abierta está disponible y cada una abre
-  la siguiente. Rehacer siempre se puede.
+  la siguiente. Rehacer siempre se puede. El **desafío** de una unidad abierta
+  está disponible de entrada (0155): aprobarlo completa la unidad.
 - **Unidad completa:** cuando todas sus sesiones están hechas. Como el desafío
   es la última, en la práctica es «aprobar el desafío». Queda registrado en
   `ac_user_unidad`, y eso es lo que hace crecer la rama en el árbol.
@@ -92,6 +93,23 @@ empezar y terminar.
    savia se devuelve sola si la sesión no tiene nada para corregir o si la
    persona sale en los primeros 90 segundos sin haber respondido nada
    (`academia_salir`): un mal toque no cuesta una sesión.
+
+### 4b. La sesión corta (0155, diciembre de 2026)
+
+Lo de arriba describe lo que está **escrito**. Lo que se **sirve** es más corto:
+
+- Lección: todas las tarjetas de teoría y **6 ejercicios** repartidos entre
+  ellas (`academia_ejercicios_leccion`), más 1 repaso. Unos 10 pasos, 3 minutos.
+  Primero los que la persona no vio, después los que le salieron mal; entre
+  iguales, los más rápidos de responder. Los demás aparecen al rehacerla.
+- Desafío: 7 escritos (`academia_ejercicios_desafio`) + 2 de la unidad + 1
+  repaso. Práctica: 7 + 1. Repaso libre: 8.
+- La tarjeta muestra una idea en una o dos frases (`lib/academia/corto.ts`, de
+  71 palabras promedio a 26) y un dibujo animado (`EscenaAnimada`, elegido por
+  `lib/academia/escenas.ts`). El texto entero está en "Saber más". Por eso, al
+  escribir teoría, **la primera frase tiene que llevar la idea**.
+- La voz (`lib/academia/voz.ts`) es la del propio aparato: gratis y sin mandar
+  texto a nuestros servidores. Viene apagada; se prende en la lección.
 
 ## 5. Cómo se corrige y cómo se aprueba
 
