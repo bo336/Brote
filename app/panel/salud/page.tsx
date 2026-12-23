@@ -193,7 +193,7 @@ export default function SaludPage() {
   );
 }
 
-const NOMBRE_FEED: Record<string, string> = { 'brote-ambiente': 'Plaza', 'brote-chicos': 'Plaza para chicos' };
+const NOMBRE_FEED: Record<string, string> = { 'brote-ambiente': 'Plaza', 'brote-ideas': 'Ideas para hacer', 'brote-chicos': 'Plaza para chicos' };
 
 /**
  * Las noticias vienen de Mosaic (docs/NOTICIAS.md). Lo importante: si la última
