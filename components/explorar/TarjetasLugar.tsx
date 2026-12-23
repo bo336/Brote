@@ -219,13 +219,13 @@ export function TarjetaPlaza({ compacta }: { compacta: boolean }) {
           <span className="h-1.5 w-1.5 rounded-full bg-lugar-plaza animate-live-pulse" aria-hidden />
           {t('plazaEyebrow')}
         </span>
-        <p className="mt-2 font-display leading-none">
+        <div className="mt-2 font-display leading-none">
           {q.isLoading ? (
             <Skeleton className="h-9 w-12" />
           ) : (
             <CountUp value={hoy} className="text-display-l font-extrabold tnum" />
           )}
-        </p>
+        </div>
         <p className="mt-1 text-small leading-snug text-muted-foreground">{t('plazaHoy', { n: hoy })}</p>
       </div>
       <div className="mt-2 space-y-1.5">
