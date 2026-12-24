@@ -49,6 +49,11 @@
     "lib/impacto/**/*.ts",
     "lib/lugares.ts",
     "lib/noticias/**/*.ts",
+    "lib/academia/corto.ts",
+    "lib/academia/escenas.ts",
+    "lib/academia/voz.ts",
+    "lib/academia/__tests__/**/*.ts",
+    "lib/chicos/**/*.ts",
     "supabase/functions/_shared/mosaic-feeds.ts",
     "supabase/functions/_shared/mosaic-mapeo.ts"
   ],

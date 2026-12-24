@@ -219,13 +219,13 @@ export function TarjetaPlaza({ compacta }: { compacta: boolean }) {
           <span className="h-1.5 w-1.5 rounded-full bg-lugar-plaza animate-live-pulse" aria-hidden />
           {t('plazaEyebrow')}
         </span>
-        <p className="mt-2 font-display leading-none">
+        <div className="mt-2 font-display leading-none">
           {q.isLoading ? (
             <Skeleton className="h-9 w-12" />
           ) : (
             <CountUp value={hoy} className="text-display-l font-extrabold tnum" />
           )}
-        </p>
+        </div>
         <p className="mt-1 text-small leading-snug text-muted-foreground">{t('plazaHoy', { n: hoy })}</p>
       </div>
       <div className="mt-2 space-y-1.5">
@@ -372,6 +372,33 @@ export function TarjetaAcciones() {
 
 /** Lo que se hace en grupo: el próximo encuentro y cuántos proyectos hay abiertos. */
 export function TarjetaProyectos() {
+  const chico = useSession((s) => s.profile?.accountType === 'kid');
+  return chico ? <TarjetaProyectosChicos /> : <TarjetaProyectosBarrio />;
+}
+
+/** Un chico no ve encuentros con gente que no conoce: muestra lo suyo (0156). */
+function TarjetaProyectosChicos() {
+  const t = useTranslations('proyectos.invitar');
+  const te = useTranslations('explorar');
+  return (
+    <Link
+      href="/proyectos/chicos"
+      className="press group flex items-center gap-3.5 rounded-card border border-border bg-surface p-4 shadow-soft hover:-translate-y-0.5 hover:border-lugar-proyectos/40 hover:shadow-lift"
+    >
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lugar-proyectos/12 text-lugar-proyectos">
+        <Sprout className="h-6 w-6" aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="eyebrow block text-lugar-proyectos">{te('proyectos.eyebrow')}</span>
+        <span className="mt-0.5 block font-display text-h3 font-bold leading-tight">{t('chicos.titulo')}</span>
+        <span className="mt-0.5 block text-caption text-muted-foreground">{t('mostrar')}</span>
+      </span>
+      <ArrowRight className="h-5 w-5 shrink-0 text-lugar-proyectos transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+    </Link>
+  );
+}
+
+function TarjetaProyectosBarrio() {
   const t = useTranslations('explorar');
   const userId = useSession((s) => s.profile?.id);
   const q = useQuery({

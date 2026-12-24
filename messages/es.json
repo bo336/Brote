@@ -354,10 +354,10 @@
     "openOriginal": "Leer la nota original",
     "eyebrow": "Los lugares de Brote",
     "titulo": "Cada lugar tiene algo tuyo esperando",
-    "bajada": "Aprendé, cuidá tu isla, organizá con otros y elegí mejor qué comprar. Todo suma a tu semana.",
+    "bajada": "Hacé una acción, elegí mejor qué comprar, aprendé algo y organizá con otros. Todo suma a tu semana.",
     "acciones": {
       "eyebrow": "Acciones",
-      "titulo": "Más de 400 acciones para elegir",
+      "titulo": "Más de 500 acciones para elegir",
       "pasos": "{hechos} de {total} pasos hechos",
       "proximo": "Próximo paso:"
     },
@@ -792,6 +792,11 @@
       "academia": {
         "titulo": "Llevá lo que aprendiste a tu cuadra",
         "cuerpo": "Un cantero con plantas nativas, una tarde de separar residuos: juntate con otros y hacelo."
+      },
+      "mostrar": "Mostrar mi proyecto",
+      "chicos": {
+        "titulo": "¿Hiciste algo por el planeta?",
+        "cuerpo": "Una huerta, una compostera, un cartel… en tu casa o en tu escuela. Mostralo con una persona adulta."
       }
     }
   },

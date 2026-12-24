@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: `Cómo ${BRAND.name} trata tus datos personales.`,
 };
 
-const UPDATED = '7 de noviembre de 2026';
+const UPDATED = '23 de diciembre de 2026';
 
 export default function PrivacidadPage() {
   return (
@@ -116,9 +116,25 @@ export default function PrivacidadPage() {
             'No se muestra publicidad de ningún tipo.',
             'No se realiza perfilado con fines publicitarios ni se comparten datos con redes de anuncios.',
             'No pueden contratar suscripciones ni realizar pagos.',
-            'No tienen funciones sociales: no publican, no siguen a nadie y no aparecen en búsquedas.',
+            'No tienen funciones sociales: no participan de la Plaza, no siguen a nadie, no reciben mensajes ni comentarios y no aparecen en búsquedas. Lo único que pueden mostrar es un proyecto ambiental, con las garantías que siguen.',
             'Las novedades son de fuentes elegidas y sobre temas adecuados a su edad (animales, plantas, ciencia, cuidado del ambiente), y se leen dentro de la Aplicación, sin enlaces hacia otros sitios.',
             'No usan funciones de inteligencia artificial.',
+          ]}
+        />
+        <p>
+          <strong>Proyectos de chicas y chicos.</strong> Una cuenta infantil puede mostrar un proyecto ambiental que hizo
+          en su casa o en su escuela (un título, un texto corto y, si quiere, una foto). Es opcional y necesita un
+          permiso aparte del de la cuenta:
+        </p>
+        <Bullets
+          items={[
+            'La persona adulta responsable da el permiso con su nombre y su vínculo, elige una clave y con ella aprueba cada proyecto. Sin esa aprobación el proyecto no llega a nuestros servidores.',
+            'Una persona de nuestro equipo lo revisa antes de que se publique. No usamos inteligencia artificial para revisarlo.',
+            'No pedimos ni mostramos nombre, edad, escuela, barrio ni ubicación, y no publicamos fotos en las que se vea a una persona. A la foto se le quitan la ubicación y los demás datos ocultos antes de salir del teléfono.',
+            'Lo publicado lo ven solo otras cuentas infantiles, sin indicar de quién es. No admite comentarios, reacciones ni contacto.',
+            'Con una sola denuncia el proyecto se oculta hasta que lo revisemos.',
+            'Se puede borrar en cualquier momento, y la persona adulta puede retirar el permiso desde la misma pantalla: en ese caso se borran todos los proyectos y sus fotos. Si un proyecto no se publica, su foto se borra al decidirlo y el texto a los 30 días.',
+            'No usamos estos proyectos para publicidad, ni los cedemos a terceros, ni los usamos para entrenar modelos.',
           ]}
         />
         <p>
@@ -227,8 +243,8 @@ export default function PrivacidadPage() {
         <p>
           <strong>Al eliminar tu cuenta</strong> desde Ajustes se suprimen, de forma inmediata y verificada: tu
           perfil, tus publicaciones y respuestas, tus reacciones, tus guardados, tus impresiones, a quién seguís y
-          quién te sigue, tus bloqueos y silencios, y los archivos que hayas subido (fotos de publicaciones, de
-          perfil, de proyectos y de verificación).
+          quién te sigue, tus bloqueos y silencios, los permisos y proyectos de una cuenta infantil, y los archivos que
+          hayas subido (fotos de publicaciones, de perfil, de proyectos y de verificación).
         </p>
         <p>
           <strong>Qué sobrevive y por qué:</strong> las denuncias que hayas presentado y las decisiones de moderación

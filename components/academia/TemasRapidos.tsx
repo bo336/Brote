@@ -8,6 +8,7 @@ import { ProgressBar } from '@/components/ui/progress';
 import type { LeccionDelMapa, RamaDelMapa } from '@/lib/academia/modelo';
 import { useEmpezar } from '@/lib/academia/usar-empezar';
 import { getDomainColor } from '@/lib/domains';
+import { useSession } from '@/stores/session';
 
 const COLOR_TRONCO = '#1FB57A';
 
@@ -29,7 +30,10 @@ export function proximaDe(r: RamaDelMapa): LeccionDelMapa | null {
 export function TemasRapidos({ ramas, sinSavia }: { ramas: RamaDelMapa[]; sinSavia: boolean }) {
   const t = useTranslations('arbol');
   const { empezar, arrancando } = useEmpezar();
-  const lista = [...ramas].filter((r) => r.unidades.length > 0).sort((a, b) => Number(a.es_tronco) - Number(b.es_tronco));
+  // Primero lo que eligió como interés; lo básico, al final.
+  const intereses = useSession((x) => x.profile?.interests) as string[] | undefined;
+  const puesto = (r: RamaDelMapa) => (r.es_tronco ? 2 : intereses?.includes(r.slug) ? 0 : 1);
+  const lista = [...ramas].filter((r) => r.unidades.length > 0).sort((a, b) => puesto(a) - puesto(b));
 
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">

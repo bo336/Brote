@@ -220,7 +220,7 @@ function FeedInner() {
           />
         )}
 
-        {!isKid && tab !== 'mercado' && <InvitarProyecto donde="plaza" />}
+        {tab !== 'mercado' && <InvitarProyecto donde="plaza" />}
 
         {tab !== 'mercado' && (
           <InfiniteFeed

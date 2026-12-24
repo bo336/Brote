@@ -155,6 +155,7 @@ export default function TerminosPage() {
             'Lo que se dice en la Plaza: cada persona es responsable de sus publicaciones, comentarios, imágenes y enlaces. No los revisamos antes de que aparezcan, no representan nuestra opinión y no garantizamos que sean exactos.',
             'Lo que se vende en el Mercado: los productos, precios, fotos y afirmaciones los carga cada tienda, que es responsable por ellos. Brote no vende, no cobra, no entrega ni interviene en la operación. La compra, la garantía, los cambios y las devoluciones son entre vos y la tienda, que debe cumplir la Ley 24.240 de Defensa del Consumidor.',
             'Los niveles de evidencia de los productos indican qué documentación revisamos. No son una certificación ni una garantía sobre el producto.',
+            'La excepción son los proyectos que muestran las cuentas infantiles: necesitan la aprobación de la persona adulta responsable y los revisa nuestro equipo antes de publicarlos. Esa revisión busca cuidar a las chicas y los chicos; no certifica el proyecto.',
             'Los proyectos y encuentros: los organiza y los lleva adelante quien los crea, no Brote. No verificamos la identidad ni los antecedentes de quienes organizan o participan.',
           ]}
         />

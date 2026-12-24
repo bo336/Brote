@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { Payload } from '@/lib/academia/modelo';
-import { corto, frases, ideas } from '@/lib/academia/corto';
+import type { Payload } from './modelo';
+import { corto, frases, ideas } from './corto';
 
 /**
  * La voz de la Academia: la del propio teléfono (Web Speech API).

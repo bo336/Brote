@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Search, SlidersHorizontal, X, ChevronRight } from 'lucide-react';
 import { SectionTabs } from '@/components/plaza/SectionTabs';
+import { ProyectosChicos } from '@/components/chicos/ProyectosChicos';
 import { ProjectsSection } from '@/components/plaza/ProjectsSection';
 import { SectionHeader } from '@/components/ui/section';
 import { Card } from '@/components/ui/card';
@@ -51,6 +52,7 @@ function AccionesInner() {
   const tp = useTranslations('proyectos');
   const tc = useTranslations('common');
   const profile = useSession((s) => s.profile);
+  const esChico = profile?.accountType === 'kid';
   const params = useSearchParams();
 
   const [section, setSection] = useState<'catalogo' | 'proyectos'>('catalogo');
@@ -175,7 +177,7 @@ function AccionesInner() {
     return (
       <div className="space-y-4">
         {tabs}
-        <ProjectsSection />
+        {esChico ? <ProyectosChicos /> : <ProjectsSection />}
       </div>
     );
   }
