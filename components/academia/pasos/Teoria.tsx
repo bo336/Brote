@@ -1,63 +1,66 @@
 'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Calculator, Lightbulb } from 'lucide-react';
+import { Calculator, ChevronDown } from 'lucide-react';
+import { EscenaAnimada } from '@/components/academia/EscenaAnimada';
+import { ideas } from '@/lib/academia/corto';
+import { elegirEscena } from '@/lib/academia/escenas';
 import type { PayloadEjemplo, PayloadTeoria } from '@/lib/academia/modelo';
+import { cn } from '@/lib/utils/cn';
 import { Grafico } from './piezas';
 
 /**
- * Las tarjetas que enseñan. Son la diferencia entre una lección y un
- * cuestionario: cada idea se presenta antes de pedirle a alguien que la use.
- *
- * Tipografía de lectura (Inter, renglón generoso, ancho de columna cómodo) y
- * un solo elemento que destaca por tarjeta: el dato clave, la lista o el
- * ejemplo. Nunca un muro de texto sin jerarquía.
+ * Las tarjetas que enseñan: un dibujo que se mueve, un título y una idea en una
+ * o dos frases (`ideas`). El texto completo, la lista y la nota están detrás de
+ * "Saber más": para contestar alcanza con lo que se ve. Los gráficos sí se
+ * muestran siempre, porque hay preguntas que se contestan mirándolos.
  */
-export function Teoria({ payload, color }: { payload: PayloadTeoria; color: string }) {
+export function Teoria({ payload, color, rama }: { payload: PayloadTeoria; color: string; rama: string }) {
   const t = useTranslations('arbol');
-  const quieto = useReducedMotion();
+  const [abierto, setAbierto] = useState(false);
+  const claves = ideas(payload.cuerpo);
+  const hayDetalle = payload.cuerpo.join(' ') !== claves.join(' ') || !!payload.lista?.length || !!payload.nota;
   return (
-    <article>
-      <p className="eyebrow flex items-center gap-1.5" style={{ color }}>
-        <Lightbulb className="h-3.5 w-3.5" aria-hidden />
-        {t('idea')}
-      </p>
-      <h2 className="mt-1.5 text-balance font-display text-h1 font-extrabold leading-tight">{payload.titulo}</h2>
+    <article className="aparece">
+      <EscenaAnimada escena={elegirEscena(rama, payload.titulo, claves.join(' '))} color={color} className="h-44 sm:h-56" />
+      <h2 className="mt-5 text-balance font-display text-h1 font-extrabold leading-tight">{payload.titulo}</h2>
 
       {payload.destacado ? (
-        <motion.div
-          className="mt-4 flex items-baseline gap-3 rounded-card p-4"
-          style={{ backgroundColor: `${color}14`, border: `1px solid ${color}40` }}
-          initial={quieto ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <span className="tnum shrink-0 font-display text-display-l font-extrabold leading-none" style={{ color }}>
-            {payload.destacado.valor}
-          </span>
+        <div className="mt-4 flex items-center gap-3 rounded-card p-4" style={{ backgroundColor: `${color}1f` }}>
+          <span className="tnum shrink-0 font-display text-display-l font-extrabold leading-none">{payload.destacado.valor}</span>
           <span className="text-small leading-snug">{payload.destacado.texto}</span>
-        </motion.div>
+        </div>
       ) : null}
 
-      <div className="mt-4 space-y-3.5">
-        {payload.cuerpo.map((p, i) => (
-          <p key={i} className="max-w-prose text-body leading-relaxed">
-            {p}
-          </p>
-        ))}
-      </div>
-
-      {payload.lista?.length ? (
-        <ul className="mt-4 space-y-2 border-t border-hairline pt-4">
-          {payload.lista.map((x, i) => (
-            <li key={i} className="flex items-start gap-2.5 text-small leading-relaxed">
-              <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden />
-              {x}
-            </li>
+      {!abierto ? (
+        <div className="mt-3 space-y-3">
+          {claves.map((p, i) => (
+            <p key={i} className="max-w-prose text-[1.125rem] leading-relaxed">
+              {p}
+            </p>
           ))}
-        </ul>
-      ) : null}
+        </div>
+      ) : (
+        <div className="mt-3 space-y-3.5">
+          {payload.cuerpo.map((p, i) => (
+            <p key={i} className="max-w-prose text-body leading-relaxed">
+              {p}
+            </p>
+          ))}
+          {payload.lista?.length ? (
+            <ul className="space-y-2">
+              {payload.lista.map((x, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-small leading-relaxed">
+                  <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {payload.nota ? <p className="text-small italic leading-relaxed text-muted-foreground">{payload.nota}</p> : null}
+        </div>
+      )}
 
       {payload.datos ? (
         <div className="mt-4">
@@ -65,10 +68,16 @@ export function Teoria({ payload, color }: { payload: PayloadTeoria; color: stri
         </div>
       ) : null}
 
-      {payload.nota ? (
-        <p className="mt-4 border-l-2 pl-3 text-small italic leading-relaxed text-muted-foreground" style={{ borderColor: color }}>
-          {payload.nota}
-        </p>
+      {hayDetalle ? (
+        <button
+          type="button"
+          onClick={() => setAbierto((x) => !x)}
+          aria-expanded={abierto}
+          className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-small font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {abierto ? t('leerMenos') : t('saberMas')}
+          <ChevronDown className={cn('h-4 w-4 transition-transform', abierto && 'rotate-180')} aria-hidden />
+        </button>
       ) : null}
     </article>
   );

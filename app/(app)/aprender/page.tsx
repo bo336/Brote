@@ -6,17 +6,16 @@ import { useTranslations } from 'next-intl';
 import { Droplets, RotateCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
-import { Reveal } from '@/components/ui/reveal';
-import { SectionHeader } from '@/components/ui/section';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Arbol } from '@/components/academia/Arbol';
 import { EnPausa } from '@/components/academia/EnPausa';
 import { HojaUnidad } from '@/components/academia/HojaUnidad';
-import { ListaRamas } from '@/components/academia/ListaRamas';
+import { LeccionHoy } from '@/components/academia/LeccionHoy';
 import { SaviaMedidor } from '@/components/academia/SaviaMedidor';
 import { SaviaVacia } from '@/components/academia/SaviaVacia';
-import { TarjetaSeguir } from '@/components/academia/TarjetaSeguir';
+import { TemasRapidos } from '@/components/academia/TemasRapidos';
 import { TiraArbol } from '@/components/academia/TiraArbol';
+import { InvitarProyecto } from '@/components/proyectos/InvitarProyecto';
 import { fetchMapa } from '@/lib/api/academia';
 import { esFallo, type Mapa } from '@/lib/academia/modelo';
 import type { NodoUbicado } from '@/lib/academia/geometria';
@@ -25,10 +24,11 @@ import { useEmpezar } from '@/lib/academia/usar-empezar';
 const CLAVE_COMPLETAS = 'brote.academia.completas';
 
 /**
- * El Árbol: la pantalla identitaria de la Academia.
+ * La Academia: la lección de hoy, los temas para arrancar de un toque y, abajo,
+ * el Árbol que crece con lo que se aprende.
  *
  * UNA sola llamada a `academia_mapa()`. Todo lo que se ve —el árbol, la tira de
- * cifras, la próxima sesión, el repaso, la savia y la lista de ramas— sale de
+ * cifras, la lección de hoy, el repaso, la savia y los temas— sale de
  * ese único objeto.
  */
 export default function ArbolPage() {
@@ -66,64 +66,59 @@ export default function ArbolPage() {
   const hayContenido = mapa.ramas.some((r) => r.unidades.length > 0);
   const sinSavia = !mapa.pro && (mapa.savia?.restante ?? 1) <= 0;
   const ramaSig = mapa.siguiente ? mapa.ramas.find((r) => r.slug === mapa.siguiente!.unidad.rama_slug) : undefined;
-  const unidadSig = ramaSig?.unidades.find((u) => u.id === mapa.siguiente!.unidad.id);
 
   return (
     <div data-shell="wide" className="space-y-5 pb-6">
-      <header className="flex flex-wrap items-start justify-between gap-3">
+      <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="eyebrow text-primary">{t('eyebrow')}</p>
-          {/* El único momento de gradiente de marca de la pantalla. */}
-          <h1 className="mt-1 text-balance font-display text-display-l font-extrabold leading-tight">
-            <span className="bg-brand-gradient bg-clip-text text-transparent">{t('titulo')}</span>
-          </h1>
-          <p className="mt-1.5 max-w-lg text-small leading-relaxed text-muted-foreground">{t('subtitulo')}</p>
+          <h1 className="font-display text-display-l font-extrabold leading-tight">{t('homeTitulo')}</h1>
+          <p className="mt-1 text-small text-muted-foreground">{t('subtitulo')}</p>
         </div>
         <SaviaMedidor savia={mapa.savia} pro={mapa.pro} className="mt-1 shrink-0" />
       </header>
-
-      <TiraArbol mapa={mapa} />
 
       {!hayContenido ? (
         <EmptyState pipMood="sleepy" title={t('vacioTitulo')} message={t('vacioCuerpo')} />
       ) : (
         <>
-          <Reveal>
+          {sinSavia ? (
+            <SaviaVacia savia={mapa.savia} />
+          ) : mapa.siguiente ? (
+            <LeccionHoy
+              siguiente={mapa.siguiente}
+              ramaNombre={ramaSig?.es_tronco ? t('loBasico') : (ramaSig?.nombre_es ?? '')}
+              sinSavia={sinSavia}
+            />
+          ) : null}
+
+          {mapa.repaso > 0 && !sinSavia ? <TarjetaRepaso n={mapa.repaso} /> : null}
+
+          <section aria-labelledby="temas">
+            <h2 id="temas" className="font-display text-h2 font-bold">
+              {t('temasTitulo')}
+            </h2>
+            <p className="mb-3 mt-0.5 text-small text-muted-foreground">{t('temasSub')}</p>
+            <TemasRapidos ramas={mapa.ramas} sinSavia={sinSavia} />
+          </section>
+
+          <InvitarProyecto donde="academia" />
+
+          {/* El árbol sigue siendo la identidad: es lo que crece con cada unidad. */}
+          <section aria-labelledby="tu-arbol" className="space-y-3">
+            <div>
+              <h2 id="tu-arbol" className="font-display text-h2 font-bold">
+                {t('titulo')}
+              </h2>
+              <p className="mt-0.5 text-small text-muted-foreground">{t('arbolSub')}</p>
+            </div>
+            <TiraArbol mapa={mapa} />
             <Arbol
               ramas={mapa.ramas}
               siguiente={mapa.siguiente}
               recienCompletas={recien}
               onElegir={setElegido}
-              className="h-[68vh] min-h-[440px] lg:h-[74vh]"
+              className="h-[56vh] min-h-[400px] lg:h-[70vh]"
             />
-          </Reveal>
-
-          {mapa.siguiente ? (
-            <Reveal index={1}>
-              <TarjetaSeguir
-                siguiente={mapa.siguiente}
-                unidad={unidadSig}
-                ramaNombre={ramaSig?.nombre_es ?? ''}
-                sinSavia={sinSavia}
-              />
-            </Reveal>
-          ) : null}
-
-          {sinSavia ? (
-            <Reveal index={2}>
-              <SaviaVacia savia={mapa.savia} />
-            </Reveal>
-          ) : null}
-
-          {mapa.repaso > 0 && !sinSavia ? (
-            <Reveal index={2}>
-              <TarjetaRepaso n={mapa.repaso} />
-            </Reveal>
-          ) : null}
-
-          <section>
-            <SectionHeader eyebrow={t('ramasEyebrow')} title={t('ramasTitulo')} subtitle={t('ramasSub')} />
-            <ListaRamas ramas={mapa.ramas} />
           </section>
         </>
       )}
@@ -184,10 +179,13 @@ function useRecienCompletas(mapa: Mapa | null): Set<string> {
 function Esqueleto() {
   return (
     <div data-shell="wide" className="space-y-5 pb-6">
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="-mx-4 h-11 rounded-none lg:mx-0 lg:rounded-card" />
-      <Skeleton className="h-[68vh] min-h-[440px] w-full" />
-      <Skeleton className="h-40 w-full" />
+      <Skeleton className="h-14 w-full" />
+      <Skeleton className="h-80 w-full" />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-36 w-full" />
+        ))}
+      </div>
     </div>
   );
 }

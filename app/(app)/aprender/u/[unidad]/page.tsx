@@ -4,21 +4,20 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
-import { ArrowLeft, Check, CheckCircle2, Clock, Lock, Play, RotateCcw, RotateCw, Shuffle, Sprout, Trophy } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ChevronDown, Clock, Lock, RotateCcw, RotateCw, Shuffle, Sprout, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ProgressRing } from '@/components/ui/progress';
-import { Reveal } from '@/components/ui/reveal';
-import { SectionHeader } from '@/components/ui/section';
 import { Skeleton } from '@/components/ui/skeleton';
+import { CaminoUnidad } from '@/components/academia/CaminoUnidad';
 import { SaviaMedidor } from '@/components/academia/SaviaMedidor';
 import { SaviaVacia } from '@/components/academia/SaviaVacia';
 import { fetchUnidad } from '@/lib/api/academia';
-import { esFallo, leerFalta, type LeccionDeUnidad } from '@/lib/academia/modelo';
+import { esFallo, leerFalta } from '@/lib/academia/modelo';
+import { corto } from '@/lib/academia/corto';
 import { useEmpezar } from '@/lib/academia/usar-empezar';
 import { EnElMercado } from '@/components/mercado/EnElMercado';
 import { getDomainColor } from '@/lib/domains';
-import { cn } from '@/lib/utils/cn';
 
 const COLOR_TRONCO = '#1FB57A';
 
@@ -84,8 +83,9 @@ export default function UnidadPage() {
   const hecha = u.estado === 'completa' || u.estado === 'repasar';
   const proxima = lecciones.find((l) => l.estado === 'disponible');
   const practica = lecciones.find((l) => l.tipo === 'practica');
-  const ejercicios = lecciones.reduce((a, l) => a + l.pasos, 0);
-  const minutos = lecciones.reduce((a, l) => a + l.minutos, 0);
+  const desafio = lecciones.find((l) => l.tipo === 'desafio');
+  // "Ya lo sé" sólo tiene sentido si todavía faltan lecciones antes del desafío.
+  const saltar = desafio?.estado === 'disponible' && proxima && proxima.id !== desafio.id ? desafio : null;
 
   return (
     <div className="space-y-6 pb-8">
@@ -104,16 +104,10 @@ export default function UnidadPage() {
             {!rama.es_tronco ? ` · ${t(`nivel_${u.nivel}`)}` : ''}
           </p>
           <h1 className="mt-1 text-balance font-display text-h1 font-extrabold sm:text-display-l leading-tight">{u.titulo_es}</h1>
-          <p className="mt-1.5 text-small leading-relaxed text-muted-foreground">{u.bajada_es}</p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-muted-foreground">
-            <span>{t('nSesiones', { n: lecciones.length })}</span>
-            <span aria-hidden>·</span>
-            <span>{t('nEjercicios', { n: ejercicios })}</span>
-            <span aria-hidden>·</span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" aria-hidden />
-              {t('minutosAprox', { n: minutos })}
-            </span>
+          <p className="mt-1.5 text-small leading-relaxed text-muted-foreground">{corto(u.bajada_es)}</p>
+          <p className="mt-2 inline-flex items-center gap-1 text-caption text-muted-foreground">
+            <Clock className="h-3.5 w-3.5" aria-hidden />
+            {t('leccionesDe', { n: lecciones.length })}
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2">
@@ -168,53 +162,41 @@ export default function UnidadPage() {
 
       {sinSavia && !hecha ? <SaviaVacia savia={estado.savia} /> : null}
 
+      <section aria-label={t('caminoTitulo')}>
+        <CaminoUnidad
+          lecciones={lecciones}
+          color={color}
+          sinSavia={sinSavia}
+          arrancando={arrancando}
+          onEmpezar={(id) => void empezar(id)}
+        />
+        {saltar ? (
+          <div className="mt-6 text-center">
+            <Button variant="secondary" disabled={sinSavia} loading={arrancando === saltar.id} onClick={() => void empezar(saltar.id)}>
+              <Trophy className="h-4 w-4" aria-hidden />
+              {t('yaLoSe')}
+            </Button>
+            <p className="mx-auto mt-2 max-w-xs text-caption leading-relaxed text-muted-foreground">{t('yaLoSeAyuda')}</p>
+          </div>
+        ) : null}
+      </section>
+
       {u.objetivos_es.length ? (
-        <section>
-          <SectionHeader eyebrow={t('objetivosEyebrow')} title={t('objetivosTitulo')} />
-          <ul className="space-y-2">
+        <details className="group rounded-card border border-border bg-surface px-4">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 text-small font-semibold [&::-webkit-details-marker]:hidden">
+            {t('objetivosTitulo')}
+            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          <ul className="space-y-2 pb-4">
             {u.objetivos_es.map((o, i) => (
-              <li key={i}>
-                <Reveal index={i}>
-                  <span className="flex items-start gap-2.5 text-small leading-relaxed">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color }} aria-hidden />
-                    {o}
-                  </span>
-                </Reveal>
+              <li key={i} className="flex items-start gap-2.5 text-small leading-relaxed">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color }} aria-hidden />
+                {o}
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       ) : null}
-
-      <section>
-        <SectionHeader eyebrow={t('caminoEyebrow')} title={t('caminoTitulo')} subtitle={t('caminoSub')} />
-        <ol className="relative">
-          {/* La ramita que une las sesiones */}
-          <span className="absolute bottom-6 left-[1.35rem] top-6 w-1 rounded-pill bg-hairline" aria-hidden />
-          <span
-            className="absolute left-[1.35rem] top-6 w-1 rounded-pill transition-[height] duration-700"
-            style={{
-              backgroundColor: color,
-              height: `calc((100% - 3rem) * ${lecciones.length > 1 ? Math.max(0, lecciones.filter((l) => l.estado === 'completa').length - 1) / (lecciones.length - 1) : 0})`,
-            }}
-            aria-hidden
-          />
-          {lecciones.map((l, i) => (
-            <li key={l.id} className="relative">
-              <Reveal index={i}>
-                <FilaSesion
-                  l={l}
-                  color={color}
-                  actual={l.id === proxima?.id}
-                  sinSavia={sinSavia}
-                  cargando={arrancando === l.id}
-                  onEmpezar={() => void empezar(l.id)}
-                />
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </section>
 
       {repasa.length ? (
         <section className="rounded-card border border-hairline bg-surface-2 p-4">
@@ -259,73 +241,6 @@ export default function UnidadPage() {
       ) : null}
 
       {!rama.es_tronco && <EnElMercado dominio={rama.slug} />}
-    </div>
-  );
-}
-
-function FilaSesion({
-  l,
-  color,
-  actual,
-  sinSavia,
-  cargando,
-  onEmpezar,
-}: {
-  l: LeccionDeUnidad;
-  color: string;
-  actual: boolean;
-  sinSavia: boolean;
-  cargando: boolean;
-  onEmpezar: () => void;
-}) {
-  const t = useTranslations('arbol');
-  const hecha = l.estado === 'completa';
-  const cerrada = l.estado === 'bloqueada';
-  const Icono = hecha ? Check : cerrada ? Lock : l.tipo === 'desafio' ? Trophy : l.tipo === 'practica' ? Shuffle : Play;
-
-  return (
-    <div className={cn('flex gap-3.5 py-3', actual && 'rounded-card bg-surface shadow-soft ring-1 ring-hairline -mx-2 px-2')}>
-      <span
-        className={cn(
-          'relative z-[1] flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[3px] bg-background',
-          hecha && 'text-white',
-          cerrada && 'border-hairline text-muted-foreground',
-        )}
-        style={hecha ? { backgroundColor: color, borderColor: color } : !cerrada ? { borderColor: color, color } : undefined}
-        aria-hidden
-      >
-        <Icono className="h-5 w-5" fill={!hecha && !cerrada && l.tipo === 'leccion' ? 'currentColor' : 'none'} />
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="eyebrow" style={!cerrada ? { color } : undefined}>
-          {t('sesionN', { n: l.orden })} · {t(`tipoSesion_${l.tipo}`)}
-        </p>
-        <p className={cn('mt-0.5 font-display text-h3 font-bold leading-snug', cerrada && 'text-muted-foreground')}>{l.titulo_es}</p>
-        <p className="mt-0.5 text-small leading-relaxed text-muted-foreground">{l.bajada_es}</p>
-        <p className="mt-1 flex flex-wrap items-center gap-x-2.5 text-caption text-muted-foreground">
-          {l.pasos > 0 ? <span>{t('nEjercicios', { n: l.pasos })}</span> : <span>{t('ejerciciosAdaptativos')}</span>}
-          <span aria-hidden>·</span>
-          <span>{t('minutos', { n: l.minutos })}</span>
-          {l.mejor_score > 0 ? (
-            <>
-              <span aria-hidden>·</span>
-              <span className="tnum font-semibold text-foreground">{t('mejor', { n: l.mejor_score })}</span>
-            </>
-          ) : null}
-        </p>
-        {!cerrada ? (
-          <Button
-            size="sm"
-            className="mt-2.5"
-            variant={actual ? 'primary' : 'secondary'}
-            disabled={sinSavia && !hecha}
-            loading={cargando}
-            onClick={onEmpezar}
-          >
-            {hecha ? t('rehacer') : t('empezar')}
-          </Button>
-        ) : null}
-      </div>
     </div>
   );
 }

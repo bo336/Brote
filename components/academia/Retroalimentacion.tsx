@@ -1,10 +1,12 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, Minus, RotateCcw, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Pip } from '@/components/pip/Pip';
+import { corto, hayMas } from '@/lib/academia/corto';
 import type { Correccion } from '@/lib/academia/modelo';
 import { cn } from '@/lib/utils/cn';
 
@@ -37,6 +39,9 @@ export function Retroalimentacion({
 }) {
   const t = useTranslations('arbol');
   const quieto = useReducedMotion();
+  const [todo, setTodo] = useState(false);
+  useEffect(() => setTodo(false), [correccion]);
+  const explicacion = correccion?.explicacion ?? '';
 
   const tono = !correccion
     ? null
@@ -64,12 +69,15 @@ export function Retroalimentacion({
                 {mostrarPip ? (
                   <Pip size={48} mood="worried" className="shrink-0" />
                 ) : (
-                  <span
+                  <motion.span
+                    initial={quieto ? false : { scale: 0.3, rotate: -20 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 14, delay: 0.1 }}
                     className={cn('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2', tono.borde, tono.color)}
                     aria-hidden
                   >
                     <tono.Icono className="h-4 w-4" />
-                  </span>
+                  </motion.span>
                 )}
                 <div className="max-h-[38vh] min-w-0 flex-1 overflow-y-auto">
                   <p className={cn('font-display text-h2 font-bold leading-tight', tono.color)}>{tono.texto}</p>
@@ -77,8 +85,15 @@ export function Retroalimentacion({
                   {correccion.nota ? (
                     <p className="mt-1.5 border-l-2 border-brote-coral/50 pl-2.5 text-small leading-relaxed">{correccion.nota}</p>
                   ) : null}
-                  {correccion.explicacion ? (
-                    <p className="mt-1.5 text-small leading-relaxed text-foreground/90">{correccion.explicacion}</p>
+                  {explicacion ? (
+                    <p className="mt-1.5 text-small leading-relaxed text-foreground/90">
+                      {todo ? explicacion : corto(explicacion)}{' '}
+                      {!todo && hayMas(explicacion) ? (
+                        <button type="button" onClick={() => setTodo(true)} className="py-1 font-semibold underline underline-offset-2">
+                          {t('saberMas')}
+                        </button>
+                      ) : null}
+                    </p>
                   ) : null}
                   {correccion.reencolada ? (
                     <p className="mt-2 inline-flex items-center gap-1.5 text-caption font-semibold text-muted-foreground">

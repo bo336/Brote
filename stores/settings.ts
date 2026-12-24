@@ -35,6 +35,9 @@ interface SettingsState extends MundoSettings {
   setDetailMode: (m: DetailMode) => void;
   /** Tu mundo es opcional: apagado, no aparece en ningún menú ni tarjeta. */
   verMundo: boolean;
+  /** La Academia lee en voz alta cada paso, con la voz del teléfono. */
+  vozAcademia: boolean;
+  setVozAcademia: (v: boolean) => void;
   setVerMundo: (v: boolean) => void;
   setMundo: (patch: Partial<MundoSettings>) => void;
 }
@@ -54,6 +57,8 @@ export const useSettings = create<SettingsState>()(
       vibrate: true,
       setDetailMode: (detailMode) => set({ detailMode }),
       verMundo: true,
+      vozAcademia: false,
+      setVozAcademia: (vozAcademia) => set({ vozAcademia }),
       setVerMundo: (verMundo) => set({ verMundo }),
       setMundo: (patch) => set(patch),
     }),
