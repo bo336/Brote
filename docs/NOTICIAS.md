@@ -8,7 +8,7 @@ RSS fijos y Gemini reescribía cada nota.
 
 ```
 Mosaic (busca en cientos de medios, cada ~3 h)
-   │  dos feeds: brote-ambiente y brote-chicos
+   │  tres feeds: brote-ambiente, brote-ideas y brote-chicos
    ▼
 refresh-news (función de Supabase, cada hora a los :10)
    │  pide sólo lo que cambió (ETag); una vez por día relee todo
@@ -70,6 +70,20 @@ por día (40 y 15), palabras que tienen que aparecer (`focus`) y palabras prohib
 
 Al publicar la función, la siguiente corrida le manda los cambios a Mosaic. Si cambia
 el **pedido** (`request`), Mosaic no deja editarlo: el feed se borra y se crea de nuevo.
+
+## Revisión del 2026-12-23
+
+Medido en la base viva, comparando con el sistema viejo:
+
+- **Anda bien.** 23 corridas en 24 h, todas 200; 40 notas nuevas por día; 596 activas
+  de 35 medios, todas con tema y todas publicadas en la Plaza; 82 % con foto (las demás
+  muestran la ilustración del tema); 60 visibles para chicos.
+- **Lo que faltaba y se corrigió.** (1) Se colaban partes del tiempo ("Clima: temperatura y
+  probabilidad de lluvia para Cali"): ahora se descartan por la forma del título además de
+  por palabras. (2) Casi no había guías prácticas, consumo responsable ni comunidad, que el
+  sistema viejo premiaba: nuevo feed `brote-ideas` (12 por día).
+- **Lo único que el viejo hacía y éste no:** traducir medios en inglés con IA. Fue a propósito:
+  sólo salía bien en el 7 % de las notas.
 
 ## Lo que no hace (a propósito)
 

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: `Términos y Condiciones de uso de ${BRAND.name}.`,
 };
 
-const UPDATED = '7 de noviembre de 2026';
+const UPDATED = '23 de diciembre de 2026';
 
 export default function TerminosPage() {
   return (
@@ -28,6 +28,10 @@ export default function TerminosPage() {
         <p>
           Sos responsable de tu seguridad al hacer cualquier actividad. Podés borrar tu cuenta cuando quieras y tus
           datos se eliminan. Si tenés menos de 13 años necesitás autorización de una persona adulta responsable.
+        </p>
+        <p>
+          Somos la plataforma: de lo que se publica en la Plaza responde quien lo publica, y de lo que se vende en el
+          Mercado responde la tienda.
         </p>
       </PlainSummary>
 
@@ -141,7 +145,33 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="7" title="Seguridad en la realización de actividades">
+      <Section n="7" title="El papel de Brote: somos la plataforma">
+        <p>
+          {BRAND.name} pone a disposición el espacio donde las personas publican, organizan proyectos y muestran sus
+          productos. No es autor de lo que publican las personas usuarias ni parte de lo que acuerdan entre ellas.
+        </p>
+        <Bullets
+          items={[
+            'Lo que se dice en la Plaza: cada persona es responsable de sus publicaciones, comentarios, imágenes y enlaces. No los revisamos antes de que aparezcan, no representan nuestra opinión y no garantizamos que sean exactos.',
+            'Lo que se vende en el Mercado: los productos, precios, fotos y afirmaciones los carga cada tienda, que es responsable por ellos. Brote no vende, no cobra, no entrega ni interviene en la operación. La compra, la garantía, los cambios y las devoluciones son entre vos y la tienda, que debe cumplir la Ley 24.240 de Defensa del Consumidor.',
+            'Los niveles de evidencia de los productos indican qué documentación revisamos. No son una certificación ni una garantía sobre el producto.',
+            'Los proyectos y encuentros: los organiza y los lleva adelante quien los crea, no Brote. No verificamos la identidad ni los antecedentes de quienes organizan o participan.',
+          ]}
+        />
+        <p>
+          <strong>Qué sí hacemos.</strong> Podés denunciar cualquier publicación, producto o proyecto desde la propia
+          Aplicación o en <a href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a>. Cuando nos enteramos de un
+          contenido ilícito o que incumple estos Términos, lo revisamos y, si corresponde, lo retiramos.
+        </p>
+        <p>
+          <strong>Hasta dónde llega.</strong> En la medida que permite la ley, {BRAND.name} no responde por los daños
+          que surjan de lo que publican, venden u organizan las personas usuarias o las tiendas. Esto no limita los
+          derechos irrenunciables de las personas consumidoras ni la responsabilidad que la ley nos asigne por nuestros
+          propios actos.
+        </p>
+      </Section>
+
+      <Section n="8" title="Seguridad en la realización de actividades">
         <p>
           Las acciones propuestas por {BRAND.name} son sugerencias de carácter general. La decisión de realizarlas es
           exclusivamente tuya y bajo tu propia responsabilidad.
@@ -158,7 +188,7 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="8" title="Contenido de terceros y novedades">
+      <Section n="9" title="Contenido de terceros y novedades">
         <p>
           La Aplicación muestra titulares, resúmenes y enlaces a contenidos periodísticos y de divulgación producidos
           por terceros. Dichos contenidos pertenecen a sus respectivos titulares; {BRAND.name} no los produce, no
@@ -171,7 +201,7 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="9" title="Suscripciones y pagos">
+      <Section n="10" title="Suscripciones y pagos">
         <p>
           El Servicio ofrece una modalidad gratuita y una suscripción paga opcional («{BRAND.name}+»), que habilita
           funcionalidades adicionales y elimina la publicidad.
@@ -189,7 +219,7 @@ export default function TerminosPage() {
         />
       </Section>
 
-      <Section n="10" title="Publicidad">
+      <Section n="11" title="Publicidad">
         <p>
           La modalidad gratuita puede incluir espacios publicitarios provistos por redes de terceros (Google AdSense)
           o contratados directamente por anunciantes, marcados como «Patrocinado». La publicidad se identifica como
@@ -200,7 +230,7 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="11" title="Propiedad intelectual">
+      <Section n="12" title="Propiedad intelectual">
         <p>
           El software, la marca, el diseño, los textos, las ilustraciones y el personaje {BRAND.mascot} son titularidad
           de {BRAND.name} o de sus licenciantes, y se encuentran protegidos por la normativa de propiedad intelectual
@@ -213,7 +243,7 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="12" title="Disponibilidad y limitación de responsabilidad">
+      <Section n="13" title="Disponibilidad y limitación de responsabilidad">
         <p>
           El Servicio se presta sin garantía de disponibilidad ininterrumpida ni de ausencia de errores. Pueden
           producirse interrupciones por mantenimiento, fallas técnicas o causas ajenas a nuestro control.
@@ -226,7 +256,7 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="13" title="Baja de la cuenta">
+      <Section n="14" title="Baja de la cuenta">
         <p>
           Podés eliminar tu cuenta en cualquier momento desde los ajustes de la Aplicación. La eliminación suprime tu
           perfil, tus publicaciones y respuestas, tus reacciones, tus guardados, a quién seguís y quién te sigue, tus
@@ -237,7 +267,7 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="14" title="Modificaciones de los Términos">
+      <Section n="15" title="Modificaciones de los Términos">
         <p>
           Podemos actualizar estos Términos para reflejar cambios en el Servicio o en la normativa aplicable. Los
           cambios sustanciales se notificarán dentro de la Aplicación con antelación razonable. El uso continuado del
@@ -245,7 +275,7 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="15" title="Ley aplicable y jurisdicción">
+      <Section n="16" title="Ley aplicable y jurisdicción">
         <p>
           Estos Términos se rigen por las leyes de la República Argentina. Para toda controversia serán competentes los
           tribunales ordinarios de la Ciudad Autónoma de Buenos Aires, sin perjuicio del fuero que corresponda de modo
@@ -253,7 +283,7 @@ export default function TerminosPage() {
         </p>
       </Section>
 
-      <Section n="16" title="Contacto">
+      <Section n="17" title="Contacto">
         <p>
           Ante cualquier consulta sobre estos Términos podés escribirnos a{' '}
           <a href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a>. El área responsable, el horario y la vía de reclamo ante

@@ -14,6 +14,9 @@ import { InfiniteFeed } from '@/components/feed/InfiniteFeed';
 import { ThreadSheet } from '@/components/feed/ThreadSheet';
 import { RightRail } from '@/components/plaza/RightRail';
 import { MercadoTab } from '@/components/plaza/MercadoTab';
+import { QueEsLaPlaza } from '@/components/plaza/QueEsLaPlaza';
+import { InvitarProyecto } from '@/components/proyectos/InvitarProyecto';
+import { AvisoPlataforma } from '@/components/legal/AvisoPlataforma';
 import { fetchPulse, type FeedItem, type FeedTab } from '@/lib/api/feed';
 import { fetchMyFollowingIds } from '@/lib/api/social';
 import { useSession } from '@/stores/session';
@@ -175,7 +178,14 @@ function FeedInner() {
           </div>
         )}
 
-        {tab === 'mercado' && <MercadoTab />}
+        {tab === 'mercado' && (
+          <>
+            <AvisoPlataforma donde="mercado" />
+            <MercadoTab />
+          </>
+        )}
+
+        {!isKid && tab !== 'mercado' && <QueEsLaPlaza />}
 
         {tab !== 'mercado' && topicOptions.length > 1 && (
           <ChipRail
@@ -209,6 +219,8 @@ function FeedInner() {
             }}
           />
         )}
+
+        {!isKid && tab !== 'mercado' && <InvitarProyecto donde="plaza" />}
 
         {tab !== 'mercado' && (
           <InfiniteFeed

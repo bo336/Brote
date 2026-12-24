@@ -79,6 +79,11 @@
   hay un plan pago vivo, primero se cancela (botón ahí mismo). Se borra todo lo del negocio (las
   tablas ya caen en cascada); los certificados emitidos dejan de verificarse.
 
+- **D8 · El orden de los lugares (2026-12-23, pedido del dueño).** En Hoy, Explorar y la barra
+  lateral: Acciones primero, el Mercado segundo, después Plaza, Academia, Proyectos e Impacto, y
+  **Tu mundo al final**. Tu mundo es opcional: "Mostrar Tu mundo" en Ajustes lo saca de Hoy,
+  Explorar, la barra, el perfil y las sugerencias (`useMundoVisible`, por dispositivo).
+
 ## 3. Colores de los lugares (D1)
 
 | Lugar | Claro (texto y relleno) | Oscuro | Por qué |

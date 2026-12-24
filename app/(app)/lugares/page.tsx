@@ -13,9 +13,8 @@ import {
   TarjetaPlaza,
   TarjetaProyectos,
 } from '@/components/explorar/TarjetasLugar';
-import { useMercadoDestacado, useMundoAbierto } from '@/components/inicio/datos';
+import { useMercadoDestacado, useMundoVisible } from '@/components/inicio/datos';
 import { useSession } from '@/stores/session';
-import { cn } from '@/lib/utils/cn';
 
 /**
  * Explorar — el mapa del pueblo (docs/REESTRUCTURA.md D3).
@@ -30,9 +29,8 @@ import { cn } from '@/lib/utils/cn';
 export default function ExplorarPage() {
   const t = useTranslations('explorar');
   const tipo = useSession((s) => s.profile?.accountType);
-  const mundo = useMundoAbierto();
+  const conMundo = useMundoVisible();
   const mercado = useMercadoDestacado(tipo !== 'kid');
-  const conMundo = mundo.data === true;
   const conMercado = tipo !== 'kid' && (mercado.data?.length ?? 0) >= 2;
 
   return (
@@ -44,33 +42,32 @@ export default function ExplorarPage() {
       </header>
 
       <Reveal index={0}>
-        <TarjetaAcademia />
-      </Reveal>
-
-      <Reveal index={1}>
-        <div className={cn('grid gap-3', conMundo ? 'grid-cols-2' : 'grid-cols-1')}>
-          {conMundo && <TarjetaMundo />}
-          {tipo !== 'kid' && <TarjetaPlaza compacta={conMundo} />}
-        </div>
-      </Reveal>
-
-      <Reveal index={2}>
         <TarjetaAcciones />
       </Reveal>
 
-      <Reveal index={3}>
-        <TarjetaProyectos />
-      </Reveal>
-
-      <Reveal index={4}>
-        <TarjetaImpacto />
-      </Reveal>
-
       {conMercado && (
-        <Reveal index={5}>
+        <Reveal index={1}>
           <TarjetaMercado />
         </Reveal>
       )}
+
+      {tipo !== 'kid' && (
+        <Reveal index={2}>
+          <TarjetaPlaza compacta={false} />
+        </Reveal>
+      )}
+
+      <Reveal index={3}>
+        <TarjetaAcademia />
+      </Reveal>
+
+      <Reveal index={4}>
+        <TarjetaProyectos />
+      </Reveal>
+
+      <Reveal index={5}>
+        <TarjetaImpacto />
+      </Reveal>
 
       <Reveal index={6}>
         <div className="divide-hairline overflow-hidden rounded-card border border-border bg-surface">
@@ -102,6 +99,13 @@ export default function ExplorarPage() {
           />
         </div>
       </Reveal>
+
+      {/* Al final y opcional: se oculta desde Ajustes. */}
+      {conMundo && (
+        <Reveal index={7}>
+          <TarjetaMundo />
+        </Reveal>
+      )}
     </div>
   );
 }

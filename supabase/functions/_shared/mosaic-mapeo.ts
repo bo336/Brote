@@ -100,6 +100,15 @@ export function puntajeInteres(score: number, angle: string | null, medios: numb
   return Math.max(0, Math.min(100, Math.round(p)));
 }
 
+/**
+ * Un parte del tiempo no es una noticia ambiental ("Clima: temperatura y
+ * probabilidad de lluvia para Cali este 22 de diciembre"). Mosaic los saca con
+ * `excludeWords`, pero cambian la fórmula seguido: esto mira la forma del título.
+ */
+const PARTE_DEL_TIEMPO =
+  /(pron[oó]stico (del|para)|(previsi[oó]n(es)?|predicci[oó]n) (del clima|del tiempo|meteorol|para)|temperatura,? (y )?(probabilidad|lluvias?)|conoce el clima|(clima|tiempo) (en|de|para) .{2,40} (hoy|mañana|este (lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|\d))|as[ií] (ser[aá]|estar[aá]) el (clima|tiempo)|a qu[eé] hora (llega|llueve))/i;
+export const esParteDelTiempo = (titulo: string): boolean => PARTE_DEL_TIEMPO.test(titulo);
+
 /** La fila que corresponde a un item, o el motivo por el que no entra. */
 export function filaDesdeItem(
   it: MosaicItem,
@@ -109,6 +118,7 @@ export function filaDesdeItem(
   if (!/^https?:\/\//i.test(url)) return { descartada: 'sin_link' };
   const titulo = String(it.title ?? '').replace(/\s+/g, ' ').trim();
   if (!titulo) return { descartada: 'sin_titulo' };
+  if (esParteDelTiempo(titulo)) return { descartada: 'parte_del_tiempo' };
   if (it.language && it.language !== 'es') return { descartada: 'idioma' };
   const temas = Array.from(new Set((it.topics ?? []).filter((t) => opts.temas.has(t)))).slice(0, 3);
   if (temas.length === 0) return { descartada: 'sin_tema' };

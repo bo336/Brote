@@ -29,6 +29,7 @@ import { ProfileTabs } from '@/components/perfil/ProfileTabs';
 import { TarjetaImpacto } from '@/components/explorar/TarjetasLugar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
 import { fetchPublicProfileV2 } from '@/lib/api/perfil-publico';
 import { BotonesConsumidor } from '@/components/legal/BotonesConsumidor';
 
@@ -54,6 +55,7 @@ export default function PerfilPage() {
   const profile = useSession((s) => s.profile);
   const xp = profile?.totalXp ?? 0;
   const tipo = profile?.accountType;
+  const verMundo = useSettings((s) => s.verMundo);
   const isKid = tipo === 'kid';
 
   // Read your own profile through the public RPC so the header shows exactly
@@ -108,20 +110,22 @@ export default function PerfilPage() {
         </div>
       </section>
 
-      <section aria-labelledby="perfil-mundo">
-        <div className="mb-2 flex items-end justify-between gap-3">
-          <div>
-            <span className="eyebrow block text-lugar-mundo">Tu isla</span>
-            <h2 id="perfil-mundo" className="mt-0.5 font-display text-h2 font-bold">
-              Tu mundo
-            </h2>
+      {verMundo && (
+        <section aria-labelledby="perfil-mundo">
+          <div className="mb-2 flex items-end justify-between gap-3">
+            <div>
+              <span className="eyebrow block text-lugar-mundo">Tu isla</span>
+              <h2 id="perfil-mundo" className="mt-0.5 font-display text-h2 font-bold">
+                Tu mundo
+              </h2>
+            </div>
+            <Link href="/mundo" className="inline-flex items-center gap-0.5 text-small font-semibold text-lugar-mundo hover:underline">
+              Entrar <ChevronRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Link href="/mundo" className="inline-flex items-center gap-0.5 text-small font-semibold text-lugar-mundo hover:underline">
-            Entrar <ChevronRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <MundoPoster mundo={profile?.mundoState} snapshotUrl={profile?.worldSnapshotUrl} height={280} className="shadow-soft-lg" />
-      </section>
+          <MundoPoster mundo={profile?.mundoState} snapshotUrl={profile?.worldSnapshotUrl} height={280} className="shadow-soft-lg" />
+        </section>
+      )}
 
       {/* Tu impacto: la frase, como puerta a /impacto (ahí están el detalle y la comparación). */}
       <section id="impacto" className="scroll-mt-20">

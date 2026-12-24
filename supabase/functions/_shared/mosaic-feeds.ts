@@ -4,7 +4,7 @@
 // de Node (`lib/noticias/__tests__`). Cambiar algo acá alcanza: en la próxima
 // corrida `refresh-news` ve que la configuración cambió y la manda a Mosaic.
 //
-// Dos feeds y no uno, por los chicos. El filtro `safety: "kids"` de Mosaic sólo
+// Un feed general, uno de ideas prácticas y uno para chicos. El filtro `safety: "kids"` de Mosaic sólo
 // saca sexo, violencia gráfica, muertes, autolesiones, drogas y apuestas: deja
 // catástrofes y política, que Brote no le muestra a un chico. Así que hay un feed
 // propio para chicos (temas de naturaleza y ciencia, ángulos curiosos o
@@ -146,7 +146,21 @@ const FOCO = [
 
 const EXCLUIR = [
   'condiciones climáticas', 'temperaturas que predominarán', 'pronóstico del tiempo', 'pronóstico extendido',
-  'clima para mañana', 'previsión meteorológica', 'estado del tiempo', 'horóscopo', 'cupones', 'código de descuento', 'promo code',
+  'clima para mañana', 'pronóstico del clima', 'predicción del clima', 'previsiones para', 'probabilidad de lluvia',
+  'temperatura, lluvias', 'conoce el clima', 'clima de hoy', 'clima este', 'ráfagas de hasta', 'alerta amarilla',
+  'previsión meteorológica', 'estado del tiempo', 'horóscopo', 'cupones', 'código de descuento', 'promo code',
+];
+
+/** Los temas donde el feed general se queda corto. */
+export const TEMAS_IDEAS = ['consumo', 'comunidad', 'ciencia', 'residuos', 'plantas', 'alimentacion', 'movilidad'];
+
+const FOCO_IDEAS = [
+  'sostenib', 'sustentab', 'ecológic', 'recicl', 'reutiliz', 'reparar', 'reparación', 'arreglar', 'segunda mano', 'ropa usada',
+  'moda circular', 'moda sostenible', 'trueque', 'a granel', 'compost', 'huerta', 'huerto', 'jardín', 'plantas nativas',
+  'árboles', 'semillas', 'abejas', 'polinizador', 'ahorrar agua', 'ahorro de agua', 'ahorrar energía', 'ahorro de energía',
+  'eficiencia energética', 'desperdicio de alimentos', 'sobras', 'sin plástico', 'residuo cero', 'basura cero',
+  'bicicleta', 'ciclovía', 'voluntari', 'vecinos plantaron', 'limpieza de', 'jornada de limpieza', 'plantación',
+  'escuela sustentable', 'ciencia ciudadana', 'biodiversidad', 'cuidado del ambiente', 'medio ambiente',
 ];
 
 export const FEEDS_BROTE: FeedBrote[] = [
@@ -172,6 +186,34 @@ export const FEEDS_BROTE: FeedBrote[] = [
       safety: 'standard',
       requireImage: false,
       focus: FOCO,
+      excludeWords: EXCLUIR,
+    },
+  },
+  {
+    // Lo que el sistema viejo premiaba y el feed general casi no trae (medido el
+    // 2026-12-23: consumo 7, comunidad 9 y ciencia 16 notas de 596): guías, cosas
+    // para hacer con las manos, arreglos, vecinos que se organizan.
+    slug: 'brote-ideas',
+    name: 'Brote · Ideas para hacer',
+    request:
+      'Guías prácticas y buenas ideas para vivir de forma más sustentable, en español y para gente común: cómo ' +
+      'ahorrar agua y energía en casa, compostar, armar una huerta en un balcón, reparar y reutilizar cosas, ropa ' +
+      'usada, compras a granel, moverse en bici, plantar especies nativas, y vecinos, escuelas o clubes que limpian, ' +
+      'plantan o reciclan juntos. También ciencia ciudadana y descubrimientos contados de forma simple. Nada de ' +
+      'política, empresas que cotizan, catástrofes ni pronósticos del tiempo.',
+    chicos: false,
+    topics: TEMAS.filter((t) => TEMAS_IDEAS.includes(t.slug)),
+    options: {
+      languages: ['es'],
+      regions: ['AR', 'UY'],
+      regionsOnly: false,
+      dailyLimit: 12,
+      expiryDays: 30,
+      minScore: 0.3,
+      safety: 'standard',
+      requireImage: false,
+      angles: ['solution', 'innovation', 'community', 'science'],
+      focus: FOCO_IDEAS,
       excludeWords: EXCLUIR,
     },
   },

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { GraduationCap, Leaf, MessagesSquare, Sprout, Store, TreePine, Users, type LucideIcon } from 'lucide-react';
 import { SOLIDO_LUGAR } from '@/components/nav/nav-items';
-import { mapaOk, useMapaAcademia, useMercadoDestacado, useMundoAbierto, usePulsoPlaza } from './datos';
+import { mapaOk, useMapaAcademia, useMercadoDestacado, useMundoVisible, usePulsoPlaza } from './datos';
 import { leerVisitasDeHoy, marcarVisita } from '@/lib/inicio/visitas';
 import type { Destino } from '@/lib/inicio/puentes';
 import type { Lugar } from '@/lib/lugares';
@@ -35,7 +35,7 @@ interface Parada {
 export function FilaLugares() {
   const tipo = useSession((s) => s.profile?.accountType);
   const esChico = tipo === 'kid';
-  const mundo = useMundoAbierto();
+  const conMundo = useMundoVisible();
   const academia = useMapaAcademia();
   const pulso = usePulsoPlaza(!esChico);
   const mercado = useMercadoDestacado(!esChico);
@@ -43,33 +43,9 @@ export function FilaLugares() {
   useEffect(() => setVisitas(leerVisitasDeHoy()), []);
 
   const mapa = mapaOk(academia.data);
+  // El orden es a propósito: primero lo que se hace, el Mercado bien adelante y
+  // Tu mundo al final, porque es opcional.
   const paradas: Parada[] = [
-    {
-      key: 'academia',
-      lugar: 'academia',
-      nombre: 'Academia',
-      href: '/aprender',
-      icon: GraduationCap,
-      espera: !!mapa && (mapa.repaso > 0 || !!mapa.siguiente),
-      visita: 'academia',
-    },
-    ...(mundo.data === true
-      ? [{ key: 'mundo', lugar: 'mundo' as const, nombre: 'Tu mundo', href: '/mundo', icon: TreePine, visita: 'mundo' as const }]
-      : []),
-    ...(!esChico
-      ? [
-          {
-            key: 'plaza',
-            lugar: 'plaza' as const,
-            nombre: 'Plaza',
-            href: '/feed',
-            icon: MessagesSquare,
-            espera: (pulso.data?.today ?? 0) > 0,
-            visita: 'plaza' as const,
-          },
-        ]
-      : []),
-    { key: 'proyectos', lugar: 'proyectos', nombre: 'Proyectos', href: '/acciones?tab=proyectos', icon: Users },
     { key: 'acciones', lugar: 'acciones', nombre: 'Acciones', href: '/acciones', icon: Leaf },
     ...(!esChico
       ? [
@@ -82,9 +58,31 @@ export function FilaLugares() {
             espera: (mercado.data?.length ?? 0) >= 2,
             visita: 'mercado' as const,
           },
+          {
+            key: 'plaza',
+            lugar: 'plaza' as const,
+            nombre: 'Plaza',
+            href: '/feed',
+            icon: MessagesSquare,
+            espera: (pulso.data?.today ?? 0) > 0,
+            visita: 'plaza' as const,
+          },
         ]
       : []),
+    {
+      key: 'academia',
+      lugar: 'academia',
+      nombre: 'Academia',
+      href: '/aprender',
+      icon: GraduationCap,
+      espera: !!mapa && (mapa.repaso > 0 || !!mapa.siguiente),
+      visita: 'academia',
+    },
+    { key: 'proyectos', lugar: 'proyectos', nombre: 'Proyectos', href: '/acciones?tab=proyectos', icon: Users },
     { key: 'impacto', lugar: 'impacto', nombre: 'Tu impacto', href: '/impacto', icon: Sprout },
+    ...(conMundo
+      ? [{ key: 'mundo', lugar: 'mundo' as const, nombre: 'Tu mundo', href: '/mundo', icon: TreePine, visita: 'mundo' as const }]
+      : []),
   ];
 
   return (

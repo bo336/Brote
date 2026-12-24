@@ -14,6 +14,7 @@ import {
   puntajeInteres,
   type FilaExistente,
   type MosaicItem,
+  esParteDelTiempo,
 } from '../../../supabase/functions/_shared/mosaic-mapeo';
 
 /**
@@ -286,4 +287,27 @@ test('refresh-news usa Mosaic y ya no lee RSS ni reescribe con Gemini', () => {
   assert.ok(!src.includes('geminiJSON'));
   assert.ok(!src.includes('XMLParser'));
   assert.ok(src.includes('imagenSegura'));
+});
+
+test('los partes del tiempo no entran; las noticias que hablan de temperatura sí', () => {
+  for (const t of [
+    'Clima: temperatura y probabilidad de lluvia para Cali este 22 de diciembre',
+    'Las últimas previsiones para Mérida: temperatura, lluvias y viento este 12 de diciembre',
+    'Conoce el clima de este 22 de diciembre en Medellín',
+    'Tijuana: el pronóstico del clima para este 14 de diciembre',
+    'Predicción del clima: estas son las temperaturas en Mazatlán',
+  ]) assert.ok(esParteDelTiempo(t), t);
+  for (const t of [
+    'Los árboles pueden bajar la temperatura callejera en 110 ciudades',
+    'El Niño eleva la temperatura del mar en Galápagos',
+    'Resiste las altas temperaturas y la sequía: una planta para el jardín',
+    '5 funciones clave del océano para mantener estable el clima',
+  ]) assert.ok(!esParteDelTiempo(t), t);
+});
+
+test('el feed de ideas cubre los temas flojos y nunca es para chicos', () => {
+  const f = FEEDS_BROTE.find((x) => x.slug === 'brote-ideas')!;
+  for (const t of ['consumo', 'comunidad', 'ciencia']) assert.ok(f.topics.some((x) => x.slug === t), t);
+  assert.equal(f.chicos, false);
+  assert.ok(f.options.focus.length <= 100 && f.options.excludeWords.length <= 60);
 });

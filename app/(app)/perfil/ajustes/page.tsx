@@ -62,6 +62,8 @@ export default function AjustesPage() {
   const isKid = profile?.accountType === 'kid';
   const detailMode = useSettings((s) => s.detailMode);
   const setDetailMode = useSettings((s) => s.setDetailMode);
+  const verMundo = useSettings((s) => s.verMundo);
+  const setVerMundo = useSettings((s) => s.setVerMundo);
 
   const knownCity = !profile?.city || (CITIES as readonly string[]).includes(profile.city);
   const [citySel, setCitySel] = useState<string>(profile?.city ? (knownCity ? profile.city : OTHER_CITY) : '');
@@ -366,7 +368,14 @@ export default function AjustesPage() {
 
       {/* Tu Mundo detail */}
       <Section title="Tu Mundo (3D)">
-        <div className="flex gap-2">
+        <Card className="flex items-center justify-between gap-4 p-3.5">
+          <span className="min-w-0">
+            <span id="ver-mundo" className="block text-small font-medium">{t('verMundo.titulo')}</span>
+            <span className="mt-0.5 block text-caption leading-relaxed text-muted-foreground">{t('verMundo.cuerpo')}</span>
+          </span>
+          <Switch checked={verMundo} onCheckedChange={setVerMundo} aria-labelledby="ver-mundo" />
+        </Card>
+        <div className={verMundo ? 'mt-3 flex gap-2' : 'hidden'}>
           {(['auto', 'high', 'low'] as const).map((m) => (
             <Button key={m} variant={detailMode === m ? 'primary' : 'secondary'} size="sm" onClick={() => setDetailMode(m)}>
               {m === 'auto' ? 'Automático' : m === 'high' ? 'Alto detalle' : 'Bajo detalle'}
