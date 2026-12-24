@@ -316,3 +316,36 @@ puntos. Lo decide `mercado_para_accion` (0123) en la base.
   **Pendiente (no urgente):** fijar `search_path` en `brote_region`, `brote_estacion`,
   `brote_efemeride` y `brote_contexto_tiene` (aviso del linter; no son invocables
   por nadie de afuera).
+
+## 9 · Sólo acciones reales (2026-12-23, migración 0154)
+
+El dueño pidió que cada acción sea **física, ambiental y del día a día**: ahorra
+agua, baja energía, maneja residuos o cuida la naturaleza. "Fijate cómo está tu
+vecino un día de calor" es amable, pero no es ambiental.
+
+**Reglas que valen de acá en adelante**
+
+1. **Se hace con las manos.** Nada de leer, mirar, registrar, comentar, avisarle
+   a un concejal ni ajustar una app. Los formatos `aprender` y `observar` siguen
+   en el código por la historia, pero el generador los rechaza.
+2. **Cambia algo del ambiente**, no sólo de la convivencia o la salud.
+3. **Se cargan sólo a mano.** `scripts/acciones/catalogo/*.mjs` →
+   `node scripts/acciones/generar.mjs` → migración revisada por una persona. La
+   base lo hace cumplir: el disparador `activities_solo_a_mano` rechaza toda alta
+   que llegue por la API, por una función de la nube o por un cron. Desde el
+   editor de tablas de Supabase sí se puede.
+4. **Nada se borra.** Lo que sale se desactiva; la historia y los puntos quedan.
+5. **Dificultad a la vista**: Fácil, Media, Difícil (`effort`), con filtro arriba
+   de todo en Acciones.
+6. **Terminar las cinco no cierra nada.** Hoy felicita y ofrece más, de a cuatro
+   (`acciones_sugeridas('daily', 16)`); cuando se acaban, pide otras.
+
+**Qué se encontró que creaba acciones solo.** Ningún cron ni función de la nube.
+El único alta automática estaba en `complete_project_session` (si faltaba la
+acción interna de jornadas, la insertaba): ahora devuelve un error. La capa de
+IA `recommend-activities` elegía entre las que ya estaban y nunca se usó: se sacó.
+
+**El catálogo:** de 420 a 542 (228 del día, 314 de catálogo; 12 temas). "Ciencia
+ciudadana" queda sin acciones y no aparece en los filtros; el tema sigue vivo en
+la historia, las noticias y la Academia. La migración lleva sólo las filas nuevas
+o cambiadas respecto de 0124 (`base-0124.json` guarda la huella de cada una).

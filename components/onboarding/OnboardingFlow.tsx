@@ -21,7 +21,7 @@ import {
   Globe2,
 } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
-import { DOMAINS } from '@/lib/domains';
+import { DOMAINS, DOMAINS_CON_ACCIONES } from '@/lib/domains';
 import { CITIES, OTHER_CITY } from '@/lib/data/cities';
 import { Pip } from '@/components/pip/Pip';
 import { Button } from '@/components/ui/button';
@@ -35,7 +35,6 @@ import { cn } from '@/lib/utils/cn';
 import { createClient } from '@/lib/supabase/client';
 import { completeActivity } from '@/lib/api/activities';
 import { fetchAccionesDeHoy, type AccionConRazon } from '@/lib/api/acciones';
-import { triggerRecommendations } from '@/lib/api/catalog';
 import { pushSupported, subscribeToPush } from '@/lib/api/push';
 import { razonTexto } from '@/lib/acciones/presentar';
 import { celebrateCompletion } from '@/lib/rewards';
@@ -235,8 +234,6 @@ export function OnboardingFlow({
       context: contextoDeRespuestas(edad, casa, edad === 'kid' ? null : ritmo ?? 'normal'),
     });
     if (!ok) return;
-    // Recomendaciones con IA: sólo para cuentas adultas (las condiciones de Gemini no permiten menores).
-    if (edad === 'adult') void triggerRecommendations();
     siguiente();
   }
 
@@ -305,7 +302,7 @@ export function OnboardingFlow({
     </Button>
   );
 
-  const temasPosibles = edad === 'kid' ? TEMAS_CHICOS : DOMAINS.map((d) => ({ slug: d.slug, label: d.name_es }));
+  const temasPosibles = edad === 'kid' ? TEMAS_CHICOS : DOMAINS_CON_ACCIONES.map((d) => ({ slug: d.slug, label: d.name_es }));
   const accionesSumadas = Array.from(casa).reduce((n, k) => n + (conteos?.por_clave[k] ?? 0), 0);
 
   // `overflow-x-clip`, not `overflow-hidden`: hidden makes this div a scroll

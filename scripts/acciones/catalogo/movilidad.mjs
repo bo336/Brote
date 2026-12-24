@@ -73,13 +73,6 @@ export default [
     pasos: ['Pensá quién hace un trayecto parecido al tuyo hoy.', 'Ofrecé llevar o pedí que te lleven.', 'Repartan la nafta y el estacionamiento.'],
     ef: km(5), tags: ['auto', 'compartir'],
   }),
-  d('mov-videollamada', 'Resolvé por videollamada algo que te obligaba a viajar', {
-    dom, e: 'easy', i: 'high', min: 2, edad: 'ta',
-    corto: 'La reunión que no necesita presencia no necesita traslado.',
-    desc: 'Una reunión, una consulta o un trámite que se puede hacer por videollamada o por internet ahorra el viaje completo de ida y vuelta, y el tiempo. Guardá la presencia para lo que la necesita de verdad.',
-    pasos: ['Revisá tu agenda de hoy.', 'Proponé hacer por videollamada o en línea algo que ibas a resolver viajando.'],
-    ef: km(10), tags: ['trabajo', 'digital'],
-  }),
   d('mov-lleva-a-los-chicos-caminando', 'Llevá a los chicos a la escuela caminando o en bici', {
     dom, e: 'easy', i: 'medium', min: 15, req: ['chicos'], dias: 'habil', edad: 'a', lugar: 'calle',
     corto: 'La puerta de las escuelas es donde más autos se juntan sin necesidad.',
@@ -162,26 +155,12 @@ export default [
     ef: nada(), tags: ['bici'], hereda: ['mov-mantener-bici'],
     mercado: ['movilidad', 'repuestos-y-service', 'Un service a tiempo alarga la vida de la bici. Estos negocios están en el programa de Brote.'],
   }),
-  c('mov-taller-de-bici', 'Aprendé a parchar una cámara', {
-    dom, e: 'medium', i: 'medium', min: 40, formato: 'aprender', frec: 'one_time', req: ['bici'], edad: 'kta', adulto: true,
+  c('mov-taller-de-bici', 'Parchá una cámara pinchada en vez de tirarla', {
+    dom, e: 'medium', i: 'medium', min: 40, formato: 'tarea', frec: 'one_time', req: ['bici'], edad: 'kta', adulto: true,
     corto: 'La pinchadura es la excusa número uno para dejar la bici.',
     desc: 'Con un kit de parches, dos palancas y un inflador, cualquiera arregla una pinchadura en quince minutos. Saber hacerlo te da la confianza de usar la bici para todo.',
-    pasos: ['Mirá un tutorial de cómo parchar una cámara.', 'Practicá en casa con una cámara vieja o la de tu bici.', 'Armá un kit chico para llevar siempre.'],
+    pasos: ['Sacá la cámara e inflala bajo el agua para encontrar el agujero.', 'Lijá, poné pegamento, esperá que seque y apretá el parche.', 'Armá un kit chico para llevar siempre.'],
     ef: nada(), tags: ['bici', 'arreglo'],
-  }),
-  c('mov-ensenar-ruta-segura', 'Armá tu ruta segura en bici', {
-    dom, e: 'easy', i: 'medium', min: 20, formato: 'aprender', frec: 'one_time', req: ['bici'], edad: 'ta',
-    corto: 'Mucha gente no usa la bici porque no sabe por dónde ir tranquila.',
-    desc: 'Buscá el mapa de bicisendas y ciclovías de tu ciudad (o calles de poco tránsito) y armá el recorrido de un viaje que hacés seguido. Probarlo un fin de semana, sin apuro, da confianza para hacerlo un día de semana.',
-    pasos: ['Buscá el mapa de ciclovías de tu ciudad o usá un mapa con la opción bici.', 'Armá el recorrido a un lugar al que vas seguido.', 'Probalo un fin de semana.'],
-    ef: nada(), tags: ['bici'],
-  }),
-  c('mov-ensenar-a-andar-en-bici', 'Enseñale a alguien a andar en bici', {
-    dom, e: 'medium', i: 'high', min: 60, formato: 'social', edad: 'ta', cool: 720,
-    corto: 'Una persona más que puede elegir la bici.',
-    desc: 'Mucha gente adulta no sabe andar en bici o le tiene miedo a la calle. Acompañar a alguien en una plaza o una calle tranquila hasta que se anime es abrirle una forma de moverse para siempre.',
-    pasos: ['Elegí un lugar plano y sin autos.', 'Bajá el asiento para que apoye los pies y empiecen sin pedales, empujando.', 'Cuando se equilibre, sumen los pedales.'],
-    ef: nada(), tags: ['bici', 'compartir'],
   }),
   c('sumate-a-un-esquema-de-bicis-compartidas', 'Probá la bici pública de tu ciudad', {
     dom, e: 'easy', i: 'medium', min: 30, formato: 'salida', frec: 'one_time', edad: 'ta', lugar: 'calle',
@@ -196,20 +175,6 @@ export default [
     desc: 'Con compañeros de trabajo, padres de la escuela o vecinos que hacen el mismo recorrido, un grupo de auto compartido con turnos fijos baja a la mitad (o menos) los viajes, el gasto y el estacionamiento.',
     pasos: ['Buscá dos o tres personas con un recorrido parecido.', 'Armen los turnos y los puntos de encuentro.', 'Hagan un grupo de mensajes para avisar cambios.'],
     ef: km(20), tags: ['auto', 'compartir'], hereda: ['coordina-auto-compartido-en-el-trabajo-o-escuela'],
-  }),
-  c('trabaja-desde-casa-y-reduci-dias-de-viaje', 'Proponé un día de trabajo desde casa', {
-    dom, e: 'medium', i: 'high', min: 30, formato: 'social', frec: 'one_time', req: ['trabajo'], edad: 'a',
-    corto: 'Un día menos de viaje por semana es un 20% menos de traslados.',
-    desc: 'Si tu trabajo se puede hacer a distancia aunque sea en parte, proponer un día fijo desde casa ahorra el viaje de ida y vuelta cada semana, y tiempo de vida.',
-    pasos: ['Pensá qué tareas se pueden hacer bien desde casa.', 'Proponé un día fijo por semana, con un plan concreto.'],
-    tags: ['trabajo'],
-  }),
-  c('mov-aprende-la-ruta-en-colectivo', 'Averiguá cómo hacer en colectivo un viaje que hacés en auto', {
-    dom, e: 'easy', i: 'medium', min: 15, formato: 'aprender', frec: 'one_time', req: ['auto'], edad: 'a',
-    corto: 'Muchas veces no se usa el colectivo sólo porque no se sabe cuál tomar.',
-    desc: 'Elegí un viaje fijo (al trabajo, a lo de tu familia, al centro) y averiguá cómo se hace en transporte público: qué línea, dónde se toma, cuánto tarda. Con la información a mano, es mucho más fácil dejar el auto un día.',
-    pasos: ['Elegí un viaje que hacés seguido en auto.', 'Buscá el recorrido en transporte público con un mapa o una app.', 'Guardalo para probarlo esta semana.'],
-    ef: nada(), fuente: 'red-sube', tags: ['colectivo', 'auto'],
   }),
   c('mov-semana-a-pie-o-bici', 'Una semana yendo a pie o en bici a todo lo cercano', {
     dom, e: 'medium', i: 'high', min: 60, formato: 'reto', frec: 'weekly', edad: 'kta',

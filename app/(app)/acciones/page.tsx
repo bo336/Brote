@@ -16,17 +16,15 @@ import { Pip } from '@/components/pip/Pip';
 import { ActivityCard } from '@/components/acciones/ActivityCard';
 import { DomainIcon } from '@/components/icons/DomainIcon';
 import { useSession } from '@/stores/session';
-import { useQuery } from '@tanstack/react-query';
 import { useCatalog, useCatalogCompletions, useDomainPoints } from '@/hooks/use-catalog';
-import { fetchMyRecommendations } from '@/lib/api/catalog';
 import { motivoNoAptaTexto, scoreActivities } from '@/lib/recommendations';
 import { CaminosRail } from '@/components/acciones/CaminosRail';
 import { useSugeridas } from '@/hooks/use-acciones';
 import { razonTexto } from '@/lib/acciones/presentar';
-import { ESTACION_ES, LUGARES, LUGAR_ES, estacionDe, type Lugar } from '@/lib/acciones/reglas';
+import { DIFICULTADES, DIFICULTAD_ES, ESTACION_ES, LUGARES, LUGAR_ES, estacionDe, type Dificultad, type Lugar } from '@/lib/acciones/reglas';
 import { getDomainName } from '@/lib/domains';
 import { AdSlot } from '@/components/ads/AdSlot';
-import { DOMAINS, getDomain } from '@/lib/domains';
+import { DOMAINS_CON_ACCIONES, getDomain } from '@/lib/domains';
 import { cn } from '@/lib/utils/cn';
 import type { ActivityRow } from '@/lib/supabase/rows';
 
@@ -63,12 +61,6 @@ function AccionesInner() {
   const catalog = useCatalog(profile?.accountType ?? 'adult');
   const completions = useCatalogCompletions(profile?.id);
   const domainPointsQ = useDomainPoints(profile?.id);
-  const recsQ = useQuery({
-    queryKey: ['ai-recs', profile?.id],
-    queryFn: fetchMyRecommendations,
-    enabled: !!profile?.id,
-    staleTime: 30 * 60_000,
-  });
 
   const [search, setSearch] = useState('');
   const [domain, setDomain] = useState<string | null>(null);
@@ -81,6 +73,7 @@ function AccionesInner() {
   const [rapidas, setRapidas] = useState(false);
   const [ahorran, setAhorran] = useState(false);
   const [lugar, setLugar] = useState<Lugar | null>(null);
+  const [dificultad, setDificultad] = useState<Dificultad | null>(null);
   const sugeridas = useSugeridas('catalog', 5);
 
   // `/acciones?dominio=agua` opens the catalogue already filtered — the daily
@@ -101,7 +94,7 @@ function AccionesInner() {
 
   const scored = useMemo(() => {
     if (!catalog.data) return [];
-    const base = scoreActivities(catalog.data, {
+    return scoreActivities(catalog.data, {
       interests: profile?.interests ?? [],
       totalXp: profile?.totalXp ?? 0,
       domainPoints: domainPointsQ.data ?? {},
@@ -110,24 +103,11 @@ function AccionesInner() {
       cuenta: profile?.accountType ?? 'adult',
       provincia: profile?.city ?? null,
     });
-    // Blend the cached Gemini layer on top of the content-based score (§10.2):
-    // boost AI-recommended slugs and surface their reason. Inert until recs exist.
-    const recs = recsQ.data ?? [];
-    if (recs.length === 0) return base;
-    const order = new Map(recs.map((r, i) => [r.slug, { rank: i, reason: r.reason }]));
-    return base
-      .map((s) => {
-        const ai = order.get(s.activity.slug);
-        return ai && !completedIds.has(s.activity.id)
-          ? { ...s, score: s.score + 1000 - ai.rank, reason: ai.reason || s.reason }
-          : s;
-      })
-      .sort((a, b) => b.score - a.score);
-  }, [catalog.data, profile?.interests, profile?.totalXp, profile?.context, profile?.accountType, profile?.city, domainPointsQ.data, completedIds, recsQ.data]);
+  }, [catalog.data, profile?.interests, profile?.totalXp, profile?.context, profile?.accountType, profile?.city, domainPointsQ.data, completedIds]);
 
   const featured = useMemo(() => (catalog.data ?? []).filter((a) => a.is_featured), [catalog.data]);
 
-  const filtering = search.trim() !== '' || domain !== null || onlyDoable || hideCompleted || rapidas || ahorran || lugar !== null;
+  const filtering = search.trim() !== '' || domain !== null || onlyDoable || hideCompleted || rapidas || ahorran || lugar !== null || dificultad !== null;
   const estacionHoy = estacionDe(new Date());
   const deTemporada = useMemo(
     () =>
@@ -145,6 +125,7 @@ function AccionesInner() {
     if (rapidas) list = list.filter((s) => (s.activity.minutos ?? 99) <= 5);
     if (ahorran) list = list.filter((s) => s.activity.ahorra);
     if (lugar) list = list.filter((s) => s.activity.lugar === lugar);
+    if (dificultad) list = list.filter((s) => s.activity.effort === dificultad);
     if (hideCompleted) list = list.filter((s) => !completedIds.has(s.activity.id));
     if (search.trim()) {
       // Match the TOPIC as well as the words, so searching "agua" returns
@@ -164,7 +145,7 @@ function AccionesInner() {
       });
     }
     return list;
-  }, [scored, domain, onlyDoable, hideCompleted, search, completedIds, paraMi, rapidas, ahorran, lugar]);
+  }, [scored, domain, onlyDoable, hideCompleted, search, completedIds, paraMi, rapidas, ahorran, lugar, dificultad]);
 
   const byDomain = useMemo(() => {
     const map = new Map<string, ActivityRow[]>();
@@ -257,13 +238,22 @@ function AccionesInner() {
         </button>
       </div>
 
+      {/* La dificultad va siempre a la vista: es lo primero que alguien elige. */}
+      <div role="group" aria-label="Dificultad" className="!mt-3 flex gap-1.5">
+        {DIFICULTADES.map((d) => (
+          <FilterChip key={d} active={dificultad === d} onClick={() => setDificultad(dificultad === d ? null : d)}>
+            {DIFICULTAD_ES[d]}
+          </FilterChip>
+        ))}
+      </div>
+
       {showFilters && (
         <Card className="space-y-3 p-3.5">
           <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1">
             <FilterChip active={domain === null} onClick={() => setDomain(null)}>
               {tc('all')}
             </FilterChip>
-            {DOMAINS.map((d) => (
+            {DOMAINS_CON_ACCIONES.map((d) => (
               <FilterChip key={d.slug} active={domain === d.slug} color={d.color} onClick={() => setDomain(domain === d.slug ? null : d.slug)}>
                 {d.name_es}
               </FilterChip>
@@ -314,6 +304,7 @@ function AccionesInner() {
                   setRapidas(false);
                   setAhorran(false);
                   setLugar(null);
+                  setDificultad(null);
                 }}
                 className="text-small font-medium text-primary transition-colors hover:text-primary/80"
               >
@@ -399,7 +390,7 @@ function AccionesInner() {
           <section>
             <SectionHeader eyebrow="Explorar" title={t('browseByDomain')} />
             <div className="space-y-5">
-              {DOMAINS.map((d, i) => {
+              {DOMAINS_CON_ACCIONES.map((d, i) => {
                 const items = byDomain.get(d.slug) ?? [];
                 if (items.length === 0) return null;
                 return (
@@ -460,7 +451,7 @@ function FilterChip({
   children: React.ReactNode;
 }) {
   return (
-    <button onClick={onClick} className="shrink-0">
+    <button type="button" aria-pressed={active} onClick={onClick} className="shrink-0">
       <Pill color={color} active={active} size="sm">
         {children}
       </Pill>

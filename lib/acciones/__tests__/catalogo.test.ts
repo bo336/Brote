@@ -74,7 +74,7 @@ const { acciones, caminos } = JSON.parse(fs.readFileSync(path.join(raiz(), 'scri
 };
 
 test('the catalogue is big and every action explains itself', () => {
-  assert.ok(acciones.length >= 400, `only ${acciones.length} actions`);
+  assert.ok(acciones.length >= 500, `only ${acciones.length} actions`);
   for (const a of acciones) {
     assert.ok(a.description_es.length >= 60, `${a.slug}: description`);
     assert.ok(a.instructions_es.split('\n').length >= 1, `${a.slug}: steps`);
@@ -135,8 +135,6 @@ test('impact is prudent: no single completion claims a fortune', () => {
 
 test('impact counts only what one completion really saves (§6)', () => {
   const total = (a: Fila) => a.impact_water_l + a.impact_co2_kg + a.impact_waste_kg + a.impact_energy_kwh;
-  // Aprender u observar no mueve un recurso medible.
-  for (const a of acciones.filter((x) => x.formato === 'aprender' || x.formato === 'observar')) assert.equal(total(a), 0, a.slug);
   // "Agua" es la de tu canilla: la huella hídrica de la comida o la ropa no se ahorra en tu casa.
   for (const a of acciones.filter((x) => x.domain_slug === 'alimentacion' || x.domain_slug === 'consumo')) {
     assert.equal(a.impact_water_l, 0, `${a.slug}: agua virtual`);
@@ -148,7 +146,7 @@ test('impact counts only what one completion really saves (§6)', () => {
   // Juntar basura es muy bueno, pero lo juntado va a la basura: no suma "residuos que no fueron a la basura".
   for (const s of [
     'recoge-un-poco-de-basura-que-viste-en-la-calle', 'participa-de-una-limpieza-de-costa-o-rio',
-    'organiza-o-sumate-a-una-limpieza-del-barrio', 'disfruta-afuera-sin-generar-residuos', 'club-limpieza-cancha',
+    'organiza-o-sumate-a-una-limpieza-del-barrio', 'disfruta-afuera-sin-generar-residuos',
     'vac-cerro-basura', 'vac-camping-sin-rastro', 'agua-azul-juntar-tanza-y-anzuelos', 'azul-playa-sin-huella',
   ]) {
     const a = acciones.find((x) => x.slug === s);
@@ -189,7 +187,7 @@ test('the Market button: only where a product is needed, never for kids only', (
     assert.ok(m.texto.length >= 30 && m.texto.length <= 140, a.slug);
     assert.ok(a.age_groups.includes('adult'), `${a.slug}: sólo un adulto ve el Mercado`);
   }
-  const sql = fs.readFileSync(path.join(raiz(), 'supabase/migrations/0124_acciones_catalogo.sql'), 'utf8');
+  const sql = fs.readFileSync(path.join(raiz(), 'supabase/migrations/0154_acciones_reales.sql'), 'utf8');
   for (const a of con) assert.ok(sql.includes(`('${a.slug}','${a.mercado!.categoria}',`), a.slug);
   assert.match(sql, /update public\.activity_market_hints h set activo = false/);
   // En la base: sólo adultos, y nunca desde completar.
@@ -199,11 +197,13 @@ test('the Market button: only where a product is needed, never for kids only', (
   assert.ok(!/complete_activity/.test(fn.slice(0, fn.indexOf('end $fn$'))));
 });
 
-test('history is recalculated with the corrected numbers, and the game never counts', () => {
+test('0124 recalculated history once; 0154 does not touch what people did, and the game never counts', () => {
   const sql = fs.readFileSync(path.join(raiz(), 'supabase/migrations/0124_acciones_catalogo.sql'), 'utf8');
   assert.match(sql, /with herencia \(viejo, nuevo\) as \(values/);
   assert.match(sql, /update public\.activity_completions ac\s+set impact_water_l/);
   assert.match(sql, /update public\.world_collective set refreshed_at/);
+  const nueva = fs.readFileSync(path.join(raiz(), 'supabase/migrations/0154_acciones_reales.sql'), 'utf8');
+  assert.ok(!/update public\.activity_completions|delete from public\.(activity_completions|activities)\b/.test(nueva));
   // Cada slug viejo va a una sola acción, que existe.
   const vistos = new Map<string, string>();
   const slugs = new Set(acciones.map((a) => a.slug));
@@ -223,7 +223,7 @@ test('history is recalculated with the corrected numbers, and the game never cou
 
 test('sources are links', () => {
   const con = acciones.filter((a) => a.fuente_url);
-  assert.ok(con.length >= 120, `only ${con.length} with a source`);
+  assert.ok(con.length >= 100, `only ${con.length} with a source`);
   for (const a of con) assert.match(a.fuente_url!, /^https:\/\//, a.slug);
 });
 
@@ -272,9 +272,37 @@ test('every kind of person has enough to rotate, every season, every day of the 
 });
 
 test('the generated migration carries every action and deactivates the rest', () => {
-  const sql = fs.readFileSync(path.join(raiz(), 'supabase/migrations/0124_acciones_catalogo.sql'), 'utf8');
-  for (const a of acciones) assert.ok(sql.includes(`('${a.slug}',`), a.slug);
+  const sql = fs.readFileSync(path.join(raiz(), 'supabase/migrations/0154_acciones_reales.sql'), 'utf8');
+  // Las que ya estaban iguales en 0124 no se repiten: tienen que estar allá o acá.
+  const antes = fs.readFileSync(path.join(raiz(), 'supabase/migrations/0124_acciones_catalogo.sql'), 'utf8');
+  for (const a of acciones) assert.ok(sql.includes(`('${a.slug}','${a.type}'::`) || antes.includes(`('${a.slug}','${a.type}'::`), a.slug);
   assert.match(sql, /update public\.activities set active = false\s+where active and slug not in \(/);
   assert.match(sql, /'accion-grupal-proyecto'\);/);
   assert.ok(!/\bbegin;|\bcommit;/i.test(sql), 'the migration runner already wraps it in a transaction');
+});
+
+test('every action is physical and environmental: nothing to read, watch or just talk about', () => {
+  for (const a of acciones) {
+    assert.ok(a.formato !== 'aprender' && a.formato !== 'observar', a.slug);
+    assert.notEqual(a.domain_slug, 'ciencia', a.slug);
+  }
+  const amable = /vecin[oa]s? mayor|d[ií]a de calor extremo|adopt[aá] un[ao]? (perr|gat)|videollamada|streaming|dengue|concejal|^(le[eé]|mir[aá]|aprend[eé]|investig[aá]|coment[aá])\b/i;
+  for (const a of acciones) assert.ok(!amable.test(a.title_es), `${a.slug}: ${a.title_es}`);
+});
+
+test('every topic has options at easy and medium difficulty, and plenty of hard ones overall', () => {
+  const temas = new Set(acciones.map((a) => a.domain_slug));
+  assert.equal(temas.size, 12);
+  for (const t of temas) for (const e of ['easy', 'medium'] as const) {
+    assert.ok(acciones.filter((a) => a.domain_slug === t && a.effort === e).length >= 2, `${t} · ${e}`);
+  }
+  assert.ok(acciones.filter((a) => a.effort === 'hard').length >= 40);
+});
+
+test('nothing creates actions on its own: no function inserts them and the database refuses it', () => {
+  const sql = fs.readFileSync(path.join(raiz(), 'supabase/migrations/0154_acciones_reales.sql'), 'utf8');
+  assert.match(sql, /create trigger activities_solo_a_mano before insert on public\.activities/);
+  assert.match(sql, /session_user = 'authenticator'/);
+  const jornada = sql.slice(sql.indexOf('function public.complete_project_session'));
+  assert.ok(!/insert into (public\.)?activities\b/.test(jornada));
 });

@@ -245,11 +245,11 @@ export default [
     pasos: ['Conseguí dos tachos, cajas o bolsas grandes.', 'Rotulalos: "Reciclables (limpio y seco)" y "Resto".', 'Ponelos donde tirás la basura, no en otra pieza.'],
     ef: nada(), tags: ['separar', 'reciclaje', 'chicos'],
   }),
-  c('res-averigua-dia-reciclables', 'Averiguá qué día se llevan los reciclables en tu barrio', {
-    dom, e: 'easy', i: 'medium', min: 10, formato: 'aprender', edad: 'kta', frec: 'one_time',
+  c('res-averigua-dia-reciclables', 'Sacá los reciclables el día que pasan a buscarlos', {
+    dom, e: 'easy', i: 'medium', min: 10, formato: 'tarea', edad: 'kta', frec: 'one_time',
     corto: 'Sacar los reciclables el día equivocado es como no separarlos.',
     desc: 'Cada ciudad tiene su sistema: contenedores, puntos verdes, días de recolección diferenciada o recuperadores. Saber cuál es el tuyo es lo que hace que separar sirva de verdad.',
-    pasos: ['Buscá en la web de tu municipio "recolección diferenciada" o "puntos verdes".', 'Anotá el día y horario, o el punto más cercano.', 'Pegalo en la heladera.'],
+    pasos: ['Buscá en la web de tu municipio el día de recolección diferenciada o el punto verde más cercano.', 'Pegá el día en la heladera.', 'Sacá o llevá lo que separaste esa vez, limpio y seco.'],
     ef: nada(), tags: ['reciclaje', 'barrio'],
   }),
   c('empeza-a-compostar-en-casa', 'Empezá una compostera', {

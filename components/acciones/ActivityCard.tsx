@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils/cn';
 import { formatPoints } from '@/lib/points';
 import type { ActivityRow } from '@/lib/supabase/rows';
 import { minutosTexto } from '@/lib/acciones/presentar';
+import { DIFICULTAD_ES } from '@/lib/acciones/reglas';
 
 interface ActivityCardProps {
   activity: ActivityRow;
@@ -70,6 +71,7 @@ export function ActivityCard({ activity, locked, completed, reason, noApta }: Ac
               <Clock className="h-3 w-3" aria-hidden /> {minutos}
             </Pill>
           )}
+          <Pill size="sm">{DIFICULTAD_ES[activity.effort]}</Pill>
           <Pill size="sm">Impacto {IMPACT_ES[activity.impact]}</Pill>
           {activity.ahorra && (
             <Pill size="sm" className="border-brote-green/40 text-brote-green">

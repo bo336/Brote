@@ -59,7 +59,7 @@ export const TEMAS_CHICOS: { slug: string; label: string }[] = [
   { slug: 'agua', label: 'Agua' },
   { slug: 'residuos', label: 'Reciclar' },
   { slug: 'energia', label: 'Ahorrar energía' },
-  { slug: 'ciencia', label: 'Experimentos' },
+  { slug: 'movilidad', label: 'Caminar y bici' },
   { slug: 'alimentacion', label: 'Comida' },
 ];
 

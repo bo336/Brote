@@ -15,7 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useSession } from '@/stores/session';
 import { fetchGoals, createGoal, deleteGoal, type NewGoalInput } from '@/lib/api/profile';
-import { DOMAINS } from '@/lib/domains';
+import { DOMAINS, DOMAINS_CON_ACCIONES } from '@/lib/domains';
 import { toast } from '@/stores/toast';
 import type { GoalRow } from '@/lib/supabase/rows';
 
@@ -130,7 +130,7 @@ export default function ObjetivosPage() {
           </div>
           {metric === 'domain_points' && (
             <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1">
-              {DOMAINS.map((d) => (
+              {DOMAINS_CON_ACCIONES.map((d) => (
                 <button key={d.slug} onClick={() => setDomainSlug(d.slug)} className="shrink-0">
                   <Pill color={d.color} active={domainSlug === d.slug} size="sm">
                     {d.name_es}

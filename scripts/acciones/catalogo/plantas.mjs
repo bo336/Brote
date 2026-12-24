@@ -89,15 +89,15 @@ export default [
     ef: nada(), tags: ['huerta', 'cocina', 'chicos'], hereda: ['cultiva-hierbas-para-reemplazar-las-envasadas'],
     mercado: ['jardin-y-huerta', 'semillas-y-plantines', 'Plantines de aromáticas y macetas. Estos negocios están en el programa de Brote.'],
   }),
-  c('pla-germinar-poroto', 'Germiná un poroto en un algodón', {
-    dom, e: 'easy', i: 'low', min: 10, formato: 'observar', edad: 'k', cool: 720,
+  c('pla-germinar-poroto', 'Germiná un poroto y pasalo a una maceta', {
+    dom, e: 'easy', i: 'low', min: 10, formato: 'tarea', edad: 'k', cool: 720,
     corto: 'El experimento de la escuela de siempre: en una semana ves nacer una planta.',
     desc: 'Un poroto, un frasco y un algodón húmedo alcanzan para ver cómo sale la raíz, después el tallo y las primeras hojas. Anotá o dibujá cada día lo que cambia. Cuando tenga hojas, pasalo a una maceta.',
     pasos: ['Poné algodón húmedo en un frasco y un poroto contra el vidrio.', 'Dejalo cerca de la luz y mantené el algodón húmedo.', 'Dibujá cada día lo que ves y, cuando tenga hojas, plantalo en tierra.'],
     ef: nada(), tags: ['semillas', 'experimento', 'chicos', 'escuela'],
   }),
-  c('pla-semillas-de-lo-que-comes', 'Hacé brotar la semilla de algo que comiste', {
-    dom, e: 'easy', i: 'low', min: 10, formato: 'observar', edad: 'kta', cool: 720,
+  c('pla-semillas-de-lo-que-comes', 'Plantá la semilla de algo que comiste', {
+    dom, e: 'easy', i: 'low', min: 10, formato: 'tarea', edad: 'kta', cool: 720,
     corto: 'Un carozo de palta, una semilla de zapallo o de tomate traen una planta adentro.',
     desc: 'Las semillas de lo que comés pueden germinar: la palta con escarbadientes en un vaso de agua, las de zapallo o tomate en tierra húmeda. Es una forma gratis y entretenida de empezar a cultivar.',
     pasos: ['Lavá y secá las semillas de una fruta o verdura.', 'Ponelas en tierra húmeda (o la palta con escarbadientes en un vaso de agua).', 'Esperá y mirá cuál brota primero.'],
@@ -216,13 +216,6 @@ export default [
     desc: 'Mezclando arcilla, compost y semillas de flores nativas se hacen bolitas que se tiran en baldíos, terraplenes o rincones descuidados. Con la lluvia germinan. Usá sólo semillas nativas y en lugares donde esté permitido.',
     pasos: ['Mezclá 5 partes de arcilla, 3 de compost y 1 de semillas nativas con un poco de agua.', 'Hacé bolitas del tamaño de una nuez y dejalas secar.', 'Tiralas en lugares descuidados antes de una lluvia.'],
     ef: nada(), tags: ['semillas', 'nativas', 'chicos'],
-  }),
-  c('air-plantas-de-interior', 'Sumá una planta de interior', {
-    dom, e: 'easy', i: 'low', min: 15, edad: 'kta', cool: 2160,
-    corto: 'Una planta adentro mejora el ánimo y te conecta con lo vivo todos los días.',
-    desc: 'Potus, sansevierias, helechos o una suculenta en la ventana: una planta de interior es fácil de cuidar y es una forma de empezar si nunca tuviste plantas. Mejor de esqueje o regalada que comprada.',
-    pasos: ['Pedí un gajo de potus o de alguna planta fácil, o elegí una en un vivero.', 'Ponela cerca de una ventana con luz indirecta.', 'Regá sólo cuando la tierra esté seca.'],
-    ef: nada(), tags: ['interior', 'chicos'], hereda: ['aire-plantas-de-interior'],
   }),
   c('pla-planta-en-la-escuela', 'Plantá algo en la escuela con tu curso', {
     dom, e: 'medium', i: 'medium', min: 60, formato: 'social', req: ['estudio'], est: plantar, edad: 'kt', lugar: 'escuela', cool: 2160,

@@ -141,6 +141,10 @@ export const LUGAR_ES: Record<Lugar, string> = {
   celular: 'Con el celu',
 };
 
+export const DIFICULTADES = ['easy', 'medium', 'hard'] as const;
+export type Dificultad = (typeof DIFICULTADES)[number];
+export const DIFICULTAD_ES: Record<Dificultad, string> = { easy: 'Fácil', medium: 'Media', hard: 'Difícil' };
+
 export const ESTACIONES = ['verano', 'otono', 'invierno', 'primavera'] as const;
 export type Estacion = (typeof ESTACIONES)[number];
 export const ESTACION_ES: Record<Estacion, string> = { verano: 'verano', otono: 'otoño', invierno: 'invierno', primavera: 'primavera' };

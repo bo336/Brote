@@ -195,8 +195,8 @@
     "estado": {
       "enRiesgo": "Tu racha de {n, plural, one {# día} other {# días}} se corta a la medianoche: con una acción la salvás.",
       "ninguna": "{n, plural, one {Tenés # acción para hoy} other {Tenés # acciones para hoy}}. La primera ya suma a tu impacto real.",
-      "algunas": "Llevás {hechas} de {total}. {faltan, plural, one {Te falta # para cerrar el día.} other {Te faltan # para cerrar el día.}}",
-      "completo": "Cerraste el día. {racha, plural, =0 {Mañana arranca tu racha.} one {Llevás # día de racha.} other {Llevás # días de racha.}}"
+      "algunas": "Llevás {hechas} de {total}. {faltan, plural, one {Te falta # y ya son todas las de hoy.} other {Te faltan #, y después hay más si querés.}}",
+      "completo": "¡Todas las de hoy, hechas! {racha, plural, =0 {¿Vas por una más?} one {Llevás # día de racha. ¿Vas por una más?} other {Llevás # días de racha. ¿Vas por una más?}}"
     },
     "impacto": {
       "eyebrow": "Tu impacto real",
@@ -215,14 +215,18 @@
     "hoy": {
       "eyebrow": "Hoy",
       "titulo": "Tus acciones del día",
-      "completoTitulo": "¡Día cerrado!",
-      "completoCuerpo": "Hiciste todas las de hoy. Si te quedan ganas, hay más.",
+      "completoTitulo": "¡Hiciste las {n} de hoy!",
+      "completoYMas": "{n, plural, one {Y una extra encima. ¿Seguimos?} other {Y # extra encima. ¿Seguimos?}}",
+      "masIdeas": "Más para hacer hoy",
+      "otras": "Mostrame otras",
+      "verCatalogo": "Todas las acciones",
+      "completoCuerpo": "Vas muy bien. ¿Una más? Todo lo que hagas de acá en adelante también suma.",
       "quedan": "Todavía podés sumar {impacto} y {puntos} pts hoy.",
       "quedanPuntos": "Todavía podés sumar {puntos} pts hoy.",
       "vacio": "Hoy no hay acciones cargadas. Probá en un rato.",
       "verHechas": "Ver las {n} que hiciste",
       "ocultarHechas": "Ocultar las hechas",
-      "mas": "{n, plural, one {# acción diaria más} other {# acciones diarias más}}",
+      "mas": "Ver más acciones para hoy",
       "unaMas": "Hacer una más",
       "menos": "Mostrar menos",
       "extrasHechas": "{n, plural, one {# hecha} other {# hechas}}",
@@ -233,11 +237,11 @@
       "medirAria": "Contar cuánto y marcar: {titulo}"
     },
     "antes": {
-      "diaCompleto": "¡Cerraste el día!",
+      "diaCompleto": "¡Qué día! Hiciste todas.",
       "sumaste": "¡Hecho! Sumaste {impacto} a tu impacto real.",
       "hecho": "¡Hecho! Ya cuenta en tu impacto real.",
       "hoyLlevas": "{n, plural, one {Hoy: # acción} other {Hoy: # acciones}} · {impacto}",
-      "eyebrow": "Antes de cerrar",
+      "eyebrow": "Seguí por acá",
       "academiaTema": "Aprendé más de {tema}",
       "academiaBajada": "{unidad} · {hechas} de {total} sesiones",
       "academiaSiguiente": "Tu próxima lección en la Academia",

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { CONTEXTO } from '../../acciones/reglas';
-import { DOMAINS } from '../../domains';
+import { DOMAINS_CON_ACCIONES } from '../../domains';
 import {
   EDADES,
   MAX_TEMAS,
@@ -112,8 +112,8 @@ test('options with no action for that age are hidden, and school starts marked f
   for (const e of EDADES_TODAS) for (const k of marcadasDeEntrada(e)) assert.ok(clavesDe(e).includes(k as never), `${e}: ${k}`);
 });
 
-test('kid topics are real domains and the cap is small', () => {
-  const slugs = new Set<string>(DOMAINS.map((d) => d.slug));
+test('kid topics are domains with actions and the cap is small', () => {
+  const slugs = new Set<string>(DOMAINS_CON_ACCIONES.map((d) => d.slug));
   for (const t of TEMAS_CHICOS) assert.ok(slugs.has(t.slug), t.slug);
   assert.ok(MAX_TEMAS >= 1 && MAX_TEMAS <= 3);
 });
@@ -130,15 +130,13 @@ test('the adult authorization matches the table and the onboarding cannot finish
   assert.match(s, /grant execute on function public\.cuenta_autorizacion_adulta\(text, text\) to authenticated/);
 });
 
-test('AI features stay with adults: the chat and AI recommendations refuse minors', () => {
+test('AI features stay with adults: the chat refuses minors, and no AI picks actions', () => {
   const chat = leer('supabase/functions/pip-chat/index.ts');
   assert.match(chat, /account_type/);
   assert.match(chat, /solo_adultos/);
-  const rec = leer('supabase/functions/recommend-activities/index.ts');
-  assert.match(rec, /account_type/);
-  assert.match(rec, /motivo: 'menor'/);
-  const flujo = leer('components/onboarding/OnboardingFlow.tsx');
-  assert.match(flujo, /if \(edad === 'adult'\) void triggerRecommendations\(\)/);
+  // 0154: la capa que elegía acciones con IA se sacó; nadie la llama.
+  assert.ok(!fs.existsSync(path.join(raiz(), 'supabase/functions/recommend-activities')));
+  assert.ok(!/recommend-activities|triggerRecommendations/.test(leer('components/onboarding/OnboardingFlow.tsx') + leer('lib/api/catalog.ts')));
 });
 
 test('teen ads carry Google age treatment; kid news stays inside the app', () => {

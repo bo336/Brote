@@ -182,13 +182,6 @@ export default [
   }),
 
   // ── Catálogo ───────────────────────────────────────────────────────────────
-  c('agua-medi-tu-ducha', 'Medí cuánta agua sale de tu ducha', {
-    dom, e: 'easy', i: 'medium', min: 5, formato: 'aprender', frec: 'one_time', edad: 'kta', adulto: true,
-    corto: 'Con un balde y un reloj sabés cuántos litros por minuto te bañan.',
-    desc: 'Un experimento de 30 segundos: si sabés cuánto larga tu ducha por minuto, sabés cuánto gasta cada baño. La mayoría sale entre 8 y 15 litros por minuto; multiplicado por los minutos de ducha, el número sorprende.',
-    pasos: ['Poné un balde bajo la ducha abierta como siempre durante 30 segundos.', 'Medí cuántos litros juntaste (un balde común marca las rayitas) y multiplicá por 2.', 'Multiplicá por los minutos que dura tu ducha: ese es tu gasto.'],
-    ef: nada(), tags: ['ducha', 'experimento'],
-  }),
   c('agua-revisar-el-medidor', 'Buscá pérdidas ocultas con el medidor', {
     dom, e: 'easy', i: 'medium', min: 10, edad: 'ta', cool: 2160,
     corto: 'Una pérdida dentro de la pared puede correr meses sin que la escuches.',
@@ -280,20 +273,6 @@ export default [
     desc: 'Si ves agua limpia saliendo de la vereda, de una tapa o de la calle sin que haya llovido, casi seguro es un caño roto. Las empresas de agua tienen línea y web para reportarlo: un aviso con la dirección exacta acelera el arreglo.',
     pasos: ['Anotá la dirección exacta (calle, altura y esquina).', 'Sacá una foto si podés.', 'Reportalo a la empresa de agua de tu ciudad o al municipio.'],
     ef: nada(), fuente: 'aysa', tags: ['perdidas', 'barrio'], hereda: ['reporta-una-perdida-de-agua-en-la-via-publica'],
-  }),
-  c('agua-ensenar-a-alguien', 'Enseñale a alguien un truco para ahorrar agua', {
-    dom, e: 'easy', i: 'medium', min: 5, formato: 'social', cool: 336,
-    corto: 'Lo que contás se multiplica: cada persona que cambia un hábito ahorra todo el año.',
-    desc: 'Contarle a alguien de tu casa, tu escuela o tu trabajo un truco concreto (el balde en la ducha, la prueba del inodoro, regar temprano) tiene más impacto que hacerlo solo, porque se repite en otra casa.',
-    pasos: ['Elegí un truco que hagas vos.', 'Contáselo a alguien explicando por qué sirve.', 'Si lo prueba, contale cuánta agua ahorra.'],
-    ef: nada(), tags: ['compartir'],
-  }),
-  c('agua-calcular-huella', 'Anotá cuánta agua usás en un día', {
-    dom, e: 'medium', i: 'medium', min: 15, formato: 'aprender', frec: 'one_time', edad: 'kta', adulto: true,
-    corto: 'La OMS dice que con 50 litros por persona se cubre lo básico; en Buenos Aires se consumen muchos más.',
-    desc: 'Contar duchas, descargas, lavados y riegos de un día y multiplicarlos por lo que gasta cada uno da tu número. AySA registra consumos de hasta 250 litros por habitante en verano, cuando la OMS considera que 50 alcanzan para lo básico.',
-    pasos: ['Anotá durante un día cada uso: ducha (10 L/min), inodoro (9 L), lavarropas (50 L), platos, riego.', 'Sumalos.', 'Elegí el uso más grande y pensá cómo bajarlo.'],
-    ef: nada(), fuente: 'oms-agua-potable', tags: ['experimento'],
   }),
   c('agua-acequia-limpia', 'Limpiá la acequia de tu vereda', {
     dom, e: 'medium', i: 'medium', min: 20, reg: ['cuyo'], lugar: 'calle', edad: 'ta', cool: 336,

@@ -343,8 +343,8 @@ export default [
     pasos: ['Pasá lo congelado a una conservadora o envolvelo en diarios.', 'Desenchufá y dejá la puerta abierta con trapos abajo.', 'Secá todo, enchufá y esperá que enfríe antes de volver a cargarlo.'],
     ef: elec(4), fuente: 'gcba-energia', tags: ['heladera'], hereda: ['ener-descongela-el-freezer'],
   }),
-  c('ene-burlete-heladera', 'Probá el burlete de la heladera con una hoja', {
-    dom, e: 'easy', i: 'medium', min: 5, formato: 'aprender', edad: 'kta', adulto: true, cool: 4320,
+  c('ene-burlete-heladera', 'Probá y limpiá el burlete de la heladera', {
+    dom, e: 'easy', i: 'medium', min: 5, formato: 'tarea', edad: 'kta', adulto: true, cool: 4320,
     corto: 'Si la hoja sale sin resistencia, la heladera pierde frío por la puerta.',
     desc: 'Un experimento rápido: cerrá la puerta sobre una hoja de papel y tirá. Si sale fácil, el burlete no ajusta y la heladera pierde frío todo el día. Muchas veces se arregla limpiándolo con agua y jabón.',
     pasos: ['Poné una hoja entre la puerta y la heladera y cerrá.', 'Tirá de la hoja: tiene que costar sacarla.', 'Probá en varios puntos. Si sale suelta, limpiá el burlete o cambialo.'],
@@ -371,8 +371,8 @@ export default [
     pasos: ['Llamá a un gasista matriculado antes de que empiece el frío.', 'Pedile que revise estufas, calefón o termotanque y las ventilaciones.', 'Nunca tapes las rejillas de ventilación.'],
     ef: nada(), fuente: 'metrogas-seguridad', tags: ['gas', 'seguridad', 'invierno'],
   }),
-  c('ene-llama-azul', 'Fijate que la llama de la cocina sea azul', {
-    dom, e: 'easy', i: 'medium', min: 3, formato: 'aprender', edad: 'kta', adulto: true, cool: 2160,
+  c('ene-llama-azul', 'Limpiá los quemadores hasta que la llama sea azul', {
+    dom, e: 'easy', i: 'medium', min: 15, formato: 'tarea', edad: 'kta', adulto: true, cool: 2160,
     corto: 'Una llama amarilla o anaranjada quema mal el gas: gasta más y puede producir monóxido.',
     desc: 'Una buena combustión se ve: llama estable, azul en el centro y más clara afuera. Si es amarilla, alta o tiznada, el quemador está sucio o mal regulado. Limpiarlo mejora el rendimiento; si sigue igual, hay que llamar a un gasista.',
     pasos: ['Prendé cada hornalla y mirá el color de la llama.', 'Si alguna está amarilla, limpiá el quemador con un cepillo y dejalo secar.', 'Si sigue así, pedí que la revise un gasista matriculado.'],
@@ -386,18 +386,11 @@ export default [
     ef: elec(3), fuente: 'gcba-energia', tags: ['luz'],
     mercado: ['hogar-y-deco', 'iluminacion', 'Lámparas LED que duran años. Estos negocios están en el programa de Brote.'],
   }),
-  c('hace-una-auditoria-energetica-de-tu-casa', 'Mirá tus facturas y buscá el mes más caro', {
-    dom, e: 'easy', i: 'medium', min: 20, formato: 'aprender', edad: 'a', cool: 2160,
-    corto: 'Saber cuándo y en qué gastás más es el primer paso para gastar menos.',
-    desc: 'Las facturas de luz y gas muestran el consumo de los últimos meses. Compararlas te dice si el pico es en verano (aire), en invierno (estufa) o parejo todo el año (heladera, stand-by, agua caliente), y dónde conviene empezar.',
-    pasos: ['Buscá las últimas facturas de luz y gas (en la app o el mail de la distribuidora).', 'Mirá el gráfico de consumo del año.', 'Elegí el mes más alto y una acción de Brote para ese uso.'],
-    ef: nada(), tags: ['factura'], hereda: ['ene-revisar-consumo'],
-  }),
-  c('ene-detective-stand-by', 'Cazá las lucecitas de stand-by de tu casa', {
-    dom, e: 'easy', i: 'medium', min: 15, formato: 'aprender', edad: 'k', adulto: true, frec: 'recurring', cool: 720,
-    corto: 'Una misión: contá cuántas luces rojas quedan prendidas cuando nadie usa nada.',
+  c('ene-detective-stand-by', 'Misión: cazá y apagá las lucecitas de stand-by', {
+    dom, e: 'easy', i: 'medium', min: 15, formato: 'tarea', edad: 'k', adulto: true, frec: 'recurring', cool: 720,
+    corto: 'Buscá las luces rojas que quedan prendidas cuando nadie usa nada, y apagalas.',
     desc: 'Con la casa a oscuras, buscá todas las lucecitas que quedan prendidas: tele, decodificador, microondas, cargadores, equipo de música. Cada una es un aparato consumiendo. Con un adulto, decidan cuáles se pueden apagar del todo.',
-    pasos: ['A la noche, apagá las luces y recorré la casa.', 'Anotá cada lucecita que veas y de qué aparato es.', 'Con un adulto, elijan cuáles apagar del botón o de la zapatilla.'],
+    pasos: ['A la noche, apagá las luces y recorré la casa.', 'Con un adulto, desenchufá o apagá de la zapatilla cada aparato con lucecita que no haga falta.', 'Dejá marcadas las zapatillas para repetirlo cada noche.'],
     tags: ['stand-by', 'chicos', 'mision'],
   }),
   c('ener-usa-el-ventilador-de-techo-al-reves', 'Invertí el ventilador de techo en invierno', {

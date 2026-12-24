@@ -195,8 +195,8 @@
     "estado": {
       "enRiesgo": "Your {n, plural, one {#-day} other {#-day}} streak ends at midnight: one action saves it.",
       "ninguna": "{n, plural, one {You have # action for today} other {You have # actions for today}}. The first one already adds to your real impact.",
-      "algunas": "{hechas} of {total} done. {faltan, plural, one {# more to close the day.} other {# more to close the day.}}",
-      "completo": "Day closed. {racha, plural, =0 {Your streak starts tomorrow.} one {# day streak.} other {# day streak.}}"
+      "algunas": "{hechas} of {total} done. {faltan, plural, one {# more and that's all of today's.} other {# to go, and there's more after that if you want.}}",
+      "completo": "All of today's done! {racha, plural, =0 {Up for one more?} one {# day streak. Up for one more?} other {# day streak. Up for one more?}}"
     },
     "impacto": {
       "eyebrow": "Your real impact",
@@ -215,14 +215,18 @@
     "hoy": {
       "eyebrow": "Today",
       "titulo": "Your actions for today",
-      "completoTitulo": "Day closed!",
-      "completoCuerpo": "You did all of today's. If you want more, there's more.",
+      "completoTitulo": "You did today's {n}!",
+      "completoYMas": "{n, plural, one {Plus one extra. Shall we keep going?} other {Plus # extra. Shall we keep going?}}",
+      "masIdeas": "More to do today",
+      "otras": "Show me others",
+      "verCatalogo": "All actions",
+      "completoCuerpo": "You're doing great. One more? Everything from here on counts too.",
       "quedan": "You can still add {impacto} and {puntos} pts today.",
       "quedanPuntos": "You can still add {puntos} pts today.",
       "vacio": "No actions loaded for today. Try again in a bit.",
       "verHechas": "See the {n} you did",
       "ocultarHechas": "Hide done",
-      "mas": "{n, plural, one {# more daily action} other {# more daily actions}}",
+      "mas": "See more actions for today",
       "unaMas": "Do one more",
       "menos": "Show less",
       "extrasHechas": "{n} done",
@@ -233,11 +237,11 @@
       "medirAria": "Count and mark: {titulo}"
     },
     "antes": {
-      "diaCompleto": "You closed the day!",
+      "diaCompleto": "What a day! You did them all.",
       "sumaste": "Done! You added {impacto} to your real impact.",
       "hecho": "Done! It already counts in your real impact.",
       "hoyLlevas": "{n, plural, one {Today: # action} other {Today: # actions}} · {impacto}",
-      "eyebrow": "Before you go",
+      "eyebrow": "Keep going here",
       "academiaTema": "Learn more about {tema}",
       "academiaBajada": "{unidad} · {hechas} of {total} sessions",
       "academiaSiguiente": "Your next lesson in the Academy",

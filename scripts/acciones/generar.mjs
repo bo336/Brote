@@ -7,7 +7,7 @@
 // problemas si algo no cumple), pone los puntos por regla, arma la equivalencia
 // de impacto y escribe:
 //
-//   supabase/migrations/0124_acciones_catalogo.sql   (upsert por slug + bajas)
+//   supabase/migrations/0154_acciones_reales.sql   (upsert por slug + bajas)
 //   scripts/acciones/catalogo.json                   (lo que miran los tests)
 //
 // Los slugs que siguen existiendo conservan su historia y sus rutinas. Los
@@ -17,6 +17,7 @@
 // nueva. `mercado` declara el puente al Mercado: lo que no se declara se apaga.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -139,6 +140,8 @@ for (const a of acciones) {
   for (const h of a.hereda) if (h === a.slug) mal(a, 'se hereda a sí misma');
   if (a.otorga && !['compost', 'huerta'].includes(a.otorga)) mal(a, `otorga "${a.otorga}"`);
   if (a.otorga && a.req.includes(a.otorga)) mal(a, 'otorga lo mismo que pide');
+  // Desde 0154: sólo acciones que se hacen con las manos (docs/ACCIONES.md §9).
+  if (SIN_IMPACTO.includes(a.formato)) mal(a, `formato "${a.formato}": el catálogo sólo lleva acciones físicas`);
   if (SIN_IMPACTO.includes(a.formato) && (ef.w || ef.c || ef.r || ef.e)) mal(a, `"${a.formato}" no ahorra nada medible: impacto en cero`);
   if (a.mercado) {
     const [cat, sub, texto] = a.mercado;
@@ -295,10 +298,20 @@ const valores = (r) =>
     r.camino_paso == null ? 'null' : num(r.camino_paso), arr(r.tags), q(r.otorga), 'true', num(r.sort_order),
   ].join(',')})`;
 
+// Lo que 0124 ya cargó igual no se vuelve a mandar: la migración lleva sólo lo
+// nuevo y lo que cambió. `base-0124.json` guarda la huella de cada fila de 0124.
+const base = JSON.parse(readFileSync(join(aqui, 'base-0124.json'), 'utf8'));
+const huella = (r) => {
+  const { sort_order, camino_slug, camino_paso, hereda, mercado, ...x } = r;
+  return createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 12);
+};
+const cambian = filas.filter((r) => base.huellas[r.slug] !== huella(r));
+const yaHeredado = new Set(base.hereda);
+
 const porTipo = (t) => filas.filter((r) => r.type === t).length;
 const resumen = DOMINIOS.map((d) => `--   ${d.padEnd(13)} ${String(filas.filter((r) => r.domain_slug === d).length).padStart(3)}`).join('\n');
 
-let sql = `-- 0124 — El catálogo de acciones, reescrito (docs/ACCIONES.md).
+let sql = `-- 0154 — Sólo acciones reales y físicas, y muchas más (docs/ACCIONES.md §9).
 -- GENERADO por scripts/acciones/generar.mjs desde scripts/acciones/catalogo/.
 -- No editar a mano: cambiar los datos y volver a generar.
 --
@@ -308,7 +321,8 @@ ${resumen}
 -- Cada fila trae descripción, pasos, minutos, contexto que pide, estación,
 -- región, fuente y puntos por regla (esfuerzo × impacto). Los slugs que ya
 -- existían conservan su historia; lo que no está acá se desactiva (nunca se
--- borra). Requiere 0123.
+-- borra). Lo que cada persona ya hizo no se toca. Requiere 0123 y 0124: acá van
+-- sólo las ${cambian.length} filas nuevas o cambiadas; las demás quedan como están.
 
 -- ── Caminos ──
 insert into public.caminos (slug, titulo_es, descripcion_es, domain_slug, orden, recompensa_puntos, active) values
@@ -322,14 +336,22 @@ update public.caminos set active = false where slug not in (${CAMINOS.map((c) =>
 update public.activities set camino_slug = null, camino_paso = null where camino_slug is not null;
 
 insert into public.activities (${columnas.join(', ')}) values
-${filas.map(valores).join(',\n')}
+${cambian.map(valores).join(',\n')}
 on conflict (slug) do update set
 ${columnas.filter((c) => c !== 'slug').map((c) => `  ${c} = excluded.${c}`).join(',\n')};
+
+-- Cada paso, en su camino.
+update public.activities a set camino_slug = c.camino, camino_paso = c.paso
+  from (values
+${filas.filter((r) => r.camino_slug).map((r) => `(${q(r.slug)},${q(r.camino_slug)},${r.camino_paso})`).join(',\n')}
+  ) as c(slug, camino, paso)
+ where a.slug = c.slug;
 
 -- ── Lo que se fusionó: las rutinas pasan a la acción nueva ──
 `;
 for (const r of filas) {
   for (const viejo of r.hereda) {
+    if (yaHeredado.has(`${viejo}>${r.slug}`)) continue;
     sql += `update public.user_habits uh set activity_id = n.id
   from public.activities o, public.activities n
  where o.slug = ${q(viejo)} and n.slug = ${q(r.slug)} and uh.activity_id = o.id
@@ -383,40 +405,12 @@ update public.activity_market_hints h set activo = false
     where a.id = h.activity_id and (a.slug, h.categoria) in (${puentes.map((r) => `(${q(r.slug)},${q(r.mercado.categoria)})`).join(',')}));
 `;
 
-const herencias = filas.flatMap((r) => r.hereda.map((v) => `(${q(v)},${q(r.slug)})`));
-sql += `
--- ── Lo ya hecho, con los números corregidos (docs/ACCIONES.md §6) ──
--- Cada acción hecha pasa a contar lo que hoy cuenta la acción que la
--- reemplaza (la misma, o la que la heredó), con la cantidad que dijo la
--- persona si era medible. Lo que se fue sin reemplazo (paneles solares,
--- "regá tu mundo"…) queda en la historia con sus puntos, pero sin impacto:
--- no hay una cifra por vez que podamos sostener.
-with herencia (viejo, nuevo) as (values
-${herencias.length ? herencias.join(',\n') : '(null::text, null::text)'}
-)
-update public.activity_completions ac
-   set impact_water_l    = coalesce(case when n.medida is not null and ac.cantidad is not null
-                                         then round(coalesce((n.medida #>> '{por,water_l}')::numeric, 0) * ac.cantidad, 3)
-                                         else n.impact_water_l end, 0),
-       impact_co2_kg     = coalesce(case when n.medida is not null and ac.cantidad is not null
-                                         then round(coalesce((n.medida #>> '{por,co2_kg}')::numeric, 0) * ac.cantidad, 3)
-                                         else n.impact_co2_kg end, 0),
-       impact_waste_kg   = coalesce(case when n.medida is not null and ac.cantidad is not null
-                                         then round(coalesce((n.medida #>> '{por,waste_kg}')::numeric, 0) * ac.cantidad, 3)
-                                         else n.impact_waste_kg end, 0),
-       impact_energy_kwh = coalesce(case when n.medida is not null and ac.cantidad is not null
-                                         then round(coalesce((n.medida #>> '{por,energy_kwh}')::numeric, 0) * ac.cantidad, 3)
-                                         else n.impact_energy_kwh end, 0)
-  from public.activities a
-  left join herencia h on h.viejo = a.slug
-  left join public.activities n on n.slug = coalesce(h.nuevo, a.slug) and n.active
- where a.id = ac.activity_id;
+// La historia no se recalcula: lo que sumó cada acción hecha quedó guardado en
+// su fila (0123). Los días ya armados sueltan lo que se dio de baja, salvo lo
+// que la persona ya hizo hoy.
+sql += readFileSync(join(aqui, 'cierre-0154.sql'), 'utf8');
 
--- El total colectivo se recalcula en la próxima lectura.
-update public.world_collective set refreshed_at = '-infinity' where id = 1;
-`;
-
-writeFileSync(join(raiz, 'supabase', 'migrations', '0124_acciones_catalogo.sql'), sql);
+writeFileSync(join(raiz, 'supabase', 'migrations', '0154_acciones_reales.sql'), sql);
 writeFileSync(
   join(aqui, 'catalogo.json'),
   JSON.stringify({ acciones: filas, caminos: CAMINOS }, null, 1) + '\n',

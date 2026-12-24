@@ -136,6 +136,13 @@ export const DOMAINS: Domain[] = [
   },
 ];
 
+/**
+ * Los temas que tienen acciones. "Ciencia ciudadana" era mirar y anotar: buenísimo,
+ * pero no es una acción ambiental que se hace con el cuerpo, y se dio de baja del
+ * catálogo (0154). El tema queda en la base por la historia, las noticias y la Academia.
+ */
+export const DOMAINS_CON_ACCIONES: Domain[] = DOMAINS.filter((d) => d.slug !== 'ciencia');
+
 export const DOMAIN_BY_SLUG: Record<DomainSlug, Domain> = Object.fromEntries(
   DOMAINS.map((d) => [d.slug, d]),
 ) as Record<DomainSlug, Domain>;

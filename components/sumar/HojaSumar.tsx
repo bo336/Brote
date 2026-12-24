@@ -26,7 +26,7 @@ import {
 } from '@/lib/acciones/propias';
 import { borrarPropia, fetchMisPropias, registrarPropia } from '@/lib/api/propias';
 import { createPost } from '@/lib/api/feed';
-import { DOMAINS } from '@/lib/domains';
+import { DOMAINS_CON_ACCIONES } from '@/lib/domains';
 import { invalidateScores } from '@/lib/refresh';
 import { toast } from '@/stores/toast';
 import { haptic } from '@/lib/utils/haptics';
@@ -49,7 +49,6 @@ const TEMA_CORTO: Record<string, string> = {
   comunidad: 'Comunidad',
   agua_azul: 'Ríos y mar',
   aire_suelo: 'Aire y suelo',
-  ciencia: 'Ciencia',
 };
 
 function useEsEscritorio(): boolean {
@@ -163,11 +162,16 @@ function ListaDelDia({ onOtra, onCerrar }: { onOtra: () => void; onCerrar: () =>
 
       {completo && (
         <div className="rounded-card bg-hecho/[0.08] p-3.5 text-small">
-          <p className="font-semibold">Tu día está completo.</p>
-          <p className="mt-0.5 text-muted-foreground">¿Hiciste algo más? Cargalo y suma a tu semana.</p>
-          <button type="button" onClick={onOtra} className="mt-2 inline-flex items-center gap-1 font-semibold text-hecho">
-            Cargar otra cosa <ArrowRight className="h-4 w-4" aria-hidden />
-          </button>
+          <p className="font-semibold">¡Hiciste las {set.length} de hoy! ¿Vas por una más?</p>
+          <p className="mt-0.5 text-muted-foreground">Las que sumes ahora también cuentan para tu impacto y tu liga.</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
+            <Link href="/acciones" onClick={onCerrar} className="inline-flex items-center gap-1 font-semibold text-hecho">
+              Elegir otra acción <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <button type="button" onClick={onOtra} className="inline-flex items-center gap-1 font-semibold text-hecho">
+              Cargar algo que hice <ArrowRight className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
         </div>
       )}
 
@@ -413,7 +417,7 @@ function FormPropia({ onCerrar }: { onCerrar: () => void }) {
       <fieldset>
         <legend className="text-small font-semibold">¿De qué tema es?</legend>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {DOMAINS.map((d) => {
+          {DOMAINS_CON_ACCIONES.map((d) => {
             const sel = tema === d.slug;
             return (
               <button
